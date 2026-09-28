@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
-    public function __invoke()
+    public function index()
     {
         return view('home', [
             'prepDay' => $this->nextPrepDay(),
@@ -15,9 +15,7 @@ class HomeController extends Controller
         ]);
     }
 
-    // ---------------------------------------------------------------
-    // TESTDATA: later vervangen door echte data uit MongoDB
-    // ---------------------------------------------------------------
+    // testdata later vervangen met data uit mongodb
 
     private function nextPrepDay(): array
     {

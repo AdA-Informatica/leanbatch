@@ -34,7 +34,7 @@
         <h2 class="text-xl font-semibold text-gray-900">Deze week</h2>
         <a href="#" class="text-sm font-semibold text-green-700 hover:text-green-800">Bekijk alles</a>
     </div>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ($recipes as $recipe)
             <x-recipe-card :recipe="$recipe"/>
         @endforeach
