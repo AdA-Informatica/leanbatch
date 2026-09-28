@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Livewire\Home;
+use App\Http\Controllers\HomeController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -10,4 +10,4 @@ Route::get('/', function () {
 use App\Http\Controllers\PythonController;
 
 Route::get('/python', [PythonController::class, 'index']);
-Route::get('/', Home::class)->name('home');
+Route::get('/', HomeController::class)->name('home');
