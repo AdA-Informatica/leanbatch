@@ -1,11 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PythonController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('app');
 });
-
-use App\Http\Controllers\PythonController;
 
 Route::get('/python', [PythonController::class, 'index']);
