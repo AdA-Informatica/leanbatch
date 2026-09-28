@@ -6,11 +6,11 @@
     <title>@yield('title', 'LeanBatch')</title>
     @vite('resources/css/app.css')
 </head>
-<body class="bg-gray-950 text-gray-200">
+<body class="bg-white text-black">
 
 <x-navbar />
 
-<main class="pb-20 md:pb-0">
+<main class="pb-20 md:pb-0 md:pl-20 lg:pl-60">
     @yield('content')
 </main>
 
