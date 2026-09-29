@@ -3,21 +3,29 @@
 namespace App\Http\Controllers\Authentication;
 
 use App\Http\Controllers\Controller;
-use App\Models\Account;
-use Illuminate\Support\Facades\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
-    public function __invoke()
+    public function __invoke(Request $request): RedirectResponse
     {
-        Account::create([
-            'first_name' => 'Boris',
-            'insertion' => null,
-            'last_name' => 'Kole',
-            'date_of_birth' => '2006-09-30',
-            'email' => 'boris.kole@example.com',
-            'username' => 'boris.kole',
-            'password' => bcrypt('password'),
+        $credentials = $request->validate([
+            'username' => 'required',
+            'password' => 'required',
+        ], [
+            'required' => 'Dit veld is verplicht.',
         ]);
+
+        if (! Auth::attempt($credentials)) {
+            return back()
+                ->withInput($request->only('username'))
+                ->withErrors(['username' => 'Onjuiste gebruikersnaam of wachtwoord.']);
+        }
+
+        $request->session()->regenerate();
+
+        return redirect()->intended('/');
     }
 }

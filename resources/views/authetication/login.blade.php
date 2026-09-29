@@ -116,21 +116,27 @@
                 <form action="/login" method="POST" class="mt-8">
 
                     @csrf
+
                     <div class="w-full">
                         <label for="form-username">
                             Gebruikersnaam
                             <span class="text-green-500">*</span>
                         </label>
-                        <input type="text" name="username" id="form-username" class="border border-gray-300 rounded-2xl p-3 w-full mt-2" required placeholder="Gebruikersnaam">
+                        <input type="text" name="username" id="form-username" value="{{ old('username') }}" class="border border-gray-300 rounded-2xl p-3 w-full mt-2" required placeholder="Gebruikersnaam">
+                        @error('username')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    @csrf
                     <div class="w-full mt-4">
                         <label for="form-password">
                             Wachtwoord
                             <span class="text-green-500">*</span>
                         </label>
                         <input type="password" name="password" id="form-password" class="border border-gray-300 rounded-2xl p-3 w-full mt-2" required placeholder="Wachtwoord">
+                        @error('password')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <button class="w-full rounded-2xl bg-green-600 text-white p-4 font-semibold mt-6 cursor-pointer hover:opacity-90">
@@ -139,7 +145,7 @@
 
                 </form>
 
-                <p href="{{ route('register') }}" class="text-center mt-6">
+                <p class="text-center mt-6">
                     Nog geen account?
                     <a href="{{ route('register') }}" class="text-green-600 font-semibold hover:underline">Registreren</a>
                 </p>
