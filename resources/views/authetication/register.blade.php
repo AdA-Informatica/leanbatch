@@ -1,4 +1,4 @@
-@extends('empty_template')
+@extends('empty-template')
 
 @section('title')
     Registreren
