@@ -9,3 +9,7 @@ Route::get('/', function () {
 use App\Http\Controllers\PythonController;
 
 Route::get('/python', [PythonController::class, 'index']);
+
+use App\Http\Controllers\ProfileController;
+
+Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
