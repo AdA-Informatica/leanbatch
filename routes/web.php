@@ -28,6 +28,7 @@ Route::get('/register', function () {
 })->name('register');
 Route::post('/register', RegisterController::class);
 
+// TODO: Change this to POST once there's a logout button in the front-end.
 Route::get('/logout', LogoutController::class)->name('logout');
 
 // TODO: Remove this, only for testing purposes.
