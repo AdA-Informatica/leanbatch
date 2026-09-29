@@ -1,4 +1,8 @@
-<x-layouts.app title="Home">
+@extends('layouts.app')
+
+@section('title', 'Home')
+
+@section('content')
     <div class="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
 
         {{-- hero --}}
@@ -54,4 +58,4 @@
             </div>
         </section>
     </div>
-</x-layouts.app>
+@endsection
