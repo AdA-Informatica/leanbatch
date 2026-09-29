@@ -17,6 +17,6 @@ class ProfileController extends Controller
             ]
         ];
 
-        return view('profile_page', compact('user'));
+        return view('profile', compact('user'));
     }
 }
