@@ -1,14 +1,12 @@
 <?php
 
-use App\Http\Controllers\Authentication\LoginController;
-use App\Http\Controllers\Authentication\LogoutController;
-use App\Http\Controllers\Authentication\RegisterController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PythonController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Authentication\LoginController;
+use App\Http\Controllers\Authentication\LogoutController;
+use App\Http\Controllers\Authentication\RegisterController;
 
 Route::redirect('/', '/home');
 
