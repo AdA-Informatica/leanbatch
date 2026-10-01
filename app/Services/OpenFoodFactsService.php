@@ -19,11 +19,11 @@ class OpenFoodFactsService
         $this->userAgent = 'LeanBatch/1.0 (' . config('services.openfoodfacts.contact_email') . ')';
     }
 
-    public function search(string $query, int $pageSize = 10): array
+    public function search(string $query, int $pageSize = 1): array
     {
         try {
             $response = Http::withUserAgent($this->userAgent)
-                ->timeout(10)
+                ->timeout(5)
                 ->get($this->baseUrl . '/cgi/search.pl', [
                     'search_terms' => $query,
                     'search_simple' => 1,
