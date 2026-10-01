@@ -8,10 +8,13 @@ class HomeController extends Controller
 {
     public function index()
     {
+        $quotes = config('quotes.sport');
+
         return view('home', [
             'prepDay' => $this->nextPrepDay(),
             'recipes' => $this->weekRecipes(),
             'products' => $this->suggestedProducts(),
+            'quote' => $quotes[array_rand($quotes)],
         ]);
     }
 

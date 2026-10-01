@@ -15,7 +15,7 @@
                     Goedemorgen, {{ auth()->user()?->name ?? 'sporter' }}
                 </h1>
                 <p class="mt-4 max-w-md text-lg text-gray-600">
-                    Plan je maaltijden voor de week, prep ze in één keer en houd je macro's op koers.
+                    {{ $quote }}
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <a href="#"
