@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Authentication\ChangePasswordController;
 use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\Authentication\LogoutController;
 use App\Http\Controllers\Authentication\RegisterController;
@@ -13,9 +14,14 @@ Route::redirect('/', '/home');
 Route::middleware('auth')->group(function () {
 
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
+    Route::post('/profile/password', ChangePasswordController::class)
+        ->name('profile.password');
 });
+
+
 
 // Authentication:
 Route::get('/login', function () {
