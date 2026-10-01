@@ -21,8 +21,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['layouts.app', 'components.navbar'], function (ViewInstance $view) {
-            $view->with('navCollapsed', request()->cookie('nav_collapsed') === '1');
-        });
+        //
     }
 }

@@ -17,15 +17,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 });
 
-// Navbar toggle:
-Route::post('/nav/toggle', function (Request $request) {
-    Cookie::queue(Cookie::forever(
-        'nav_collapsed',
-        $request->cookie('nav_collapsed') === '1' ? '0' : '1'
-    ));
-    return back();
-})->name('nav.toggle');
-
 // Authentication:
 Route::get('/login', function () {
     return view('authetication.login');
