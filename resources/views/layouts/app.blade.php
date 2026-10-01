@@ -11,7 +11,7 @@
 
 <x-navbar />
 
-<main class="pb-20 md:pb-0 md:pl-20 lg:pl-60">
+<main class="{{ $navCollapsed ? 'lg:pl-20' : 'lg:pl-60' }} pb-20 md:pb-0 md:pl-20">
     @yield('content')
     <footer class="border-t border-gray-200 bg-white">
         <div
