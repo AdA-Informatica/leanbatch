@@ -30,6 +30,7 @@ class OpenFoodFactsService
                     'action' => 'process',
                     'json' => 1,
                     'page_size' => $pageSize,
+                    'fields' => 'product_name,categories,nutriments,image_front_small_url',
                 ]);
 
             $response->throw();

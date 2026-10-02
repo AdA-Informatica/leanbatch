@@ -16,9 +16,9 @@
                               d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"
                               clip-rule="evenodd"/>
                     </svg>
-                    <input type="search" id="q" name="q"
+                    <input type="search" id="search" name="search" value="{{ $query }}"
                            placeholder="Zoek ingrediënt, bijv. kipfilet"
-                           class="w-full rounded-lg border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700">
+                           class="w-full rounded-lg border border-gray-300 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-700">
                 </div>
 
                 <button type="submit"
@@ -30,13 +30,19 @@
 
         {{-- overzicht met kaarten --}}
         <section>
-            <h1 class="mb-6 text-xl font-semibold text-gray-900">Alle ingrediënten</h1>
+            <h1 class="mb-6 text-xl font-semibold text-gray-900">{{ $heading }}</h1>
 
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($ingredients as $ingredient)
-                    <x-ingredient-card :ingredient="$ingredient"/>
-                @endforeach
-            </div>
+            @if ($ingredients->isEmpty())
+                <p class="text-sm text-gray-500">
+                    Geen ingrediënten gevonden. Probeer een andere zoekterm.
+                </p>
+            @else
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($ingredients as $ingredient)
+                        <x-ingredient-card :ingredient="$ingredient"/>
+                    @endforeach
+                </div>
+            @endif
         </section>
     </div>
 @endsection
