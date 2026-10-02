@@ -10,7 +10,7 @@
                 B
             </div>
             <p class="mb-1 text-sm font-medium tracking-wide text-green-700">JOUW PROFIEL</p>
-            <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">Boris van der Meer</h1>
+            <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">{{ auth()->user()->getFullName() }}</h1>
             <p class="mt-1 text-gray-500">Sportief · meal prep enthousiast</p>
         </section>
 
