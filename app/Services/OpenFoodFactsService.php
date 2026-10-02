@@ -23,7 +23,9 @@ class OpenFoodFactsService
     {
         try {
             $response = Http::withUserAgent($this->userAgent)
-                ->timeout(5)
+                ->connectTimeout(5)
+                ->timeout(12)
+                ->retry(5, 500)
                 ->get($this->baseUrl . '/cgi/search.pl', [
                     'search_terms' => $query,
                     'search_simple' => 1,
