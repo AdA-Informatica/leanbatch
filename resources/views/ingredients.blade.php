@@ -32,11 +32,18 @@
         <section>
             <h1 class="mb-6 text-xl font-semibold text-gray-900">{{ $heading }}</h1>
 
-            @if ($ingredients->isEmpty())
+            @if (!$query)
+                <p class="text-sm text-gray-500">
+                    Nog geen zoekterm ingevuld.
+                </p>
+            @endif
+
+            @if ($ingredients->isEmpty() && $query)
                 <p class="text-sm text-gray-500">
                     Geen ingrediënten gevonden. Probeer een andere zoekterm.
                 </p>
             @else
+
                 <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($ingredients as $ingredient)
                         <x-ingredient-card :ingredient="$ingredient"/>

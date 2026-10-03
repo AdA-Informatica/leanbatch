@@ -9,10 +9,18 @@
     @endif
 
     <div class="p-4">
-        @if (!empty($ingredient['category']))
-            <p class="text-sm font-medium text-green-700">{{ $ingredient['category'] }}</p>
-        @endif
         <h3 class="mt-1 text-lg font-semibold text-gray-900">{{ $ingredient['name'] }}</h3>
+        <p class="text-sm font-semibold text-green-700">{{ $ingredient['brand'] }}</p>
+        @if (!empty($ingredient['category']))
+            <p class="mt-2 text-sm text-gray-700">
+                {{ $ingredient['category'] }}
+            </p>
+        @endif
+        @if (!empty($ingredient['nova']))
+            <p class="mt-2 text-sm text-green-700">
+                Nova &middot; {{ $ingredient['nova'] }}
+            </p>
+        @endif
         <p class="mt-2 text-sm text-gray-500">
             {{ $ingredient['kcal'] }} kcal &middot; per 100 g
         </p>

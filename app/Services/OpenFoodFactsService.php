@@ -30,9 +30,10 @@ class OpenFoodFactsService
                     'search_terms' => $query,
                     'search_simple' => 1,
                     'action' => 'process',
+                    'countries_tags_en' => 'Netherlands',
                     'json' => 1,
                     'page_size' => $pageSize,
-                    'fields' => 'product_name,categories,nutriments,image_front_small_url',
+                    'fields' => 'product_name,brands,categories,nova-group,nutriments,image_front_small_url',
                 ]);
 
             $response->throw();

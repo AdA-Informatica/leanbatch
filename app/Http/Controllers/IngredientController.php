@@ -13,16 +13,20 @@ class IngredientController extends Controller
     {
         $query = trim($request->string('search')->toString());
 
-        $ingredients = $query === ''
-            ? $this->ingredients()
-            : $this->searchIngredients($openFoodFacts, $query);
+        if ($query === '') {
+            return view('ingredients', [
+                'ingredients' => collect(),
+                'query' => $query,
+                'heading' => 'Zoek een ingrediënt op in het zoekveld',
+            ]);
+        }
+
+        $ingredients = $this->searchIngredients($openFoodFacts, $query);
 
         return view('ingredients', [
             'ingredients' => $ingredients,
             'query' => $query,
-            'heading' => $query === ''
-                ? 'Alle ingrediënten'
-                : sprintf('Resultaten voor "%s"', $query),
+            'heading' => sprintf('Resultaten voor "%s"', $query),
         ]);
     }
 
@@ -54,22 +58,14 @@ class IngredientController extends Controller
 
         return [
             'name' => $product['product_name'],
+            'brand' => $product['brands'],
             'category' => $category !== '' ? $category : null,
+            'nova' => round($nutriments['nova-group'] ?? 0),
             'kcal' => round($nutriments['energy-kcal_100g'] ?? 0),
             'protein' => round($nutriments['proteins_100g'] ?? 0, 1),
             'carbs' => round($nutriments['carbohydrates_100g'] ?? 0, 1),
             'fat' => round($nutriments['fat_100g'] ?? 0, 1),
             'image' => $product['image_front_small_url'] ?? null,
         ];
-    }
-
-    private function ingredients(): Collection
-    {
-        return collect([
-            ['name' => 'Kipfilet', 'category' => 'Vlees', 'kcal' => 110, 'protein' => 23, 'carbs' => 0, 'fat' => 2, 'image' => null],
-            ['name' => 'Havermout', 'category' => 'Granen', 'kcal' => 372, 'protein' => 13, 'carbs' => 60, 'fat' => 7, 'image' => null],
-            ['name' => 'Broccoli', 'category' => 'Groente', 'kcal' => 34, 'protein' => 3, 'carbs' => 7, 'fat' => 0.4, 'image' => null],
-            ['name' => 'Griekse yoghurt', 'category' => 'Zuivel', 'kcal' => 97, 'protein' => 9, 'carbs' => 4, 'fat' => 5, 'image' => null],
-        ]);
     }
 }
