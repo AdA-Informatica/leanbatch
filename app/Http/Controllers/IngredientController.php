@@ -6,6 +6,7 @@ use App\Services\OpenFoodFactsService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\RateLimiter;
 
 class IngredientController extends Controller
 {
@@ -21,7 +22,19 @@ class IngredientController extends Controller
             ]);
         }
 
+        $throttleKey = 'search:' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 1)) {
+            return response()->view('ingredients', [
+                'ingredients' => collect(),
+                'query' => $query,
+                'heading' => 'Wacht even voordat je opnieuw zoekt',
+            ], 429);
+        }
+
         $ingredients = $this->searchIngredients($openFoodFacts, $query);
+
+        RateLimiter::hit($throttleKey, 3);
 
         return view('ingredients', [
             'ingredients' => $ingredients,
