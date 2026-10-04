@@ -93,7 +93,7 @@ class IngredientController extends Controller
     private function mapProducts(array $products): Collection
     {
         return collect($products)
-            ->filter(fn (array $product) => !empty($product['product_name']))
+            ->filter(fn (array $product) => !empty($product['product_name']) && !empty($product['code']))
             ->map(fn (array $product) => $this->mapProduct($product))
             ->values();
     }
@@ -103,6 +103,7 @@ class IngredientController extends Controller
         $nutriments = $product['nutriments'] ?? [];
 
         return [
+            'code' => $product['code'],
             'name' => $product['product_name'],
             'brand' => $product['brands'] ?? null,
             'category' => $this->firstCategory($product),

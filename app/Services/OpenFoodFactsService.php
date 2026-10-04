@@ -33,7 +33,7 @@ class OpenFoodFactsService
                     'countries_tags_en' => 'Netherlands',
                     'json' => 1,
                     'page_size' => $pageSize,
-                    'fields' => 'product_name,brands,categories,nova-group,nutriments,image_front_small_url',
+                    'fields' => 'code,product_name,brands,categories,nova-group,nutriments,image_front_small_url',
                 ]);
 
             $response->throw();
