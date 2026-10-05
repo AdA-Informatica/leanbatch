@@ -15,6 +15,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
+    Route::view('/recipes/create', 'recipes.create')->name('recipes.create');
 });
 
 // Authentication:

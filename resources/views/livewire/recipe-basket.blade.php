@@ -33,6 +33,10 @@
                     </button>
                 </li>
             @endforeach
+            <a href="{{ route('recipes.create') }}"
+               class="mt-4 block w-full rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-green-800">
+                Recept maken
+            </a>
         </ul>
     @endif
 </div>

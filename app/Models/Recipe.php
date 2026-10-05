@@ -6,20 +6,17 @@ use MongoDB\Laravel\Eloquent\Model;
 
 class Recipe extends Model
 {
-    // De default connection is sqlite, dus MongoDB expliciet kiezen
     protected $connection = 'mongodb';
     protected $collection = 'recipes';
 
     protected $fillable = [
-        'user_id',
+        'account_id',
         'title',
         'ingredients',
     ];
 
-    protected function casts(): array
+    public function account()
     {
-        return [
-            'ingredients' => 'array',
-        ];
+        return $this->belongsTo(Account::class, 'account_id');
     }
 }

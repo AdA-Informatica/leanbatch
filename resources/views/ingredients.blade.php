@@ -4,6 +4,11 @@
 
 @section('content')
     <div class="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+        @if (session('status'))
+            <p class="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800" role="status">
+                {{ session('status') }}
+            </p>
+        @endif
 
         {{-- zoekenfunctie met knop om max requests te voorkomen --}}
         <section>
