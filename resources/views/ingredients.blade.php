@@ -44,6 +44,10 @@
             </form>
         </section>
 
+        <section>
+            <livewire:recipe-basket />
+        </section>
+
         {{-- overzicht met kaarten --}}
         <section>
             <h1 class="mb-6 text-xl font-semibold text-gray-900">{{ $heading }}</h1>
