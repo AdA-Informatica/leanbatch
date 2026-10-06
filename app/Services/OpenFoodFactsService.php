@@ -15,7 +15,7 @@ class OpenFoodFactsService
 
     public function __construct()
     {
-        $this->baseUrl = config('services.openfoodfacts.url');
+        $this->baseUrl = config('services.openfoodfacts.search_url', 'https://search.openfoodfacts.org');
         $this->userAgent = 'LeanBatch/1.0 (' . config('services.openfoodfacts.contact_email') . ')';
     }
 
@@ -25,20 +25,17 @@ class OpenFoodFactsService
             $response = Http::withUserAgent($this->userAgent)
                 ->connectTimeout(5)
                 ->timeout(12)
-                ->retry(5, 500)
-                ->get($this->baseUrl . '/cgi/search.pl', [
-                    'search_terms' => $query,
-                    'search_simple' => 1,
-                    'action' => 'process',
-                    'countries_tags_en' => 'Netherlands',
-                    'json' => 1,
+                ->retry(2, 500)
+                ->get($this->baseUrl . '/search', [
+                    'q' => $query . ' countries_tags:"en:netherlands"',
+                    'langs' => 'nl,en',
                     'page_size' => $pageSize,
-                    'fields' => 'code,product_name,brands,categories,nova-group,nutriments,image_front_small_url',
+                    'fields' => 'code,product_name,brands,categories,nova_group,nutriments,image_front_small_url',
                 ]);
 
             $response->throw();
 
-            return $response->json('products', []);
+            return $response->json('hits', []);
         } catch (ConnectionException | RequestException $e) {
             Log::error('Open Food Facts search failed', [
                 'query' => $query,
