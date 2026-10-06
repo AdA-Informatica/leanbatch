@@ -75,7 +75,7 @@ class RecipeForm extends Component
         session()->forget(self::SESSION_KEY);
         session()->flash('status', 'Recept opgeslagen.');
 
-        return $this->redirectRoute('ingredients');
+        return $this->redirectRoute('recipes');
     }
 
     public function render()
