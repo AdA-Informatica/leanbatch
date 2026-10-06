@@ -193,6 +193,40 @@
                         </div>
                     </div>
 
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-green-100 rounded-full w-9 h-9 flex items-center justify-center">
+                                <i class="bi bi-calendar-date text-green-500"></i>
+                            </div>
+                            <h2 class="font-bold text-lg">Prepdag voorkeur</h2>
+                            <div class="flex-1 border-t border-gray-200"></div>
+                        </div>
+
+                        <div class="w-full">
+                            <label for="form-mealprep-day">
+                                Welke dag wil je gaan mealpreppen?
+                                <span class="text-green-500">*</span>
+                            </label>
+                            <select
+                                class="w-full appearance-none rounded-2xl border border-gray-300 px-4 py-3 mt-2"
+                                name="prep_day"
+                                id="form-mealprep-day"
+                                required
+                            >
+                                <option value="monday">Maandag</option>
+                                <option value="tuesday">Dinsdag</option>
+                                <option value="wednesday">Woensdag</option>
+                                <option value="thursday">Donderdag</option>
+                                <option value="friday">Vrijdag</option>
+                                <option value="saturday">Zaterdag</option>
+                                <option value="sunday" selected>Zondag</option>
+                            </select>
+                            @error('prep_day')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+
                     {{-- Inloggegevens --}}
                     <div class="flex flex-col gap-4">
                         <div class="flex items-center gap-3">

@@ -19,17 +19,17 @@
                     @else
                         Goedenavond,
                     @endif
-                    {{ auth()->user()->getFullName() }}
+                    {{ auth()->user()->first_name }}
                 </h1>
                 <p class="mt-4 max-w-md text-lg text-gray-600">
                     {{ $quote }}
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="#"
+                    <a href="{{ route('weekly-menu') }}"
                        class="rounded-lg bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
                         Weekmenu plannen
                     </a>
-                    <a href="#"
+                    <a href="{{ route('recipes') }}"
                        class="rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
                         Recepten bekijken
                     </a>
@@ -42,27 +42,18 @@
         {{-- deze week --}}
         <section>
             <div class="mb-6 flex items-center justify-between">
-                <h2 class="text-xl font-semibold text-gray-900">Deze week</h2>
-                <a href="#" class="text-sm font-semibold text-green-700 hover:text-green-800">Bekijk alles</a>
+                <h2 class="text-xl font-semibold text-gray-900">Jouw recepten</h2>
+                <a href="{{ route('recipes') }}" class="text-sm font-semibold text-green-700 hover:text-green-800">Bekijk alles</a>
             </div>
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($recipes as $recipe)
-                    <x-recipe-card :recipe="$recipe"/>
+                    <x-recipes-card :recipe="$recipe"/>
                 @endforeach
             </div>
-        </section>
-
-        {{-- suggestie recepten --}}
-        <section>
-            <div class="mb-6 flex items-center justify-between">
-                <h2 class="text-xl font-semibold text-gray-900">Misschien iets voor jou</h2>
-                <a href="#" class="text-sm font-semibold text-green-700 hover:text-green-800">Alle producten</a>
-            </div>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($products as $product)
-                    <x-product-card :product="$product"/>
-                @endforeach
-            </div>
+            @if(empty($recipes))
+                <p class="text-sm text-gray-500">Je hebt nog geen recepten toegevoegd.</p>
+                <a href="{{ route('recipes') }}" class="text-green-700 hover:text-green-800 text-sm">Maak er een paar</a>
+            @endif
         </section>
     </div>
 @endsection

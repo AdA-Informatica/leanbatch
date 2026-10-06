@@ -23,6 +23,7 @@ class RegisterController extends Controller
             'insertion'     => 'nullable|max:50',
             'last_name'     => 'required|max:255',
             'date_of_birth' => 'required|date',
+            'prep_day'      => 'required',
             'email'         => 'required|email|unique:' . Account::class . ',email',
             'username'      => 'required|max:50|unique:' . Account::class . ',username',
             'password'      => 'required|min:6',
