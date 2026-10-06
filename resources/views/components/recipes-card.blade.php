@@ -13,7 +13,6 @@
     @if ($cover)
         <img src="{{ $cover }}" alt="{{ $recipe->title }}" class="h-40 w-full object-cover">
     @else
-        {{-- placeholder voor images --}}
         <div class="h-40 w-full bg-green-50"></div>
     @endif
 

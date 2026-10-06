@@ -46,16 +46,10 @@ class RecipeForm extends Component
         ];
     }
 
-//    public function save()
-//    {
-//        $this->validate();
-//    }
-
     public function save()
     {
         $this->validate();
 
-        // De productgegevens komen uit de sessie, niet uit de browser
         $ingredients = collect($this->items())
             ->map(fn (array $item) => [
                 'code' => $item['code'],

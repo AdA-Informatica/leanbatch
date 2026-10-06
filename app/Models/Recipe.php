@@ -20,7 +20,6 @@ class Recipe extends Model
         $totals = ['kcal' => 0, 'protein' => 0, 'carbs' => 0, 'fat' => 0];
 
         foreach ($this->ingredients ?? [] as $ingredient) {
-            // Waarden gelden per 100 g/ml, "stuk" kan niet omgerekend worden
             if (!in_array($ingredient['unit'] ?? null, ['g', 'ml'], true)) {
                 continue;
             }
