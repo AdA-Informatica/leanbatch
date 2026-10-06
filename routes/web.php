@@ -11,13 +11,12 @@ use App\Http\Controllers\Authentication\LogoutController;
 use App\Http\Controllers\Authentication\RegisterController;
 
 Route::redirect('/', '/home');
-Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
 
 Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
     // Wachtwoord wijzigen
     Route::get('/profile/password', [ChangePasswordController::class, 'show'])
