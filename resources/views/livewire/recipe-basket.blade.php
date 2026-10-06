@@ -12,7 +12,7 @@
         @endif
     </div>
 
-    @if ($items->isEmpty())
+    @if (empty($this->items))
         <p class="mt-3 text-sm text-gray-500">
             Nog geen ingrediënten gekozen. Voeg ze toe vanuit de zoekresultaten.
         </p>
