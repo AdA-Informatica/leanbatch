@@ -2,12 +2,13 @@
 
 namespace App\Livewire;
 
+use Illuminate\Contracts\View\View;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class RecipeBasket extends Component
 {
-    private const SESSION_KEY = 'recipe_basket';
+    private const string SESSION_KEY = 'recipe_basket';
 
     public array $items = [];
 
@@ -21,12 +22,11 @@ class RecipeBasket extends Component
     {
         $code = (string) ($ingredient['code'] ?? '');
 
-        if ($code === '' || collect($this->items)->contains('code', $code)) {
+        if ($code === '' || isset($this->items[$code])) {
             return;
         }
 
-        $this->items[] = [
-            'code' => $code,
+        $this->items[$code] = [
             'name' => (string) ($ingredient['name'] ?? ''),
             'brand' => $ingredient['brand'] ?? null,
             'image' => $ingredient['image'] ?? null,
@@ -39,12 +39,10 @@ class RecipeBasket extends Component
         $this->persist();
     }
 
+    // code om dubbele ingredienten te voorkomen
     public function remove(string $code): void
     {
-        $this->items = collect($this->items)
-            ->reject(fn (array $item) => $item['code'] === $code)
-            ->values()
-            ->all();
+        unset($this->items[$code]);
 
         $this->persist();
     }
@@ -55,7 +53,7 @@ class RecipeBasket extends Component
         $this->persist();
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.recipe-basket');
     }

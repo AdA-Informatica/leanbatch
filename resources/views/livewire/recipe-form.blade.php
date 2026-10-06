@@ -12,37 +12,39 @@
     <div>
         <h2 class="mb-3 text-sm font-medium text-gray-700">Ingrediënten</h2>
 
-        <ul class="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
-            @foreach ($items as $item)
-                <li wire:key="line-{{ $item['code'] }}" class="flex flex-wrap items-start gap-3 p-4">
-                    <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-medium text-gray-900">{{ $item['name'] }}</p>
-                        @if (!empty($item['brand']))
-                            <p class="truncate text-xs text-gray-500">{{ $item['brand'] }}</p>
-                        @endif
-                    </div>
-
-                    <div>
-                        <div class="flex gap-2">
-                            <input type="number" step="any" min="0"
-                                   wire:model="lines.{{ $item['code'] }}.quantity"
-                                   aria-label="Hoeveelheid {{ $item['name'] }}" placeholder="0"
-                                   class="w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
-                            <select wire:model="lines.{{ $item['code'] }}.unit"
-                                    aria-label="Eenheid {{ $item['name'] }}"
-                                    class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
-                                <option value="g">g</option>
-                                <option value="ml">ml</option>
-                                <option value="stuk">stuk</option>
-                            </select>
+        <div class="rounded-2xl border border-gray-200 bg-white">
+            <ul class="divide-y divide-gray-100">
+                @foreach ($items as $code => $item)
+                    <li wire:key="line-{{ $code }}" class="flex flex-wrap items-start gap-3 p-4">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-medium text-gray-900">{{ $item['name'] }}</p>
+                            @if (!empty($item['brand']))
+                                <p class="truncate text-xs text-gray-500">{{ $item['brand'] }}</p>
+                            @endif
                         </div>
-                        @error('lines.' . $item['code'] . '.quantity')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </li>
-            @endforeach
-        </ul>
+
+                        <div>
+                            <div class="flex gap-2">
+                                <input type="number" step="any" min="0"
+                                       wire:model="lines.{{ $code }}.quantity"
+                                       aria-label="Hoeveelheid {{ $item['name'] }}" placeholder="0"
+                                       class="w-24 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
+                                <select wire:model="lines.{{ $code }}.unit"
+                                        aria-label="Eenheid {{ $item['name'] }}"
+                                        class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
+                                    <option value="g">g</option>
+                                    <option value="ml">ml</option>
+                                    <option value="stuk">stuk</option>
+                                </select>
+                            </div>
+                            @error('lines.' . $code . '.quantity')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
     </div>
 
     <div class="flex items-center gap-4">

@@ -2,27 +2,30 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Recipe;
+use Illuminate\Contracts\View\View;
+use Livewire\Component;
 
 class RecipeForm extends Component
 {
-    private const SESSION_KEY = 'recipe_basket';
+    private const string SESSION_KEY = 'recipe_basket';
 
     public string $title = '';
 
     public array $lines = [];
 
-    public function mount()
+    public function mount(): void
     {
         $items = $this->items();
 
         if ($items === []) {
-            return $this->redirectRoute('ingredients');
+            $this->redirectRoute('ingredients');
+
+            return;
         }
 
-        foreach ($items as $item) {
-            $this->lines[$item['code']] = ['quantity' => '', 'unit' => 'g'];
+        foreach (array_keys($items) as $code) {
+            $this->lines[$code] = ['quantity' => '', 'unit' => 'g'];
         }
     }
 
@@ -46,13 +49,13 @@ class RecipeForm extends Component
         ];
     }
 
-    public function save()
+    public function save(): void
     {
         $this->validate();
 
         $ingredients = collect($this->items())
-            ->map(fn (array $item) => [
-                'code' => $item['code'],
+            ->map(fn (array $item, int|string $code) => [
+                'code' => (string) $code,
                 'name' => $item['name'],
                 'brand' => $item['brand'] ?? null,
                 'image' => $item['image'] ?? null,
@@ -60,8 +63,8 @@ class RecipeForm extends Component
                 'protein' => $item['protein'],
                 'carbs' => $item['carbs'],
                 'fat' => $item['fat'],
-                'quantity' => (float) $this->lines[$item['code']]['quantity'],
-                'unit' => $this->lines[$item['code']]['unit'],
+                'quantity' => (float) $this->lines[$code]['quantity'],
+                'unit' => $this->lines[$code]['unit'],
             ])
             ->values()
             ->all();
@@ -75,10 +78,10 @@ class RecipeForm extends Component
         session()->forget(self::SESSION_KEY);
         session()->flash('status', 'Recept opgeslagen.');
 
-        return $this->redirectRoute('recipes');
+        $this->redirectRoute('recipes');
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.recipe-form', ['items' => $this->items()]);
     }
