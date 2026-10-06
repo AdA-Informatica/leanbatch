@@ -12,9 +12,9 @@
                     {{ ucfirst(now()->locale('nl')->translatedFormat('l j F')) }}
                 </p>
                 <h1 class="mt-3 text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-                    @if (now()->hour < 12)
+                    @if (now('Europe/Amsterdam')->hour < 12)
                         Goedemorgen,
-                    @elseif (now()->hour < 18)
+                    @elseif (now('Europe/Amsterdam')->hour < 18)
                         Goedemiddag,
                     @else
                         Goedenavond,
