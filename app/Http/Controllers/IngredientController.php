@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\OpenFoodFactsService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
@@ -93,7 +94,7 @@ class IngredientController extends Controller
     private function mapProducts(array $products): Collection
     {
         return collect($products)
-            ->filter(fn (array $product) => !empty($product['product_name']))
+            ->filter(fn (array $product) => !empty($product['product_name']) && !empty($product['code']))
             ->map(fn (array $product) => $this->mapProduct($product))
             ->values();
     }
@@ -103,10 +104,11 @@ class IngredientController extends Controller
         $nutriments = $product['nutriments'] ?? [];
 
         return [
+            'code' => $product['code'],
             'name' => $product['product_name'],
-            'brand' => $product['brands'] ?? null,
+            'brand' => $this->brand($product),
             'category' => $this->firstCategory($product),
-            'nova' => round($nutriments['nova-group'] ?? 0),
+            'nova' => round($product['nova_group'] ?? $nutriments['nova-group'] ?? 0),
             'kcal' => round($nutriments['energy-kcal_100g'] ?? 0),
             'protein' => round($nutriments['proteins_100g'] ?? 0, 1),
             'carbs' => round($nutriments['carbohydrates_100g'] ?? 0, 1),
@@ -115,9 +117,17 @@ class IngredientController extends Controller
         ];
     }
 
+    private function brand(array $product): ?string
+    {
+        $brand = implode(', ', Arr::wrap($product['brands'] ?? []));
+
+        return $brand !== '' ? $brand : null;
+    }
+
     private function firstCategory(array $product): ?string
     {
-        $category = trim(explode(',', $product['categories'] ?? '')[0]);
+        $categories = Arr::wrap($product['categories'] ?? []);
+        $category = trim(explode(',', $categories[0] ?? '')[0]);
 
         return $category !== '' ? $category : null;
     }

@@ -19,7 +19,7 @@
                     @else
                         Goedenavond,
                     @endif
-                    {{ auth()->user()?->first_name }}
+                    {{ auth()->user()->getFullName() }}
                 </h1>
                 <p class="mt-4 max-w-md text-lg text-gray-600">
                     {{ $quote }}
