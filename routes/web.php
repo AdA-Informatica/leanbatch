@@ -19,9 +19,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
     // Wachtwoord wijzigen
-    Route::get('/profile/password', [ChangePasswordController::class, 'show'])
+    Route::get('/profile/change-password', [ChangePasswordController::class, 'show'])
         ->name('profile.password.edit');
-    Route::post('/profile/password', [ChangePasswordController::class, 'update'])
+    Route::post('/profile/change-password', [ChangePasswordController::class, 'update'])
         ->name('profile.password');
 });
 

@@ -65,7 +65,7 @@
 
             <button
                 type="submit"
-                class="w-full rounded-xl bg-green-700 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-green-800"
+                class="cursor-pointer w-full rounded-xl bg-green-700 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-green-800"
             >
                 Wachtwoord opslaan
             </button>

@@ -8,18 +8,13 @@
 
     {{-- Profiel header --}}
     <section class="text-center">
-
         <div class="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-green-100 text-3xl font-bold text-green-800 shadow-sm ring-4 ring-green-50">
+            {{ strtoupper(substr(auth()->user()->getFullName() ?? 'G', 0, 1)) }}
         </div>
-
-        <p class="mb-1 text-sm font-semibold tracking-wide text-green-700">
-            JOUW PROFIEL
-        </p>
-
+        <p class="mb-1 text-sm font-semibold tracking-wide text-green-700">JOUW PROFIEL</p>
         <h1 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
+            {{ auth()->user()->getFullName() ?? 'Gebruiker' }}
         </h1>
-
-
     </section>
 
 

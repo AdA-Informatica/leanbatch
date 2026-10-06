@@ -11,7 +11,7 @@ class ChangePasswordController extends Controller
 {
     public function show(): View
     {
-        return view('password-change');
+        return view('change-password');
     }
 
     public function update(Request $request): RedirectResponse

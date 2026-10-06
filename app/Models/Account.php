@@ -23,6 +23,17 @@ class Account extends Authenticatable
         'password',
     ];
 
+    public function getFullName(): string
+    {
+        $parts = array_filter([
+            $this->first_name,
+            $this->insertion,
+            $this->last_name,
+        ]);
+
+        return implode(' ', $parts);
+    }
+
     protected function casts(): array
     {
         return [
