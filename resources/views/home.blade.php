@@ -12,7 +12,14 @@
                     {{ ucfirst(now()->locale('nl')->translatedFormat('l j F')) }}
                 </p>
                 <h1 class="mt-3 text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-                    Goedemorgen, {{ auth()->user()?->name ?? 'sporter' }}
+                    @if (now()->hour < 12)
+                        Goedemorgen,
+                    @elseif (now()->hour < 18)
+                        Goedemiddag,
+                    @else
+                        Goedenavond,
+                    @endif
+                    {{ auth()->user()?->first_name }}
                 </h1>
                 <p class="mt-4 max-w-md text-lg text-gray-600">
                     {{ $quote }}
