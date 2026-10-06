@@ -28,6 +28,7 @@ class RecipeBasket extends Component
         }
 
         $this->items[$code] = [
+            'code' => $code,
             'name' => (string) ($ingredient['name'] ?? ''),
             'brand' => $ingredient['brand'] ?? null,
             'image' => $ingredient['image'] ?? null,

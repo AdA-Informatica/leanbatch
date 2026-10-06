@@ -24,6 +24,7 @@ class RecipeController extends Controller
         $ingredients = collect($recipe->ingredients ?? []);
 
         return [
+            'code' => $recipe->code,
             'title' => $recipe->title,
             'cover' => $ingredients->pluck('image')->filter()->first(),
             'count' => $ingredients->count(),
