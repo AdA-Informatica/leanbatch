@@ -17,6 +17,7 @@ class RecipeBasket extends Component
         $this->items = session(self::SESSION_KEY, []);
     }
 
+    // Livewire link naar een button in de blade file ingredient-card.blade.php
     #[On('ingredient-added')]
     public function add(array $ingredient): void
     {

@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use MongoDB\Laravel\Eloquent\Model;
+use MongoDB\Laravel\Relations\BelongsTo;
 
 class Recipe extends Model
 {
     protected $connection = 'mongodb';
-    protected $collection = 'recipes';
+    protected string $collection = 'recipes';
 
     protected $fillable = [
         'account_id',
@@ -15,6 +16,7 @@ class Recipe extends Model
         'ingredients',
     ];
 
+    // TODO: methode gaan gebruiken
     public function getTotalsAttribute(): array
     {
         $totals = ['kcal' => 0, 'protein' => 0, 'carbs' => 0, 'fat' => 0];
@@ -34,7 +36,7 @@ class Recipe extends Model
         return array_map(fn ($value) => round($value), $totals);
     }
 
-    public function account()
+    public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class, 'account_id');
     }
