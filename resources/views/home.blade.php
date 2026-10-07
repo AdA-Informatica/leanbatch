@@ -45,14 +45,15 @@
                 <h2 class="text-xl font-semibold text-gray-900">Jouw recepten</h2>
                 <a href="{{ route('recipes') }}" class="text-sm font-semibold text-green-700 hover:text-green-800">Bekijk alles</a>
             </div>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($recipes as $recipe)
-                    <x-recipes-card :recipe="$recipe"/>
-                @endforeach
-            </div>
-            @if(empty($recipes))
+            @if ($recipes->isEmpty())
                 <p class="text-sm text-gray-500">Je hebt nog geen recepten toegevoegd.</p>
                 <a href="{{ route('recipes') }}" class="text-green-700 hover:text-green-800 text-sm">Maak er een paar</a>
+            @else
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($recipes as $recipe)
+                        <x-recipes-card :recipe="$recipe"/>
+                    @endforeach
+                </div>
             @endif
         </section>
     </div>
