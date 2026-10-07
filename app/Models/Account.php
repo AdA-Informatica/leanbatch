@@ -14,6 +14,7 @@ class Account extends Authenticatable
         'insertion',
         'last_name',
         'date_of_birth',
+        'prep_day',
         'username',
         'email',
         'password',
@@ -32,6 +33,19 @@ class Account extends Authenticatable
         ]);
 
         return implode(' ', $parts);
+    }
+
+    public function getPrepDayInt(): int {
+        return match (strtolower($this->prep_day)) {
+            'monday' => 1,
+            'tuesday' => 2,
+            'wednesday' => 3,
+            'thursday' => 4,
+            'friday' => 5,
+            'saturday' => 6,
+            'sunday' => 0,
+            default => -1, // Invalid prep_day
+        };
     }
 
     protected function casts(): array

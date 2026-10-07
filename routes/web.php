@@ -13,11 +13,13 @@ use App\Http\Controllers\Authentication\RegisterController;
 
 Route::redirect('/', '/home');
 
-
 Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
     Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes');
+    Route::get('/weekly-menu', function () {
+        return view('weekly_menu');
+    })->name('weekly-menu');
     Route::view('/recipes/create', 'recipes.create')->name('recipes.create');
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
