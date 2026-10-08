@@ -10,6 +10,7 @@ use App\Http\Controllers\Authentication\ChangePasswordController;
 use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\Authentication\LogoutController;
 use App\Http\Controllers\Authentication\RegisterController;
+use App\Http\Controllers\Authentication\EditProfileController;
 
 Route::redirect('/', '/home');
 
@@ -28,6 +29,13 @@ Route::middleware('auth')->group(function () {
         ->name('profile.password.edit');
     Route::post('/profile/change-password', [ChangePasswordController::class, 'update'])
         ->name('profile.password');
+
+    // overige gegevens wijzigen
+    Route::get('/profile/edit', [EditProfileController::class, 'show'])
+        ->name('profile.edit');
+
+    Route::post('/profile/edit', [EditProfileController::class, 'update'])
+        ->name('profile.update');
 });
 
 // Authentication:
