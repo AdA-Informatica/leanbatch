@@ -21,7 +21,10 @@
 /storage/*.key
 /storage/pail
 /vendor
+# csv data vanuit de open food facts api
 /data
+# recepten en accounts voor het seeden van de database
+/database/seeders/generated
 _ide_helper.php
 Homestead.json
 Homestead.yaml
