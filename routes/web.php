@@ -10,6 +10,7 @@ use App\Http\Controllers\Authentication\ChangePasswordController;
 use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\Authentication\LogoutController;
 use App\Http\Controllers\Authentication\RegisterController;
+use App\Http\Controllers\BarcodeController;
 
 Route::redirect('/', '/home');
 
@@ -28,6 +29,9 @@ Route::middleware('auth')->group(function () {
         ->name('profile.password.edit');
     Route::post('/profile/change-password', [ChangePasswordController::class, 'update'])
         ->name('profile.password');
+
+    Route::get('/scan', [BarcodeController::class, 'index'])->name('scan');
+    Route::post('/scan/lookup', [BarcodeController::class, 'lookup'])->name('scan.lookup');
 });
 
 // Authentication:
