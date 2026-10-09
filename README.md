@@ -1,58 +1,101 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## Testdata seeden
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+De testaccounts en recepten staan niet in de repository (`/data` en `/database/seeders/generated` staan in `.gitignore`). Maak ze zo opnieuw aan.
 
-## About Laravel
+### 1. Open Food Facts-data downloaden
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Download de CSV-export van Open Food Facts en zet hem in `data/raw/`:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+mkdir -p data/raw
+curl -L -o data/raw/en.openfoodfacts.org.products.csv.gz \
+  https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Dataset filteren
 
-## Contributing
+`ConvertOFFData.py` filtert Nederlandse producten met bruikbare voedingswaarden en schrijft `data/processed/ingredients.csv`:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+python ConvertOFFData.py
+```
 
-## Code of Conduct
+### 3. Ingrediënten opzoeken
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+`FindOFFIngredients.py` zoekt producten op naam in `ingredients.csv` en toont ze als JSON, met barcode, merk, categorie en voedingswaarden per 100 g:
 
-## Security Vulnerabilities
+```
+python FindOFFIngredients.py
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4. Seed-bestanden maken
 
-## License
+Maak in `database/seeders/generated/` twee bestanden.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**`users.json`**: de testaccounts
+
+```json
+[
+  {
+    "first_name": "Emma",
+    "insertion": null,
+    "last_name": "Bakker",
+    "date_of_birth": "2002-04-12",
+    "prep_day": "sunday",
+    "username": "emma.bakker.test",
+    "email": "emma.bakker.test@example.com",
+    "password": "Test12345!"
+  }
+]
+```
+
+**`recipes.json`**: recepten, gekoppeld aan een account via `account_email`
+
+```json
+[
+  {
+    "account_email": "emma.bakker.test@example.com",
+    "title": "Linzen met worteltjes en yoghurt",
+    "ingredients": [
+      {
+        "code": "3083680600965",
+        "name": "Linzen Lentilles",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 116.0,
+        "protein": 8.7,
+        "carbs": 16.0,
+        "fat": 0.4,
+        "quantity": 150,
+        "unit": "g"
+      }
+    ]
+  }
+]
+```
+
+Gebruik voor elk ingrediënt de gegevens uit `ingredients.csv` (waarden per 100 g). `quantity` is de hoeveelheid in `unit` (`g` of `ml`). Elk `account_email` moet in `users.json` staan, en een titel mag per account maar één keer voorkomen.
+
+### 5. Database seeden
+
+```
+php artisan db:seed
+```
+
+De seeders maken alleen accounts en recepten aan die nog niet bestaan. Ze zijn dus veilig opnieuw te draaien.
+
+## Recommender starten (Flask)
+
+```
+cd python
+python -m venv .venv
+source .venv/bin/activate        # fish: source .venv/bin/activate.fish
+pip install flask pymongo scikit-learn numpy python-dotenv
+python app.py
+```
+
+Maak naast `app.py` een `.env` met `DB_URI` en `DB_DATABASE` (dezelfde waarden als in de Laravel `.env`). Test de API met:
+
+```
+curl localhost:5000/recommend/<account_id>
+```
