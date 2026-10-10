@@ -13,8 +13,8 @@ class Recipe extends Model
     protected $fillable = [
         'account_id',
         'title',
-        'ingredients',
         'tags',
+        'ingredients',
     ];
 
     // TODO: methode gaan gebruiken

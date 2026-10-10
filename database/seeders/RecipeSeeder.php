@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Account;
 use App\Models\Recipe;
+use App\Models\Recommendation;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -16,7 +17,7 @@ class RecipeSeeder extends Seeder
      */
     public function run(): void
     {
-        // Lees de gegenereerde recepten uit het JSON-bestand.
+        // Lees de recepten uit het JSON-bestand.
         $path = database_path('seeders/generated/recipes.json');
 
         if (!File::exists($path)) {
@@ -31,12 +32,13 @@ class RecipeSeeder extends Seeder
             throw new RuntimeException('Het receptenbestand bevat ongeldige JSON.');
         }
 
+        // Verwijder de oude recepten en de aanbevelingen die daarnaar verwijzen.
+        Recommendation::truncate();
+        Recipe::truncate();
+
         foreach ($recipes as $recipeData) {
             // Zoek het account op via het e-mailadres uit het JSON-bestand.
-            $account = Account::where(
-                'email',
-                $recipeData['account_email']
-            )->first();
+            $account = Account::where('email', $recipeData['account_email'])->first();
 
             if (!$account) {
                 throw new RuntimeException(
@@ -44,22 +46,17 @@ class RecipeSeeder extends Seeder
                 );
             }
 
-            // Zoek een bestaand recept of maak een nieuw recept aan.
-            $recipe = Recipe::firstOrNew([
-                'account_id' => (string) $account->getKey(),
-                'title' => $recipeData['title'],
-            ]);
-
-            // Vul ingrediënten alleen bij nieuwe recepten in.
-            // Zo overschrijven we geen bestaande receptgegevens.
-            if (!$recipe->exists) {
-                $recipe->ingredients = $recipeData['ingredients'];
-            }
-
-            // Werk de tags ook bij voor reeds bestaande seedrecepten.
-            $recipe->tags = $recipeData['tags'] ?? [];
-
-            $recipe->save();
+            // Koppel het recept aan het account en voorkom dubbele recepten.
+            Recipe::firstOrCreate(
+                [
+                    'account_id' => (string) $account->getKey(),
+                    'title' => $recipeData['title'],
+                ],
+                [
+                    'tags' => $recipeData['tags'] ?? [],
+                    'ingredients' => $recipeData['ingredients'],
+                ]
+            );
         }
     }
 }
