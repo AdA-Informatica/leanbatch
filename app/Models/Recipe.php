@@ -14,6 +14,7 @@ class Recipe extends Model
         'account_id',
         'title',
         'ingredients',
+        'tags',
     ];
 
     // TODO: methode gaan gebruiken
