@@ -22,19 +22,21 @@ class EditProfileController extends Controller
         $user = auth()->user();
 
         $validated = $request->validate([
-            'first_name'    => 'required|max:255',
-            'insertion'     => 'nullable|max:50',
-            'last_name'     => 'required|max:255',
+            'first_name' => 'required|max:255',
+            'insertion' => 'nullable|max:50',
+            'last_name' => 'required|max:255',
             'date_of_birth' => 'required|date',
-            'email'         => 'required|email|unique:' . Account::class . ',email,' . $user->id,
-            'username'      => 'required|max:50|unique:' . Account::class . ',username,' . $user->id,
+            'prep_day' => 'required|in:monday,tuesday,wednesday,thursday,friday,saturday,sunday',
+            'email' => 'required|email|unique:' . Account::class . ',email,' . $user->id,
+            'username' => 'required|max:50|unique:' . Account::class . ',username,' . $user->id,
         ], [
-            'required'        => 'Dit veld is verplicht.',
-            'max'             => 'Maximaal :max tekens toegestaan.',
-            'date'            => 'Vul een geldige datum in.',
-            'email'           => 'Vul een geldig e-mailadres in.',
-            'email.unique'    => 'Dit e-mailadres is al in gebruik.',
+            'required' => 'Dit veld is verplicht.',
+            'max' => 'Maximaal :max tekens toegestaan.',
+            'date' => 'Vul een geldige datum in.',
+            'email' => 'Vul een geldig e-mailadres in.',
+            'email.unique' => 'Dit e-mailadres is al in gebruik.',
             'username.unique' => 'Deze gebruikersnaam is al in gebruik.',
+            'prep_day.in' => 'Kies een geldige prepdag.',
         ]);
 
         $user->update($validated);
