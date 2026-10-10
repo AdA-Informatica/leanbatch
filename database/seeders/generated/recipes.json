@@ -1,0 +1,2690 @@
+[
+  {
+    "account_email": "emma.bakker.test@example.com",
+    "title": "Linzen met worteltjes en yoghurt",
+    "ingredients": [
+      {
+        "code": "3083680600965",
+        "name": "Linzen Lentilles",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 116.0,
+        "protein": 8.7,
+        "carbs": 16.0,
+        "fat": 0.4,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "23004924",
+        "name": "Biologische Yoghurt",
+        "brand": "Mama Nature",
+        "image": null,
+        "kcal": 37.0,
+        "protein": 4.5,
+        "carbs": 4.0,
+        "fat": 0.5,
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "code": "3265470005048",
+        "name": "Huile Isio 4 BIO",
+        "brand": "Lesieur",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "emma.bakker.test@example.com",
+    "title": "Kikkererwten met ratatouille en pita",
+    "ingredients": [
+      {
+        "code": "0011110121165",
+        "name": "GARBANZO BEANS",
+        "brand": "simple truth organic",
+        "image": null,
+        "kcal": 92.3,
+        "protein": 5.4,
+        "carbs": 15.4,
+        "fat": 1.5,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "3083681009767",
+        "name": "Ratatouille Bonduelle",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 72.0,
+        "protein": 1.3,
+        "carbs": 5.7,
+        "fat": 4.1,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20114350",
+        "name": "Pitabroodjes",
+        "brand": "Lidl",
+        "image": null,
+        "kcal": 244.0,
+        "protein": 8.4,
+        "carbs": 48.5,
+        "fat": 1.0,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "emma.bakker.test@example.com",
+    "title": "Zwarte bonen bowl met mais en kaas",
+    "ingredients": [
+      {
+        "code": "3083681007800",
+        "name": "Bonduelle Zwarte Bonen",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 106.0,
+        "protein": 7.3,
+        "carbs": 13.0,
+        "fat": 1.1,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "20302313",
+        "name": "kidney bonen en mais in tomaten saus",
+        "brand": "Freshona",
+        "image": null,
+        "kcal": 81.0,
+        "protein": 4.8,
+        "carbs": 12.0,
+        "fat": 0.5,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "2313151503305",
+        "name": "Biologische Kaas Jong 30+",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 278.0,
+        "protein": 29.0,
+        "carbs": 6.0,
+        "fat": 18.0,
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "code": "20482077",
+        "name": "Sushi Rice",
+        "brand": "Vitasia",
+        "image": null,
+        "kcal": 354.0,
+        "protein": 6.7,
+        "carbs": 80.4,
+        "fat": 0.4,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "emma.bakker.test@example.com",
+    "title": "Pasta met doperwtjes en jonge kaas",
+    "ingredients": [
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012767",
+        "name": "Doperwtjes & Worteltjes / Petits Pois & Carottes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 43.1,
+        "protein": 3.5,
+        "carbs": 7.2,
+        "fat": 0.5,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "2313151503305",
+        "name": "Biologische Kaas Jong 30+",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 278.0,
+        "protein": 29.0,
+        "carbs": 6.0,
+        "fat": 18.0,
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "code": "3265470005048",
+        "name": "Huile Isio 4 BIO",
+        "brand": "Lesieur",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "daan.visser.test@example.com",
+    "title": "Volkorenbrood met cottage cheese en zalmhaasje",
+    "ingredients": [
+      {
+        "code": "06894573",
+        "name": "Volkorenbrood heel",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 220.0,
+        "protein": 11.0,
+        "carbs": 37.0,
+        "fat": 1.5,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "23009790",
+        "name": "Cottage Cheese",
+        "brand": "",
+        "image": null,
+        "kcal": 103.0,
+        "protein": 12.2,
+        "carbs": 2.7,
+        "fat": 4.6,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "2351935006536",
+        "name": "Zalmhaasje gerookt",
+        "brand": "Albert heijn",
+        "image": null,
+        "kcal": 210.0,
+        "protein": 21.0,
+        "carbs": 0.0,
+        "fat": 14.0,
+        "quantity": 50,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "daan.visser.test@example.com",
+    "title": "Kwarkbowl met bosbessen en notenmix",
+    "ingredients": [
+      {
+        "code": "23065123",
+        "name": "Magere Franse kwark | Naturel",
+        "brand": "Aldi Milsani",
+        "image": null,
+        "kcal": 50.0,
+        "protein": 8.4,
+        "carbs": 4.0,
+        "fat": 0.0,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "2848768008535",
+        "name": "Bosbessen kwark",
+        "brand": "Melkunie",
+        "image": null,
+        "kcal": 72.0,
+        "protein": 10.0,
+        "carbs": 6.5,
+        "fat": 0.2,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20815394",
+        "name": "Mixed fruit and nut",
+        "brand": "Alesto",
+        "image": null,
+        "kcal": 497.0,
+        "protein": 11.2,
+        "carbs": 40.9,
+        "fat": 30.4,
+        "quantity": 30,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "daan.visser.test@example.com",
+    "title": "BBQ zalm met aardappelen en doperwtjes",
+    "ingredients": [
+      {
+        "code": "2326474407731",
+        "name": "BBQ Zalmfilet Smokey Marinade",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 266.0,
+        "protein": 18.0,
+        "carbs": 1.1,
+        "fat": 21.0,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "20134297",
+        "name": "Baked Potatoes [Backkartoffel]",
+        "brand": "Chef Select",
+        "image": null,
+        "kcal": 75.0,
+        "protein": 2.0,
+        "carbs": 15.5,
+        "fat": 0.1,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012767",
+        "name": "Doperwtjes & Worteltjes / Petits Pois & Carottes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 43.1,
+        "protein": 3.5,
+        "carbs": 7.2,
+        "fat": 0.5,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "daan.visser.test@example.com",
+    "title": "Pasta met linzen en jonge kaas",
+    "ingredients": [
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083680600965",
+        "name": "Linzen Lentilles",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 116.0,
+        "protein": 8.7,
+        "carbs": 16.0,
+        "fat": 0.4,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "2398999904170",
+        "name": "Goudse kaas belegen 30+",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 304.0,
+        "protein": 31.0,
+        "carbs": 0.0,
+        "fat": 20.0,
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "code": "20163419",
+        "name": "Tomato Passata",
+        "brand": "Baresa",
+        "image": null,
+        "kcal": 40.0,
+        "protein": 1.8,
+        "carbs": 7.2,
+        "fat": 0.1,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sophie.vries.test@example.com",
+    "title": "Pita met hummus en ratatouille",
+    "ingredients": [
+      {
+        "code": "20114350",
+        "name": "Pitabroodjes",
+        "brand": "Lidl",
+        "image": null,
+        "kcal": 244.0,
+        "protein": 8.4,
+        "carbs": 48.5,
+        "fat": 1.0,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "20650254",
+        "name": "Hummus zongedroogde tomaat",
+        "brand": "Baresa, Lidl",
+        "image": null,
+        "kcal": 325.0,
+        "protein": 7.2,
+        "carbs": 8.6,
+        "fat": 28.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "3245390221780",
+        "name": "Ratatouille A la provençale",
+        "brand": "Carrefour, Reflets de France",
+        "image": null,
+        "kcal": 70.0,
+        "protein": 1.2,
+        "carbs": 5.0,
+        "fat": 4.3,
+        "quantity": 120,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sophie.vries.test@example.com",
+    "title": "Mediterrane kikkererwtensalade",
+    "ingredients": [
+      {
+        "code": "0011110121165",
+        "name": "GARBANZO BEANS",
+        "brand": "simple truth organic",
+        "image": null,
+        "kcal": 92.3,
+        "protein": 5.4,
+        "carbs": 15.4,
+        "fat": 1.5,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "3245390221780",
+        "name": "Ratatouille A la provençale",
+        "brand": "Carrefour, Reflets de France",
+        "image": null,
+        "kcal": 70.0,
+        "protein": 1.2,
+        "carbs": 5.0,
+        "fat": 4.3,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20435646",
+        "name": "PARMIGIANO REGGIANO DOP",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 402.0,
+        "protein": 32.4,
+        "carbs": 0.0,
+        "fat": 29.7,
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "code": "3265470005048",
+        "name": "Huile Isio 4 BIO",
+        "brand": "Lesieur",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sophie.vries.test@example.com",
+    "title": "Baguette met geitenkaas en uitjes",
+    "ingredients": [
+      {
+        "code": "2200760000694",
+        "name": "Baguette / Stokbrood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 233.0,
+        "protein": 7.0,
+        "carbs": 47.0,
+        "fat": 1.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "2272536004861",
+        "name": "Hollandse Geiten kaas FENEGRIEK Jong Belegen stuk",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 429.0,
+        "protein": 26.0,
+        "carbs": 0.5,
+        "fat": 37.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "23076945",
+        "name": "Amsterdamse uitjes",
+        "brand": "All Seasons",
+        "image": null,
+        "kcal": 43.0,
+        "protein": 0.7,
+        "carbs": 8.5,
+        "fat": 0.5,
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "code": "3245390221780",
+        "name": "Ratatouille A la provençale",
+        "brand": "Carrefour, Reflets de France",
+        "image": null,
+        "kcal": 70.0,
+        "protein": 1.2,
+        "carbs": 5.0,
+        "fat": 4.3,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sophie.vries.test@example.com",
+    "title": "Pasta met ratatouille en parmigiano",
+    "ingredients": [
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083681009767",
+        "name": "Ratatouille Bonduelle",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 72.0,
+        "protein": 1.3,
+        "carbs": 5.7,
+        "fat": 4.1,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20435646",
+        "name": "PARMIGIANO REGGIANO DOP",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 402.0,
+        "protein": 32.4,
+        "carbs": 0.0,
+        "fat": 29.7,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "noah.jansen.test@example.com",
+    "title": "Meergranenbrood met mosterdkaas en uitjes",
+    "ingredients": [
+      {
+        "code": "2271097002491",
+        "name": "stevig meergranen brood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 270.0,
+        "protein": 12.0,
+        "carbs": 37.0,
+        "fat": 7.0,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "0817457609775",
+        "name": "Mosterd Kaasblokjes",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 362.0,
+        "protein": 23.0,
+        "carbs": 0.0,
+        "fat": 30.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "23076945",
+        "name": "Amsterdamse uitjes",
+        "brand": "All Seasons",
+        "image": null,
+        "kcal": 43.0,
+        "protein": 0.7,
+        "carbs": 8.5,
+        "fat": 0.5,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "noah.jansen.test@example.com",
+    "title": "Bruinbrood met Goudse kaas en worteltjes",
+    "ingredients": [
+      {
+        "code": "2244863003190",
+        "name": "Bruin brood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 254.0,
+        "protein": 10.0,
+        "carbs": 45.0,
+        "fat": 2.6,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "20083182",
+        "name": "Geraspte Belegen Goudse 48+ Kaas",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 392.0,
+        "protein": 25.8,
+        "carbs": 2.6,
+        "fat": 30.9,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "noah.jansen.test@example.com",
+    "title": "Grillworst met aardappelen en erwten",
+    "ingredients": [
+      {
+        "code": "2302538304260",
+        "name": "Grillworst met Zaanlander Kaas",
+        "brand": "Albert Hein",
+        "image": null,
+        "kcal": 263.0,
+        "protein": 14.0,
+        "carbs": 4.5,
+        "fat": 21.0,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20306120",
+        "name": "iets kruimige aardappelen",
+        "brand": "Quik's Verse Aardappelen B.V., Finest Gourmet",
+        "image": null,
+        "kcal": 88.0,
+        "protein": 2.0,
+        "carbs": 19.0,
+        "fat": 0.0,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "3083680004053",
+        "name": "Guisantes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 79.0,
+        "protein": 5.7,
+        "carbs": 9.2,
+        "fat": 0.8,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "noah.jansen.test@example.com",
+    "title": "Baked potato met kaas en cottage cheese",
+    "ingredients": [
+      {
+        "code": "20134297",
+        "name": "Baked Potatoes [Backkartoffel]",
+        "brand": "Chef Select",
+        "image": null,
+        "kcal": 75.0,
+        "protein": 2.0,
+        "carbs": 15.5,
+        "fat": 0.1,
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "code": "20083182",
+        "name": "Geraspte Belegen Goudse 48+ Kaas",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 392.0,
+        "protein": 25.8,
+        "carbs": 2.6,
+        "fat": 30.9,
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "code": "23009790",
+        "name": "Cottage Cheese",
+        "brand": "",
+        "image": null,
+        "kcal": 103.0,
+        "protein": 12.2,
+        "carbs": 2.7,
+        "fat": 4.6,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "fleur.deboer.test@example.com",
+    "title": "Overnight chia met yoghurt en ananas",
+    "ingredients": [
+      {
+        "code": "0877693004475",
+        "name": "Overnight Chia with Oats - berry fairy-petits fruits",
+        "brand": "PRANA",
+        "image": null,
+        "kcal": 400.0,
+        "protein": 10.0,
+        "carbs": 72.0,
+        "fat": 9.0,
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "code": "08131478",
+        "name": "Boeren halfvolle yoghurt",
+        "brand": "den Eelder",
+        "image": null,
+        "kcal": 45.0,
+        "protein": 3.5,
+        "carbs": 4.3,
+        "fat": 1.5,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20829520",
+        "name": "Ananas Scheiben",
+        "brand": "Freshona, Lidl",
+        "image": null,
+        "kcal": 56.0,
+        "protein": 0.5,
+        "carbs": 13.0,
+        "fat": 0.5,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "fleur.deboer.test@example.com",
+    "title": "Volkorenbrood met pindakaas en confituur",
+    "ingredients": [
+      {
+        "code": "06894573",
+        "name": "Volkorenbrood heel",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 220.0,
+        "protein": 11.0,
+        "carbs": 37.0,
+        "fat": 1.5,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "0001000712260",
+        "name": "Pindakaas",
+        "brand": "Jumbo",
+        "image": null,
+        "kcal": 603.0,
+        "protein": 23.4,
+        "carbs": 15.1,
+        "fat": 48.1,
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "code": "3045320014266",
+        "name": "aardbeienconfituur",
+        "brand": "Bonne Maman",
+        "image": null,
+        "kcal": 241.0,
+        "protein": 0.4,
+        "carbs": 59.0,
+        "fat": 0.1,
+        "quantity": 15,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "fleur.deboer.test@example.com",
+    "title": "Griekse yoghurt met ananas en noten",
+    "ingredients": [
+      {
+        "code": "2011964199998",
+        "name": "Griekse stijl yoghurt",
+        "brand": "Hema",
+        "image": null,
+        "kcal": 54.0,
+        "protein": 7.5,
+        "carbs": 5.5,
+        "fat": 0.2,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20815394",
+        "name": "Mixed fruit and nut",
+        "brand": "Alesto",
+        "image": null,
+        "kcal": 497.0,
+        "protein": 11.2,
+        "carbs": 40.9,
+        "fat": 30.4,
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "code": "20829520",
+        "name": "Ananas Scheiben",
+        "brand": "Freshona, Lidl",
+        "image": null,
+        "kcal": 56.0,
+        "protein": 0.5,
+        "carbs": 13.0,
+        "fat": 0.5,
+        "quantity": 50,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "fleur.deboer.test@example.com",
+    "title": "Kwarkontbijt met chia en fruityoghurt",
+    "ingredients": [
+      {
+        "code": "2848768008535",
+        "name": "Bosbessen kwark",
+        "brand": "Melkunie",
+        "image": null,
+        "kcal": 72.0,
+        "protein": 10.0,
+        "carbs": 6.5,
+        "fat": 0.2,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "0877693004475",
+        "name": "Overnight Chia with Oats - berry fairy-petits fruits",
+        "brand": "PRANA",
+        "image": null,
+        "kcal": 400.0,
+        "protein": 10.0,
+        "carbs": 72.0,
+        "fat": 9.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "00859813",
+        "name": "Extremely Fruity Low Fat Yogurts",
+        "brand": "Marks & Spencer",
+        "image": null,
+        "kcal": 75.9,
+        "protein": 3.9,
+        "carbs": 11.9,
+        "fat": 1.3,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "thomas.mulder.test@example.com",
+    "title": "Sardines op volkorenbrood met uitjes",
+    "ingredients": [
+      {
+        "code": "3263670015157",
+        "name": "Filets de Sardines à l'huile d'olive vierge extra bio",
+        "brand": "Phare d'Eckmühl",
+        "image": null,
+        "kcal": 204.0,
+        "protein": 22.0,
+        "carbs": 0.0,
+        "fat": 13.0,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "06894573",
+        "name": "Volkorenbrood heel",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 220.0,
+        "protein": 11.0,
+        "carbs": 37.0,
+        "fat": 1.5,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "23076945",
+        "name": "Amsterdamse uitjes",
+        "brand": "All Seasons",
+        "image": null,
+        "kcal": 43.0,
+        "protein": 0.7,
+        "carbs": 8.5,
+        "fat": 0.5,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "thomas.mulder.test@example.com",
+    "title": "Makreel met aardappelen en worteltjes",
+    "ingredients": [
+      {
+        "code": "3263670237917",
+        "name": "Filets De Maquereaux a L'huile D'olive",
+        "brand": "Phare d'Eckmuhl",
+        "image": null,
+        "kcal": 255.0,
+        "protein": 21.0,
+        "carbs": 0.0,
+        "fat": 19.0,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20306120",
+        "name": "iets kruimige aardappelen",
+        "brand": "Quik's Verse Aardappelen B.V., Finest Gourmet",
+        "image": null,
+        "kcal": 88.0,
+        "protein": 2.0,
+        "carbs": 19.0,
+        "fat": 0.0,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "thomas.mulder.test@example.com",
+    "title": "Sicilian zalm met rijst en erwten",
+    "ingredients": [
+      {
+        "code": "00378611",
+        "name": "Sicilian-Style Salmon",
+        "brand": "M&S, Marks & Spencer",
+        "image": null,
+        "kcal": 139.9,
+        "protein": 4.6,
+        "carbs": 8.7,
+        "fat": 9.3,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "20482077",
+        "name": "Sushi Rice",
+        "brand": "Vitasia",
+        "image": null,
+        "kcal": 354.0,
+        "protein": 6.7,
+        "carbs": 80.4,
+        "fat": 0.4,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "3083680004053",
+        "name": "Guisantes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 79.0,
+        "protein": 5.7,
+        "carbs": 9.2,
+        "fat": 0.8,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "thomas.mulder.test@example.com",
+    "title": "Pittige sardines met pasta",
+    "ingredients": [
+      {
+        "code": "0066613107109",
+        "name": "Sardines with hot peppers in soya oil",
+        "brand": "Brunswick",
+        "image": null,
+        "kcal": 126.0,
+        "protein": 17.0,
+        "carbs": 0.5,
+        "fat": 6.5,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "20163419",
+        "name": "Tomato Passata",
+        "brand": "Baresa",
+        "image": null,
+        "kcal": 40.0,
+        "protein": 1.8,
+        "carbs": 7.2,
+        "fat": 0.1,
+        "quantity": 120,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lisa.visser.test@example.com",
+    "title": "Pita met hummus en bonenmix",
+    "ingredients": [
+      {
+        "code": "20114350",
+        "name": "Pitabroodjes",
+        "brand": "Lidl",
+        "image": null,
+        "kcal": 244.0,
+        "protein": 8.4,
+        "carbs": 48.5,
+        "fat": 1.0,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "20650254",
+        "name": "Hummus zongedroogde tomaat",
+        "brand": "Baresa, Lidl",
+        "image": null,
+        "kcal": 325.0,
+        "protein": 7.2,
+        "carbs": 8.6,
+        "fat": 28.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "3083681037388",
+        "name": "Bonenmix / Mélange de haricots",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 107.0,
+        "protein": 7.1,
+        "carbs": 14.0,
+        "fat": 1.1,
+        "quantity": 120,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lisa.visser.test@example.com",
+    "title": "Linzencurry met rijst",
+    "ingredients": [
+      {
+        "code": "3083681180480",
+        "name": "Linzen in curry",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 91.0,
+        "protein": 4.8,
+        "carbs": 9.6,
+        "fat": 3.2,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "20482077",
+        "name": "Sushi Rice",
+        "brand": "Vitasia",
+        "image": null,
+        "kcal": 354.0,
+        "protein": 6.7,
+        "carbs": 80.4,
+        "fat": 0.4,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012767",
+        "name": "Doperwtjes & Worteltjes / Petits Pois & Carottes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 43.1,
+        "protein": 3.5,
+        "carbs": 7.2,
+        "fat": 0.5,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lisa.visser.test@example.com",
+    "title": "Medaglioni met passata en erwten",
+    "ingredients": [
+      {
+        "code": "20969233",
+        "name": "vegan Medaglioni with spinach, broccoli and olives",
+        "brand": "Vemondo",
+        "image": null,
+        "kcal": 216.0,
+        "protein": 6.3,
+        "carbs": 34.0,
+        "fat": 5.0,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20163419",
+        "name": "Tomato Passata",
+        "brand": "Baresa",
+        "image": null,
+        "kcal": 40.0,
+        "protein": 1.8,
+        "carbs": 7.2,
+        "fat": 0.1,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3083680004053",
+        "name": "Guisantes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 79.0,
+        "protein": 5.7,
+        "carbs": 9.2,
+        "fat": 0.8,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lisa.visser.test@example.com",
+    "title": "Ramen met sesamolie en groenten",
+    "ingredients": [
+      {
+        "code": "0619286609069",
+        "name": "Organic Brown Rice Ramen",
+        "brand": "King Soba",
+        "image": null,
+        "kcal": 351.0,
+        "protein": 7.2,
+        "carbs": 71.9,
+        "fat": 2.8,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3245270000665",
+        "name": "Huile de sésame toasté",
+        "brand": "La Tourangelle",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012767",
+        "name": "Doperwtjes & Worteltjes / Petits Pois & Carottes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 43.1,
+        "protein": 3.5,
+        "carbs": 7.2,
+        "fat": 0.5,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "milan.smit.test@example.com",
+    "title": "Grillworst met aardappelen en worteltjes",
+    "ingredients": [
+      {
+        "code": "2302538304260",
+        "name": "Grillworst met Zaanlander Kaas",
+        "brand": "Albert Hein",
+        "image": null,
+        "kcal": 263.0,
+        "protein": 14.0,
+        "carbs": 4.5,
+        "fat": 21.0,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20306120",
+        "name": "iets kruimige aardappelen",
+        "brand": "Quik's Verse Aardappelen B.V., Finest Gourmet",
+        "image": null,
+        "kcal": 88.0,
+        "protein": 2.0,
+        "carbs": 19.0,
+        "fat": 0.0,
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "milan.smit.test@example.com",
+    "title": "Meergranenbrood met jonge kaas en uitjes",
+    "ingredients": [
+      {
+        "code": "2271097002491",
+        "name": "stevig meergranen brood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 270.0,
+        "protein": 12.0,
+        "carbs": 37.0,
+        "fat": 7.0,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "2398999904170",
+        "name": "Goudse kaas belegen 30+",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 304.0,
+        "protein": 31.0,
+        "carbs": 0.0,
+        "fat": 20.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "23076945",
+        "name": "Amsterdamse uitjes",
+        "brand": "All Seasons",
+        "image": null,
+        "kcal": 43.0,
+        "protein": 0.7,
+        "carbs": 8.5,
+        "fat": 0.5,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "milan.smit.test@example.com",
+    "title": "Aardappelen met zalmhaasje en doperwtjes",
+    "ingredients": [
+      {
+        "code": "20134297",
+        "name": "Baked Potatoes [Backkartoffel]",
+        "brand": "Chef Select",
+        "image": null,
+        "kcal": 75.0,
+        "protein": 2.0,
+        "carbs": 15.5,
+        "fat": 0.1,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "2351935006536",
+        "name": "Zalmhaasje gerookt",
+        "brand": "Albert heijn",
+        "image": null,
+        "kcal": 210.0,
+        "protein": 21.0,
+        "carbs": 0.0,
+        "fat": 14.0,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012767",
+        "name": "Doperwtjes & Worteltjes / Petits Pois & Carottes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 43.1,
+        "protein": 3.5,
+        "carbs": 7.2,
+        "fat": 0.5,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "milan.smit.test@example.com",
+    "title": "Aardappelen met ratatouille en Goudse kaas",
+    "ingredients": [
+      {
+        "code": "20306120",
+        "name": "iets kruimige aardappelen",
+        "brand": "Quik's Verse Aardappelen B.V., Finest Gourmet",
+        "image": null,
+        "kcal": 88.0,
+        "protein": 2.0,
+        "carbs": 19.0,
+        "fat": 0.0,
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "code": "3245390221780",
+        "name": "Ratatouille A la provençale",
+        "brand": "Carrefour, Reflets de France",
+        "image": null,
+        "kcal": 70.0,
+        "protein": 1.2,
+        "carbs": 5.0,
+        "fat": 4.3,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "20083182",
+        "name": "Geraspte Belegen Goudse 48+ Kaas",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 392.0,
+        "protein": 25.8,
+        "carbs": 2.6,
+        "fat": 30.9,
+        "quantity": 30,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sara.bos.test@example.com",
+    "title": "Magere kwark met ananas en chia",
+    "ingredients": [
+      {
+        "code": "23065123",
+        "name": "Magere Franse kwark | Naturel",
+        "brand": "Aldi Milsani",
+        "image": null,
+        "kcal": 50.0,
+        "protein": 8.4,
+        "carbs": 4.0,
+        "fat": 0.0,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "20829520",
+        "name": "Ananas Scheiben",
+        "brand": "Freshona, Lidl",
+        "image": null,
+        "kcal": 56.0,
+        "protein": 0.5,
+        "carbs": 13.0,
+        "fat": 0.5,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "0877693004475",
+        "name": "Overnight Chia with Oats - berry fairy-petits fruits",
+        "brand": "PRANA",
+        "image": null,
+        "kcal": 400.0,
+        "protein": 10.0,
+        "carbs": 72.0,
+        "fat": 9.0,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sara.bos.test@example.com",
+    "title": "Cottage cheese met worteltjes op volkoren",
+    "ingredients": [
+      {
+        "code": "23009790",
+        "name": "Cottage Cheese",
+        "brand": "",
+        "image": null,
+        "kcal": 103.0,
+        "protein": 12.2,
+        "carbs": 2.7,
+        "fat": 4.6,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "06894573",
+        "name": "Volkorenbrood heel",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 220.0,
+        "protein": 11.0,
+        "carbs": 37.0,
+        "fat": 1.5,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sara.bos.test@example.com",
+    "title": "Linzen met ratatouille en yoghurt",
+    "ingredients": [
+      {
+        "code": "3083680600965",
+        "name": "Linzen Lentilles",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 116.0,
+        "protein": 8.7,
+        "carbs": 16.0,
+        "fat": 0.4,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "3083681009767",
+        "name": "Ratatouille Bonduelle",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 72.0,
+        "protein": 1.3,
+        "carbs": 5.7,
+        "fat": 4.1,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "23004924",
+        "name": "Biologische Yoghurt",
+        "brand": "Mama Nature",
+        "image": null,
+        "kcal": 37.0,
+        "protein": 4.5,
+        "carbs": 4.0,
+        "fat": 0.5,
+        "quantity": 40,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sara.bos.test@example.com",
+    "title": "Gerookte zalm met erwten en aardappelen",
+    "ingredients": [
+      {
+        "code": "2351935006536",
+        "name": "Zalmhaasje gerookt",
+        "brand": "Albert heijn",
+        "image": null,
+        "kcal": 210.0,
+        "protein": 21.0,
+        "carbs": 0.0,
+        "fat": 14.0,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083680004053",
+        "name": "Guisantes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 79.0,
+        "protein": 5.7,
+        "carbs": 9.2,
+        "fat": 0.8,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20306120",
+        "name": "iets kruimige aardappelen",
+        "brand": "Quik's Verse Aardappelen B.V., Finest Gourmet",
+        "image": null,
+        "kcal": 88.0,
+        "protein": 2.0,
+        "carbs": 19.0,
+        "fat": 0.0,
+        "quantity": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "dylan.meijer.test@example.com",
+    "title": "Pasta met twee soorten kaas en passata",
+    "ingredients": [
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "20083182",
+        "name": "Geraspte Belegen Goudse 48+ Kaas",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 392.0,
+        "protein": 25.8,
+        "carbs": 2.6,
+        "fat": 30.9,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "20435646",
+        "name": "PARMIGIANO REGGIANO DOP",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 402.0,
+        "protein": 32.4,
+        "carbs": 0.0,
+        "fat": 29.7,
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "code": "20163419",
+        "name": "Tomato Passata",
+        "brand": "Baresa",
+        "image": null,
+        "kcal": 40.0,
+        "protein": 1.8,
+        "carbs": 7.2,
+        "fat": 0.1,
+        "quantity": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "dylan.meijer.test@example.com",
+    "title": "Meergranenbrood met pindakaas en notenpasta",
+    "ingredients": [
+      {
+        "code": "2271097002491",
+        "name": "stevig meergranen brood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 270.0,
+        "protein": 12.0,
+        "carbs": 37.0,
+        "fat": 7.0,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "0001000712260",
+        "name": "Pindakaas",
+        "brand": "Jumbo",
+        "image": null,
+        "kcal": 603.0,
+        "protein": 23.4,
+        "carbs": 15.1,
+        "fat": 48.1,
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "code": "17690441",
+        "name": "Gemengde notenpasta",
+        "brand": "Bio wise, mixed nut butter",
+        "image": null,
+        "kcal": 596.0,
+        "protein": 24.0,
+        "carbs": 9.6,
+        "fat": 49.0,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "dylan.meijer.test@example.com",
+    "title": "Rijst met BBQ zalm en erwten",
+    "ingredients": [
+      {
+        "code": "20482077",
+        "name": "Sushi Rice",
+        "brand": "Vitasia",
+        "image": null,
+        "kcal": 354.0,
+        "protein": 6.7,
+        "carbs": 80.4,
+        "fat": 0.4,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "2326474407731",
+        "name": "BBQ Zalmfilet Smokey Marinade",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 266.0,
+        "protein": 18.0,
+        "carbs": 1.1,
+        "fat": 21.0,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "3083680004053",
+        "name": "Guisantes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 79.0,
+        "protein": 5.7,
+        "carbs": 9.2,
+        "fat": 0.8,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "dylan.meijer.test@example.com",
+    "title": "Grillworst met aardappelen en kaas",
+    "ingredients": [
+      {
+        "code": "2302538304260",
+        "name": "Grillworst met Zaanlander Kaas",
+        "brand": "Albert Hein",
+        "image": null,
+        "kcal": 263.0,
+        "protein": 14.0,
+        "carbs": 4.5,
+        "fat": 21.0,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20306120",
+        "name": "iets kruimige aardappelen",
+        "brand": "Quik's Verse Aardappelen B.V., Finest Gourmet",
+        "image": null,
+        "kcal": 88.0,
+        "protein": 2.0,
+        "carbs": 19.0,
+        "fat": 0.0,
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "code": "20083182",
+        "name": "Geraspte Belegen Goudse 48+ Kaas",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 392.0,
+        "protein": 25.8,
+        "carbs": 2.6,
+        "fat": 30.9,
+        "quantity": 30,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "eva.bakker.test@example.com",
+    "title": "Drie bonen bowl",
+    "ingredients": [
+      {
+        "code": "3083681012583",
+        "name": "Rode kidneybonen",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 108.0,
+        "protein": 7.7,
+        "carbs": 14.0,
+        "fat": 0.6,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3083681007800",
+        "name": "Bonduelle Zwarte Bonen",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 106.0,
+        "protein": 7.3,
+        "carbs": 13.0,
+        "fat": 1.1,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3083681037388",
+        "name": "Bonenmix / Mélange de haricots",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 107.0,
+        "protein": 7.1,
+        "carbs": 14.0,
+        "fat": 1.1,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3265470005048",
+        "name": "Huile Isio 4 BIO",
+        "brand": "Lesieur",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "eva.bakker.test@example.com",
+    "title": "Kikkererwten met linzen en hummus",
+    "ingredients": [
+      {
+        "code": "0011110121165",
+        "name": "GARBANZO BEANS",
+        "brand": "simple truth organic",
+        "image": null,
+        "kcal": 92.3,
+        "protein": 5.4,
+        "carbs": 15.4,
+        "fat": 1.5,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "3083680600965",
+        "name": "Linzen Lentilles",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 116.0,
+        "protein": 8.7,
+        "carbs": 16.0,
+        "fat": 0.4,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "20650254",
+        "name": "Hummus zongedroogde tomaat",
+        "brand": "Baresa, Lidl",
+        "image": null,
+        "kcal": 325.0,
+        "protein": 7.2,
+        "carbs": 8.6,
+        "fat": 28.0,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "eva.bakker.test@example.com",
+    "title": "Kidneybonen met mais en rijst",
+    "ingredients": [
+      {
+        "code": "20302313",
+        "name": "kidney bonen en mais in tomaten saus",
+        "brand": "Freshona",
+        "image": null,
+        "kcal": 81.0,
+        "protein": 4.8,
+        "carbs": 12.0,
+        "fat": 0.5,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "20482077",
+        "name": "Sushi Rice",
+        "brand": "Vitasia",
+        "image": null,
+        "kcal": 354.0,
+        "protein": 6.7,
+        "carbs": 80.4,
+        "fat": 0.4,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "23004924",
+        "name": "Biologische Yoghurt",
+        "brand": "Mama Nature",
+        "image": null,
+        "kcal": 37.0,
+        "protein": 4.5,
+        "carbs": 4.0,
+        "fat": 0.5,
+        "quantity": 40,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "eva.bakker.test@example.com",
+    "title": "Linzencurry met pita en yoghurt",
+    "ingredients": [
+      {
+        "code": "3083681180480",
+        "name": "Linzen in curry",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 91.0,
+        "protein": 4.8,
+        "carbs": 9.6,
+        "fat": 3.2,
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "code": "20114350",
+        "name": "Pitabroodjes",
+        "brand": "Lidl",
+        "image": null,
+        "kcal": 244.0,
+        "protein": 8.4,
+        "carbs": 48.5,
+        "fat": 1.0,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "23068247",
+        "name": "Yoghurt Griekse stijl",
+        "brand": "milsani",
+        "image": null,
+        "kcal": 36.0,
+        "protein": 5.8,
+        "carbs": 3.0,
+        "fat": 0.1,
+        "quantity": 40,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sem.peters.test@example.com",
+    "title": "Baguette met geitenkaas en ratatouille",
+    "ingredients": [
+      {
+        "code": "2200760000694",
+        "name": "Baguette / Stokbrood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 233.0,
+        "protein": 7.0,
+        "carbs": 47.0,
+        "fat": 1.2,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "2272536004861",
+        "name": "Hollandse Geiten kaas FENEGRIEK Jong Belegen stuk",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 429.0,
+        "protein": 26.0,
+        "carbs": 0.5,
+        "fat": 37.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "3245390221780",
+        "name": "Ratatouille A la provençale",
+        "brand": "Carrefour, Reflets de France",
+        "image": null,
+        "kcal": 70.0,
+        "protein": 1.2,
+        "carbs": 5.0,
+        "fat": 4.3,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sem.peters.test@example.com",
+    "title": "Pita met cottage cheese en worteltjes",
+    "ingredients": [
+      {
+        "code": "20114350",
+        "name": "Pitabroodjes",
+        "brand": "Lidl",
+        "image": null,
+        "kcal": 244.0,
+        "protein": 8.4,
+        "carbs": 48.5,
+        "fat": 1.0,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "23009790",
+        "name": "Cottage Cheese",
+        "brand": "",
+        "image": null,
+        "kcal": 103.0,
+        "protein": 12.2,
+        "carbs": 2.7,
+        "fat": 4.6,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sem.peters.test@example.com",
+    "title": "Sesambrood met zalmhaasje en zachte kaas",
+    "ingredients": [
+      {
+        "code": "20046569",
+        "name": "Sesam Volkoren Brood",
+        "brand": "Lidl NL",
+        "image": null,
+        "kcal": 242.0,
+        "protein": 12.6,
+        "carbs": 38.0,
+        "fat": 2.5,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "2351935006536",
+        "name": "Zalmhaasje gerookt",
+        "brand": "Albert heijn",
+        "image": null,
+        "kcal": 210.0,
+        "protein": 21.0,
+        "carbs": 0.0,
+        "fat": 14.0,
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "code": "02058546",
+        "name": "Goldessa Soft Cheese Light**",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 99.0,
+        "protein": 12.0,
+        "carbs": 3.3,
+        "fat": 4.0,
+        "quantity": 30,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "sem.peters.test@example.com",
+    "title": "Bruinbrood met kaasblokjes en hummus",
+    "ingredients": [
+      {
+        "code": "2244863003190",
+        "name": "Bruin brood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 254.0,
+        "protein": 10.0,
+        "carbs": 45.0,
+        "fat": 2.6,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "20650254",
+        "name": "Hummus zongedroogde tomaat",
+        "brand": "Baresa, Lidl",
+        "image": null,
+        "kcal": 325.0,
+        "protein": 7.2,
+        "carbs": 8.6,
+        "fat": 28.0,
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "code": "0817457609775",
+        "name": "Mosterd Kaasblokjes",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 362.0,
+        "protein": 23.0,
+        "carbs": 0.0,
+        "fat": 30.0,
+        "quantity": 30,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lotte.vanloon.test@example.com",
+    "title": "Yoghurt met ananas en notenmix",
+    "ingredients": [
+      {
+        "code": "20426613",
+        "name": "Halfvolle milde yoghurt",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 51.0,
+        "protein": 5.0,
+        "carbs": 4.2,
+        "fat": 1.6,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20829520",
+        "name": "Ananas Scheiben",
+        "brand": "Freshona, Lidl",
+        "image": null,
+        "kcal": 56.0,
+        "protein": 0.5,
+        "carbs": 13.0,
+        "fat": 0.5,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "20815394",
+        "name": "Mixed fruit and nut",
+        "brand": "Alesto",
+        "image": null,
+        "kcal": 497.0,
+        "protein": 11.2,
+        "carbs": 40.9,
+        "fat": 30.4,
+        "quantity": 25,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lotte.vanloon.test@example.com",
+    "title": "Bruinbrood met pindakaas en confituur",
+    "ingredients": [
+      {
+        "code": "2244863003190",
+        "name": "Bruin brood",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 254.0,
+        "protein": 10.0,
+        "carbs": 45.0,
+        "fat": 2.6,
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "code": "0001000712260",
+        "name": "Pindakaas",
+        "brand": "Jumbo",
+        "image": null,
+        "kcal": 603.0,
+        "protein": 23.4,
+        "carbs": 15.1,
+        "fat": 48.1,
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "code": "3045320014266",
+        "name": "aardbeienconfituur",
+        "brand": "Bonne Maman",
+        "image": null,
+        "kcal": 241.0,
+        "protein": 0.4,
+        "carbs": 59.0,
+        "fat": 0.1,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lotte.vanloon.test@example.com",
+    "title": "Fruitige yoghurt met chia en ananas",
+    "ingredients": [
+      {
+        "code": "00859813",
+        "name": "Extremely Fruity Low Fat Yogurts",
+        "brand": "Marks & Spencer",
+        "image": null,
+        "kcal": 75.9,
+        "protein": 3.9,
+        "carbs": 11.9,
+        "fat": 1.3,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "0877693004475",
+        "name": "Overnight Chia with Oats - berry fairy-petits fruits",
+        "brand": "PRANA",
+        "image": null,
+        "kcal": 400.0,
+        "protein": 10.0,
+        "carbs": 72.0,
+        "fat": 9.0,
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "code": "20829520",
+        "name": "Ananas Scheiben",
+        "brand": "Freshona, Lidl",
+        "image": null,
+        "kcal": 56.0,
+        "protein": 0.5,
+        "carbs": 13.0,
+        "fat": 0.5,
+        "quantity": 50,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "lotte.vanloon.test@example.com",
+    "title": "Bosbessenkwark met pindakaas op volkoren",
+    "ingredients": [
+      {
+        "code": "2848768008535",
+        "name": "Bosbessen kwark",
+        "brand": "Melkunie",
+        "image": null,
+        "kcal": 72.0,
+        "protein": 10.0,
+        "carbs": 6.5,
+        "fat": 0.2,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "0001000712260",
+        "name": "Pindakaas",
+        "brand": "Jumbo",
+        "image": null,
+        "kcal": 603.0,
+        "protein": 23.4,
+        "carbs": 15.1,
+        "fat": 48.1,
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "code": "06894573",
+        "name": "Volkorenbrood heel",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 220.0,
+        "protein": 11.0,
+        "carbs": 37.0,
+        "fat": 1.5,
+        "quantity": 40,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "jayden.dejong.test@example.com",
+    "title": "Pasta met passata en parmigiano",
+    "ingredients": [
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "code": "20163419",
+        "name": "Tomato Passata",
+        "brand": "Baresa",
+        "image": null,
+        "kcal": 40.0,
+        "protein": 1.8,
+        "carbs": 7.2,
+        "fat": 0.1,
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "code": "20435646",
+        "name": "PARMIGIANO REGGIANO DOP",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 402.0,
+        "protein": 32.4,
+        "carbs": 0.0,
+        "fat": 29.7,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "jayden.dejong.test@example.com",
+    "title": "Pasta met sardines en passata",
+    "ingredients": [
+      {
+        "code": "3263670114614",
+        "name": "Sardines de Bretagne à l'Huile d'Olive Vierge Extra Bio",
+        "brand": "Phare d'Eckmühl",
+        "image": null,
+        "kcal": 223.0,
+        "protein": 22.0,
+        "carbs": 0.0,
+        "fat": 15.0,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "code": "20163419",
+        "name": "Tomato Passata",
+        "brand": "Baresa",
+        "image": null,
+        "kcal": 40.0,
+        "protein": 1.8,
+        "carbs": 7.2,
+        "fat": 0.1,
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "jayden.dejong.test@example.com",
+    "title": "Pasta met ratatouille en gerookte zalm",
+    "ingredients": [
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3245390221780",
+        "name": "Ratatouille A la provençale",
+        "brand": "Carrefour, Reflets de France",
+        "image": null,
+        "kcal": 70.0,
+        "protein": 1.2,
+        "carbs": 5.0,
+        "fat": 4.3,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "2351935006536",
+        "name": "Zalmhaasje gerookt",
+        "brand": "Albert heijn",
+        "image": null,
+        "kcal": 210.0,
+        "protein": 21.0,
+        "carbs": 0.0,
+        "fat": 14.0,
+        "quantity": 50,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "jayden.dejong.test@example.com",
+    "title": "Pasta met kidneybonen en kaas",
+    "ingredients": [
+      {
+        "code": "20012168",
+        "name": "Coquillettes",
+        "brand": "Combino",
+        "image": null,
+        "kcal": 350.0,
+        "protein": 12.5,
+        "carbs": 70.5,
+        "fat": 1.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012583",
+        "name": "Rode kidneybonen",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 108.0,
+        "protein": 7.7,
+        "carbs": 14.0,
+        "fat": 0.6,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "20163419",
+        "name": "Tomato Passata",
+        "brand": "Baresa",
+        "image": null,
+        "kcal": 40.0,
+        "protein": 1.8,
+        "carbs": 7.2,
+        "fat": 0.1,
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "code": "20083182",
+        "name": "Geraspte Belegen Goudse 48+ Kaas",
+        "brand": "Milbona",
+        "image": null,
+        "kcal": 392.0,
+        "protein": 25.8,
+        "carbs": 2.6,
+        "fat": 30.9,
+        "quantity": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "nina.willems.test@example.com",
+    "title": "Sushirijst met zalm en sesamolie",
+    "ingredients": [
+      {
+        "code": "20482077",
+        "name": "Sushi Rice",
+        "brand": "Vitasia",
+        "image": null,
+        "kcal": 354.0,
+        "protein": 6.7,
+        "carbs": 80.4,
+        "fat": 0.4,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "00437622",
+        "name": "Arbroath Lochmuir Honey Roast Salmon Slices",
+        "brand": "Marks & Spencer",
+        "image": null,
+        "kcal": 220.0,
+        "protein": 24.6,
+        "carbs": 3.1,
+        "fat": 12.2,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3245270000665",
+        "name": "Huile de sésame toasté",
+        "brand": "La Tourangelle",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012767",
+        "name": "Doperwtjes & Worteltjes / Petits Pois & Carottes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 43.1,
+        "protein": 3.5,
+        "carbs": 7.2,
+        "fat": 0.5,
+        "quantity": 60,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "nina.willems.test@example.com",
+    "title": "Ramen met BBQ zalm en worteltjes",
+    "ingredients": [
+      {
+        "code": "0619286609069",
+        "name": "Organic Brown Rice Ramen",
+        "brand": "King Soba",
+        "image": null,
+        "kcal": 351.0,
+        "protein": 7.2,
+        "carbs": 71.9,
+        "fat": 2.8,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "2326474407731",
+        "name": "BBQ Zalmfilet Smokey Marinade",
+        "brand": "Albert Heijn",
+        "image": null,
+        "kcal": 266.0,
+        "protein": 18.0,
+        "carbs": 1.1,
+        "fat": 21.0,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083681012507",
+        "name": "Worteltjes / Carottes / Extra fijn / Extra fines",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 32.0,
+        "protein": 0.6,
+        "carbs": 4.9,
+        "fat": 0.5,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3245270000665",
+        "name": "Huile de sésame toasté",
+        "brand": "La Tourangelle",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "nina.willems.test@example.com",
+    "title": "Rijstbowl met kikkererwten en zwarte bonen",
+    "ingredients": [
+      {
+        "code": "20482077",
+        "name": "Sushi Rice",
+        "brand": "Vitasia",
+        "image": null,
+        "kcal": 354.0,
+        "protein": 6.7,
+        "carbs": 80.4,
+        "fat": 0.4,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "0011110121165",
+        "name": "GARBANZO BEANS",
+        "brand": "simple truth organic",
+        "image": null,
+        "kcal": 92.3,
+        "protein": 5.4,
+        "carbs": 15.4,
+        "fat": 1.5,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3083681007800",
+        "name": "Bonduelle Zwarte Bonen",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 106.0,
+        "protein": 7.3,
+        "carbs": 13.0,
+        "fat": 1.1,
+        "quantity": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "account_email": "nina.willems.test@example.com",
+    "title": "Ramen met linzen en erwten",
+    "ingredients": [
+      {
+        "code": "0619286609069",
+        "name": "Organic Brown Rice Ramen",
+        "brand": "King Soba",
+        "image": null,
+        "kcal": 351.0,
+        "protein": 7.2,
+        "carbs": 71.9,
+        "fat": 2.8,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3083680600965",
+        "name": "Linzen Lentilles",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 116.0,
+        "protein": 8.7,
+        "carbs": 16.0,
+        "fat": 0.4,
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "code": "3083680004053",
+        "name": "Guisantes",
+        "brand": "Bonduelle",
+        "image": null,
+        "kcal": 79.0,
+        "protein": 5.7,
+        "carbs": 9.2,
+        "fat": 0.8,
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "code": "3245270000665",
+        "name": "Huile de sésame toasté",
+        "brand": "La Tourangelle",
+        "image": null,
+        "kcal": 900.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 100.0,
+        "quantity": 5,
+        "unit": "g"
+      }
+    ]
+  }
+]

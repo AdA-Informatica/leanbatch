@@ -2,6 +2,7 @@ import csv
 import gzip
 import os
 import sys
+from collections import Counter
 
 # Stel de bestandspaden in.
 SOURCE_FILE = "data/raw/en.openfoodfacts.org.products.csv.gz"
@@ -13,7 +14,6 @@ csv.field_size_limit(sys.maxsize)
 # Houd alleen relevante productcategorieën over.
 ALLOWED_CATEGORIES = {
     "plant-based-foods",
-    "meat",
     "seafood",
     "dairy",
     "eggs",
@@ -25,13 +25,19 @@ ALLOWED_CATEGORIES = {
     "seeds",
     "oils-and-fats",
     "fish",
-    "poultry",
     "beverages",
     "prepared-meals",
     "plant-based-foods-and-beverages",
     "animal-based-foods",
     "fermented-foods",
 }
+
+# Echte vleestags in Open Food Facts, en hints voor vervangers die niet meetellen.
+MEAT_TAGS = {"meats", "poultries", "meats-and-their-products"}
+NOT_MEAT_HINTS = (
+    "alternative", "analogue", "vegetarian", "vegan",
+    "meatless", "meat-free", "substitute",
+)
 
 # Koppel de bronvelden aan de kolommen van het uitvoerbestand.
 OUTPUT_FIELDS = [
@@ -45,6 +51,7 @@ OUTPUT_FIELDS = [
     "carbohydrates_100g",
     "nova_group",
     "image_front_small_url",
+    "categories_tags",
 ]
 
 
@@ -60,11 +67,18 @@ def parse_number(value):
 
 
 def get_category(categories_tags):
+    tags = [tag.strip().removeprefix("en:") for tag in categories_tags.split(",")]
+
+    # Vlees: alleen echte vleesproducten, geen vegetarische vervangers.
+    is_meat = bool(MEAT_TAGS & set(tags))
+    is_substitute = any(hint in tag for tag in tags for hint in NOT_MEAT_HINTS)
+    if is_meat and not is_substitute:
+        return "meat"
+
     # Kies de eerste toegestane categorie uit de producttags.
-    for category in categories_tags.split(","):
-        category = category.strip().replace("en:", "")
-        if category in ALLOWED_CATEGORIES:
-            return category
+    for tag in tags:
+        if tag in ALLOWED_CATEGORIES:
+            return tag
 
     return None
 
@@ -77,6 +91,7 @@ def convert_data():
     dutch_products = 0
     saved_products = 0
     seen_barcodes = set()
+    category_counts = Counter()
 
     # Lees het gecomprimeerde bronbestand rechtstreeks als tekst.
     with gzip.open(
@@ -124,9 +139,8 @@ def convert_data():
                     continue
 
                 # Selecteer een geschikte productcategorie.
-                category = get_category(
-                    product.get("categories_tags", "")
-                )
+                categories_tags = product.get("categories_tags", "")
+                category = get_category(categories_tags)
                 if category is None:
                     continue
 
@@ -184,10 +198,12 @@ def convert_data():
                     "carbohydrates_100g": carbohydrates,
                     "nova_group": nova_group,
                     "image_front_small_url": image,
+                    "categories_tags": categories_tags,
                 })
 
                 seen_barcodes.add(barcode)
                 saved_products += 1
+                category_counts[category] += 1
 
                 # Toon tussentijds de voortgang.
                 if processed_products % 100_000 == 0:
@@ -202,6 +218,8 @@ def convert_data():
     print(f"Verwerkte bronproducten: {processed_products:,}")
     print(f"Producten verkocht in Nederland: {dutch_products:,}")
     print(f"Opgeslagen producten: {saved_products:,}")
+    for category, count in category_counts.most_common():
+        print(f"  {category}: {count:,}")
     print(f"CSV aangemaakt: {OUTPUT_FILE}")
 
 

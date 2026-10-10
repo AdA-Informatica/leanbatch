@@ -27,8 +27,8 @@ _ide_helper.php
 /storage/pail
 /vendor
 
-/data
-/database/seeders/generated
+# Het ruwe Open Food Facts-bestand is te groot voor de repository.
+*.csv.gz
 
 /python/.venv/
 /python/__pycache__/
