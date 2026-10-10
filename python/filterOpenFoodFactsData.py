@@ -52,6 +52,7 @@ OUTPUT_FIELDS = [
     "nova_group",
     "image_front_small_url",
     "categories_tags",
+    "ingredients_analysis_tags",
 ]
 
 
@@ -199,6 +200,7 @@ def convert_data():
                     "nova_group": nova_group,
                     "image_front_small_url": image,
                     "categories_tags": categories_tags,
+                    "ingredients_analysis_tags": product.get("ingredients_analysis_tags", ""),
                 })
 
                 seen_barcodes.add(barcode)
