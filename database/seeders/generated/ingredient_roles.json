@@ -1,67 +1,739 @@
 {
-    "20012168": {"name": "Coquillettes", "role": "basis", "tags": ["vegan"]},
-    "20482077": {"name": "Sushi Rice", "role": "basis", "tags": ["vegan"]},
-    "20306120": {"name": "iets kruimige aardappelen", "role": "basis", "tags": ["vegan"]},
-    "06894573": {"name": "Volkorenbrood heel", "role": "basis", "tags": ["vegan"]},
-    "20114350": {"name": "Pitabroodjes", "role": "basis", "tags": ["vegan"]},
-    "0619286609069": {"name": "Organic Brown Rice Ramen", "role": "basis", "tags": ["vegan"]},
-    "20134297": {"name": "Baked Potatoes", "role": "basis", "tags": ["vegan"]},
-    "2244863003190": {"name": "Bruin brood", "role": "basis", "tags": ["vegan"]},
-    "2271097002491": {"name": "stevig meergranen brood", "role": "basis", "tags": ["vegan"]},
-    "2200760000694": {"name": "Baguette / Stokbrood", "role": "basis", "tags": ["vegan"]},
-    "20046569": {"name": "Sesam Volkoren Brood", "role": "basis", "tags": ["vegan"]},
-    "20969233": {"name": "vegan Medaglioni with spinach, broccoli and olives", "role": "basis", "tags": ["vegan"]},
-
-    "3083681012507": {"name": "Worteltjes extra fijn", "role": "groente", "tags": ["vegan"]},
-    "3083680004053": {"name": "Guisantes", "role": "groente", "tags": ["vegan"]},
-    "3083681012767": {"name": "Doperwtjes & Worteltjes", "role": "groente", "tags": ["vegan"]},
-    "3245390221780": {"name": "Ratatouille A la provençale", "role": "groente", "tags": ["vegan"]},
-    "23076945": {"name": "Amsterdamse uitjes", "role": "groente", "tags": ["vegan"]},
-    "3083681009767": {"name": "Ratatouille Bonduelle", "role": "groente", "tags": ["vegan"]},
-
-    "2351935006536": {"name": "Zalmhaasje gerookt", "role": "eiwit", "tags": ["vlees"]},
-    "3083680600965": {"name": "Linzen Lentilles", "role": "eiwit", "tags": ["vegan"]},
-    "0011110121165": {"name": "GARBANZO BEANS", "role": "eiwit", "tags": ["vegan"]},
-    "2302538304260": {"name": "Grillworst met Zaanlander Kaas", "role": "eiwit", "tags": ["vlees"]},
-    "2326474407731": {"name": "BBQ Zalmfilet Smokey Marinade", "role": "eiwit", "tags": ["vis"]},
-    "3083681007800": {"name": "Bonduelle Zwarte Bonen", "role": "eiwit", "tags": ["vegan"]},
-    "20302313": {"name": "kidney bonen en mais in tomaten saus", "role": "eiwit", "tags": ["vegan"]},
-    "3083681012583": {"name": "Rode kidneybonen", "role": "eiwit", "tags": ["vegan"]},
-    "3083681037388": {"name": "Bonenmix", "role": "eiwit", "tags": ["vegan"]},
-    "3083681180480": {"name": "Linzen in curry", "role": "eiwit", "tags": ["vegan"]},
-    "00378611": {"name": "Sicilian-Style Salmon", "role": "eiwit", "tags": ["vis"]},
-    "00437622": {"name": "Arbroath Lochmuir Honey Roast Salmon Slices", "role": "eiwit", "tags": ["vis"]},
-    "0066613107109": {"name": "Sardines with hot peppers in soya oil", "role": "eiwit", "tags": ["vis", "pittig"]},
-    "3263670015157": {"name": "Filets de Sardines à l'huile d'olive", "role": "eiwit", "tags": ["vis"]},
-    "3263670114614": {"name": "Sardines de Bretagne à l'huile d'olive", "role": "eiwit", "tags": ["vis"]},
-    "3263670237917": {"name": "Filets de Maquereaux à l'huile d'olive", "role": "eiwit", "tags": ["vis"]},
-
-    "20083182": {"name": "Geraspte Belegen Goudse Kaas 48+", "role": "zuivel", "tags": ["vegetarisch"]},
-    "20435646": {"name": "Parmigiano Reggiano DOP", "role": "zuivel", "tags": ["vegetarisch"]},
-    "23009790": {"name": "Cottage Cheese", "role": "zuivel", "tags": ["vegetarisch"]},
-    "23004924": {"name": "Biologische Yoghurt", "role": "zuivel", "tags": ["vegetarisch", "ontbijt"]},
-    "2848768008535": {"name": "Bosbessen kwark", "role": "zuivel", "tags": ["vegetarisch", "zoet", "ontbijt"]},
-    "00859813": {"name": "Extremely Fruity Low Fat Yogurts", "role": "zuivel", "tags": ["vegetarisch", "zoet", "ontbijt"]},
-    "0817457609775": {"name": "Mosterd Kaasblokjes", "role": "zuivel", "tags": ["vegetarisch"]},
-    "2272536004861": {"name": "Hollandse Geitenkaas Fenegriek", "role": "zuivel", "tags": ["vegetarisch"]},
-    "23065123": {"name": "Magere Franse kwark naturel", "role": "zuivel", "tags": ["vegetarisch", "ontbijt"]},
-    "2313151503305": {"name": "Biologische Kaas Jong 30+", "role": "zuivel", "tags": ["vegetarisch"]},
-    "2398999904170": {"name": "Goudse kaas belegen 30+", "role": "zuivel", "tags": ["vegetarisch"]},
-    "02058546": {"name": "Goldessa Soft Cheese Light", "role": "zuivel", "tags": ["vegetarisch"]},
-    "08131478": {"name": "Boeren halfvolle yoghurt", "role": "zuivel", "tags": ["vegetarisch", "ontbijt"]},
-    "2011964199998": {"name": "Griekse stijl yoghurt", "role": "zuivel", "tags": ["vegetarisch", "ontbijt"]},
-    "20426613": {"name": "Halfvolle milde yoghurt", "role": "zuivel", "tags": ["vegetarisch", "ontbijt"]},
-    "23068247": {"name": "Yoghurt Griekse stijl", "role": "zuivel", "tags": ["vegetarisch", "ontbijt"]},
-
-    "20163419": {"name": "Tomato Passata", "role": "saus", "tags": ["vegan"]},
-    "20650254": {"name": "Hummus zongedroogde tomaat", "role": "saus", "tags": ["vegan"]},
-    "3245270000665": {"name": "Huile de sésame toasté", "role": "saus", "tags": ["vegan"]},
-    "3265470005048": {"name": "Huile Isio 4 BIO", "role": "saus", "tags": ["vegan"]},
-    "0001000712260": {"name": "Pindakaas", "role": "saus", "tags": ["vegan"]},
-    "3045320014266": {"name": "aardbeienconfituur", "role": "saus", "tags": ["vegan", "zoet", "ontbijt"]},
-    "17690441": {"name": "Gemengde notenpasta", "role": "saus", "tags": ["vegan", "zoet", "ontbijt"]},
-
-    "20829520": {"name": "Ananas Scheiben", "role": "extra", "tags": ["vegan", "zoet"]},
-    "0877693004475": {"name": "Overnight Chia with Oats - berry fairy", "role": "extra", "tags": ["vegetarisch", "zoet", "ontbijt"]},
-    "20815394": {"name": "Mixed fruit and nut", "role": "extra", "tags": ["vegan", "zoet"]}
+  "20012168": {
+    "name": "Coquillettes",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20482077": {
+    "name": "Sushi Rice",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20306120": {
+    "name": "iets kruimige aardappelen",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "06894573": {
+    "name": "Volkorenbrood heel",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20114350": {
+    "name": "Pitabroodjes",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "0619286609069": {
+    "name": "Organic Brown Rice Ramen",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20134297": {
+    "name": "Baked Potatoes",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "2244863003190": {
+    "name": "Bruin brood",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "2271097002491": {
+    "name": "stevig meergranen brood",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "2200760000694": {
+    "name": "Baguette / Stokbrood",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20046569": {
+    "name": "Sesam Volkoren Brood",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20969233": {
+    "name": "vegan Medaglioni with spinach, broccoli and olives",
+    "role": "basis",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3083681012507": {
+    "name": "Worteltjes extra fijn",
+    "role": "groente",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3083680004053": {
+    "name": "Guisantes",
+    "role": "groente",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3083681012767": {
+    "name": "Doperwtjes & Worteltjes",
+    "role": "groente",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3245390221780": {
+    "name": "Ratatouille A la provençale",
+    "role": "groente",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "23076945": {
+    "name": "Amsterdamse uitjes",
+    "role": "groente",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3083681009767": {
+    "name": "Ratatouille Bonduelle",
+    "role": "groente",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "2351935006536": {
+    "name": "Zalmhaasje gerookt",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "3083680600965": {
+    "name": "Linzen Lentilles",
+    "role": "eiwit",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "0011110121165": {
+    "name": "GARBANZO BEANS",
+    "role": "eiwit",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "2302538304260": {
+    "name": "Grillworst met Zaanlander Kaas",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "2326474407731": {
+    "name": "BBQ Zalmfilet Smokey Marinade",
+    "role": "eiwit",
+    "tags": [
+      "vis"
+    ]
+  },
+  "3083681007800": {
+    "name": "Bonduelle Zwarte Bonen",
+    "role": "eiwit",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20302313": {
+    "name": "kidney bonen en mais in tomaten saus",
+    "role": "eiwit",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3083681012583": {
+    "name": "Rode kidneybonen",
+    "role": "eiwit",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3083681037388": {
+    "name": "Bonenmix",
+    "role": "eiwit",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3083681180480": {
+    "name": "Linzen in curry",
+    "role": "eiwit",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "00378611": {
+    "name": "Sicilian-Style Salmon",
+    "role": "eiwit",
+    "tags": [
+      "vis"
+    ]
+  },
+  "00437622": {
+    "name": "Arbroath Lochmuir Honey Roast Salmon Slices",
+    "role": "eiwit",
+    "tags": [
+      "vis"
+    ]
+  },
+  "0066613107109": {
+    "name": "Sardines with hot peppers in soya oil",
+    "role": "eiwit",
+    "tags": [
+      "vis",
+      "pittig"
+    ]
+  },
+  "3263670015157": {
+    "name": "Filets de Sardines à l'huile d'olive",
+    "role": "eiwit",
+    "tags": [
+      "vis"
+    ]
+  },
+  "3263670114614": {
+    "name": "Sardines de Bretagne à l'huile d'olive",
+    "role": "eiwit",
+    "tags": [
+      "vis"
+    ]
+  },
+  "3263670237917": {
+    "name": "Filets de Maquereaux à l'huile d'olive",
+    "role": "eiwit",
+    "tags": [
+      "vis"
+    ]
+  },
+  "20083182": {
+    "name": "Geraspte Belegen Goudse Kaas 48+",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "20435646": {
+    "name": "Parmigiano Reggiano DOP",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "23009790": {
+    "name": "Cottage Cheese",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "23004924": {
+    "name": "Biologische Yoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "2848768008535": {
+    "name": "Bosbessen kwark",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "00859813": {
+    "name": "Extremely Fruity Low Fat Yogurts",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "0817457609775": {
+    "name": "Mosterd Kaasblokjes",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "2272536004861": {
+    "name": "Hollandse Geitenkaas Fenegriek",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "23065123": {
+    "name": "Magere Franse kwark naturel",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "2313151503305": {
+    "name": "Biologische Kaas Jong 30+",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "2398999904170": {
+    "name": "Goudse kaas belegen 30+",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "02058546": {
+    "name": "Goldessa Soft Cheese Light",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  "08131478": {
+    "name": "Boeren halfvolle yoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "2011964199998": {
+    "name": "Griekse stijl yoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "20426613": {
+    "name": "Halfvolle milde yoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "23068247": {
+    "name": "Yoghurt Griekse stijl",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "20163419": {
+    "name": "Tomato Passata",
+    "role": "saus",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "20650254": {
+    "name": "Hummus zongedroogde tomaat",
+    "role": "saus",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3245270000665": {
+    "name": "Huile de sésame toasté",
+    "role": "saus",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3265470005048": {
+    "name": "Huile Isio 4 BIO",
+    "role": "saus",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "0001000712260": {
+    "name": "Pindakaas",
+    "role": "saus",
+    "tags": [
+      "vegan"
+    ]
+  },
+  "3045320014266": {
+    "name": "aardbeienconfituur",
+    "role": "saus",
+    "tags": [
+      "vegan",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "17690441": {
+    "name": "Gemengde notenpasta",
+    "role": "saus",
+    "tags": [
+      "vegan",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "20829520": {
+    "name": "Ananas Scheiben",
+    "role": "extra",
+    "tags": [
+      "vegan",
+      "zoet"
+    ]
+  },
+  "0877693004475": {
+    "name": "Overnight Chia with Oats - berry fairy",
+    "role": "extra",
+    "tags": [
+      "vegetarisch",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "20815394": {
+    "name": "Mixed fruit and nut",
+    "role": "extra",
+    "tags": [
+      "vegan",
+      "zoet"
+    ]
+  },
+  "8718906415447": {
+    "name": "Kipfilet",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "2369516506689": {
+    "name": "Gegaarde kipfilet",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "2369195704864": {
+    "name": "Gemarineerde kip",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718907634519": {
+    "name": "Kipspiesjes",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718265810679": {
+    "name": "Chicken wings",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718906891982": {
+    "name": "Kalkoenfilet",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718907288866": {
+    "name": "Kalkoenspekreepjes",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718906904279": {
+    "name": "Rundergehakt",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "4335619242500": {
+    "name": "Biologisch rundergehakt",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718906904538": {
+    "name": "Duitse biefstuk",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718265047990": {
+    "name": "Runderhamburger",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "2313104406905": {
+    "name": "Varkensfilet rollade",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718906904590": {
+    "name": "Varkensbraadworst",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "2312007602605": {
+    "name": "Zeeuws spek",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8710400385356": {
+    "name": "Spekreepjes",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8714100777701": {
+    "name": "Gelderse rookworst",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "20372422": {
+    "name": "Gerookte schouderham",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8718265393165": {
+    "name": "Chorizo",
+    "role": "eiwit",
+    "tags": [
+      "vlees"
+    ]
+  },
+  "8710400307822": {
+    "name": "Magere kwark bio",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718452675746": {
+    "name": "Biologische kwark",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718452513666": {
+    "name": "Franse kwark",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "4056489564768": {
+    "name": "Franse kwark Milbona",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8713788123633": {
+    "name": "Kwark bosvruchten",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "8713788123916": {
+    "name": "Kwark mango",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "8718907767972": {
+    "name": "Kwark perzik passievrucht",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "5201168418125": {
+    "name": "Griekse yoghurt Dodoni",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8719587099032": {
+    "name": "Griekse yoghurt bio",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718452754076": {
+    "name": "Halfvolle yoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718166011144": {
+    "name": "Milde yoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8714811888895": {
+    "name": "Schapenyoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718907073790": {
+    "name": "Vanilleyoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "zoet",
+      "ontbijt"
+    ]
+  },
+  "8710624295431": {
+    "name": "Magere yoghurt",
+    "role": "zuivel",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718906189058": {
+    "name": "Havermout",
+    "role": "extra",
+    "tags": [
+      "vegan",
+      "ontbijt"
+    ]
+  },
+  "8718907432344": {
+    "name": "Volkoren havermout",
+    "role": "extra",
+    "tags": [
+      "vegan",
+      "ontbijt"
+    ]
+  },
+  "8718907299428": {
+    "name": "Volkoren muesli",
+    "role": "extra",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718265743229": {
+    "name": "Crunchy muesli",
+    "role": "extra",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718868678447": {
+    "name": "Granola noten en pitten",
+    "role": "extra",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718907883795": {
+    "name": "Eiwitrijke granola",
+    "role": "extra",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  },
+  "8718906821255": {
+    "name": "Granola noten",
+    "role": "extra",
+    "tags": [
+      "vegetarisch",
+      "ontbijt"
+    ]
+  }
 }
