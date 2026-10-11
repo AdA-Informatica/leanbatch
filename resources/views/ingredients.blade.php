@@ -12,7 +12,7 @@
 
         {{-- zoekenfunctie met knop om max requests te voorkomen --}}
         <section>
-            <form id="search-form" method="GET" action="{{ route('ingredients') }}" class="flex max-w-lg gap-2" role="search">
+            <form id="search-form" method="GET" action="{{ route('ingredients') }}" class="flex max-w-lg items-center gap-2" role="search">
                 <div class="relative flex-1">
                     <label for="search" class="sr-only">Zoek ingrediënt</label>
                     <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
@@ -46,6 +46,39 @@
                     ])>
                     Zoeken
                 </button>
+
+                {{-- tooltip over het opslaan van zoekresultaten in de cache --}}
+                <div
+                    class="relative"
+                    x-data="{ open: false }"
+                    @mouseenter="open = true"
+                    @mouseleave="open = false"
+                    @keydown.escape="open = false"
+                    @click.outside="open = false"
+                >
+                    <button
+                        type="button"
+                        class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-gray-400 text-xs font-semibold text-gray-600 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
+                        aria-label="Informatie over het opslaan van zoekresultaten"
+                        aria-describedby="cache-tooltip"
+                        @click="open = !open"
+                        @focus="open = true"
+                        @blur="open = false"
+                    >
+                        i
+                    </button>
+
+                    <div
+                        id="cache-tooltip"
+                        role="tooltip"
+                        x-show="open"
+                        x-cloak
+                        class="absolute right-0 top-full z-10 mt-2 w-64 space-y-2 rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-700 shadow-lg md:left-0 md:right-auto"
+                    >
+                        <p>Zoekresultaten worden {{ $cacheHours }} uur opgeslagen in het geheugen.</p>
+                        <p>Dezelfde zoekopdracht geeft daardoor sneller resultaat.</p>
+                    </div>
+                </div>
             </form>
         </section>
 
