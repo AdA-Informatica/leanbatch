@@ -3,13 +3,17 @@
 namespace App\Livewire;
 
 use App\Models\Recipe;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
 class RecipeForm extends Component
 {
     private const string SESSION_KEY = 'recipe_basket';
+
+    private const string TAGS_FILE = 'seeders/generated/recipe-tags.json';
 
     // Gebruik dezelfde dieet-labels als de Python-recommender.
     private const array DIETS = [
@@ -29,9 +33,12 @@ class RecipeForm extends Component
 
     public array $lines = [];
 
+    /**
+     * @throws FileNotFoundException
+     */
     public function mount(): void
     {
-        // Haal bestaande tags op zodat gebruikers dezelfde labels kiezen.
+        // Laad de vaste tags uit het JSON-bestand zodat gebruikers dezelfde labels kiezen.
         $this->availableTags = $this->availableTagOptions();
 
         $items = $this->items();
@@ -152,13 +159,13 @@ class RecipeForm extends Component
         return session(self::SESSION_KEY, []);
     }
 
+    /**
+     * @throws FileNotFoundException
+     */
     private function availableTagOptions(): array
     {
-        // Verzamel tags uit bestaande recepten in MongoDB.
-        return Recipe::query()
-            ->whereNotNull('tags')
-            ->get(['tags'])
-            ->flatMap(fn (Recipe $recipe) => $recipe->tags ?? [])
+        // Laad de vaste tags uit het JSON-bestand.
+        return collect(File::json(database_path(self::TAGS_FILE)))
             ->map(fn ($tag) => is_string($tag)
                 ? mb_strtolower(trim($tag))
                 : null
