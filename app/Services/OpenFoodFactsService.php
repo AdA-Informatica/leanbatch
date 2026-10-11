@@ -27,6 +27,7 @@ class OpenFoodFactsService
 
         try {
             $response = Http::withUserAgent($this->userAgent)
+                ->connectTimeout(self::SEARCH_DELAY_SECONDS)
                 ->retry(2, 500)
                 ->get($this->baseUrl . '/search', [
                     'q' => $query . ' countries_tags:"en:netherlands"',
