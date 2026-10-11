@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientController;
-use App\Http\Controllers\PythonController;
+use App\Http\Controllers\RecommenderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\Authentication\ChangePasswordController;
@@ -18,6 +18,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
     Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes');
+
+    // Aanbevelingen bekijken en opnieuw laten berekenen.
+    Route::get('/recommendations', [RecommenderController::class, 'show'])
+        ->name('recommendations');
+
+    Route::post('/recommendations/refresh', [RecommenderController::class, 'refresh'])
+        ->name('recommendations.refresh');
+
     Route::get('/weekly-menu', function () {
         return view('weekly_menu');
     })->name('weekly-menu');
@@ -47,4 +55,4 @@ Route::post('/register', RegisterController::class);
 Route::post('/logout', LogoutController::class)->name('logout');
 
 // TODO: Remove this, only for testing purposes.
-Route::get('/python', [PythonController::class, 'index']);
+Route::get('/python', [RecommenderController::class, 'index']);
