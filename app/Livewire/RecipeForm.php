@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Recipe;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class RecipeForm extends Component
@@ -19,6 +20,10 @@ class RecipeForm extends Component
         'vlees',
     ];
 
+    // Staat alleen gevuld in tijdens het editen van recepten. Locked voorkomt dat de browser dit id kan wijzigen.
+    #[Locked]
+    public ?string $recipeId = null;
+
     public string $title = '';
 
     public string $diet = '';
@@ -29,10 +34,16 @@ class RecipeForm extends Component
 
     public array $lines = [];
 
-    public function mount(): void
+    public function mount(?string $recipeId = null): void
     {
         // Haal bestaande tags op zodat gebruikers dezelfde labels kiezen.
         $this->availableTags = $this->availableTagOptions();
+
+        if ($recipeId !== null) {
+            $this->loadRecipe($recipeId);
+
+            return;
+        }
 
         $items = $this->items();
 
@@ -125,16 +136,26 @@ class RecipeForm extends Component
             ...$this->tags,
         ]));
 
-        Recipe::create([
-            'account_id' => (string) auth()->id(),
-            'title' => trim($this->title),
-            'ingredients' => $ingredients,
-            'tags' => $recipeTags,
-        ]);
+        if ($this->recipeId !== null) {
+            $this->ownedRecipe()->update([
+                'title' => trim($this->title),
+                'ingredients' => $ingredients,
+                'tags' => $recipeTags,
+            ]);
 
-        // Ruim het mandje op nadat het recept is opgeslagen.
-        session()->forget(self::SESSION_KEY);
-        session()->flash('status', 'Recept opgeslagen.');
+            session()->flash('status', 'Recept bijgewerkt.');
+        } else {
+            Recipe::create([
+                'account_id' => (string) auth()->id(),
+                'title' => trim($this->title),
+                'ingredients' => $ingredients,
+                'tags' => $recipeTags,
+            ]);
+
+            // Ruim het mandje op nadat het recept is opgeslagen.
+            session()->forget(self::SESSION_KEY);
+            session()->flash('status', 'Recept opgeslagen.');
+        }
 
         $this->redirectRoute('recipes');
     }
@@ -149,7 +170,49 @@ class RecipeForm extends Component
 
     private function items(): array
     {
+        // Edit-modus: ingrediënten komen uit het recept, met de barcode als sleutel.
+        if ($this->recipeId !== null) {
+            return collect($this->ownedRecipe()->ingredients ?? [])
+                ->keyBy(fn (array $ingredient) => (string) $ingredient['code'])
+                ->all();
+        }
+
         return session(self::SESSION_KEY, []);
+    }
+
+    private function ownedRecipe(): Recipe
+    {
+        $recipe = Recipe::findOrFail($this->recipeId);
+
+        abort_unless($recipe->account_id === (string) auth()->id(), 403);
+
+        return $recipe;
+    }
+
+    private function loadRecipe(string $recipeId): void
+    {
+        $this->recipeId = $recipeId;
+
+        $recipe = $this->ownedRecipe();
+
+        $this->title = (string) $recipe->title;
+
+        // Dieettag en overige tags zitten samen in tags[]; hier splitsen we ze weer.
+        $tags = collect($recipe->tags ?? [])
+            ->map(fn ($tag) => mb_strtolower(trim((string) $tag)));
+
+        $this->diet = $tags->first(fn ($tag) => in_array($tag, self::DIETS, true)) ?? '';
+        $this->tags = $tags
+            ->reject(fn ($tag) => in_array($tag, self::DIETS, true))
+            ->values()
+            ->all();
+
+        foreach ($this->items() as $code => $item) {
+            $this->lines[$code] = [
+                'quantity' => (string) ($item['quantity'] ?? ''),
+                'unit' => $item['unit'] ?? 'g',
+            ];
+        }
     }
 
     private function availableTagOptions(): array

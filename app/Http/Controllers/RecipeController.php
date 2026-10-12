@@ -42,4 +42,13 @@ class RecipeController extends Controller
             ->route('recipes')
             ->with('status', 'Recept verwijderd.');
     }
+
+    public function edit(string $recipe): View
+    {
+        $recipe = Recipe::findOrFail($recipe);
+
+        abort_unless($recipe->account_id === (string) auth()->id(), 403);
+
+        return view('recipes.edit', ['recipe' => $recipe]);
+    }
 }

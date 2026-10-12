@@ -28,6 +28,11 @@
 
         @if ($actions && !empty($recipe['id']))
             <div class="mt-4 flex items-center gap-3 border-t border-gray-100 pt-3">
+                <a href="{{ route('recipes.edit', $recipe['id']) }}"
+                   class="text-sm font-medium text-green-700 hover:text-green-800">
+                    Bewerken
+                </a>
+
                 <form method="POST" action="{{ route('recipes.destroy', $recipe['id']) }}"
                       onsubmit="return confirm('Weet je zeker dat je dit recept wilt verwijderen?')">
                     @csrf

@@ -1,5 +1,7 @@
 <form wire:submit="save" class="space-y-8">
-    <h1 class="text-xl font-semibold text-gray-900">Recept maken</h1>
+    <h1 class="text-xl font-semibold text-gray-900">
+        {{ $recipeId ? 'Recept bewerken' : 'Recept maken' }}
+    </h1>
 
     {{-- Titel van het recept --}}
     <div>
@@ -159,15 +161,26 @@
             wire:target="save"
             class="cursor-pointer rounded-lg bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2 disabled:opacity-50"
         >
-            <span wire:loading.remove wire:target="save">Recept opslaan</span>
+            <span wire:loading.remove wire:target="save">
+                {{ $recipeId ? 'Wijzigingen opslaan' : 'Recept opslaan' }}
+            </span>
             <span wire:loading wire:target="save">Opslaan...</span>
         </button>
 
-        <a
-            href="{{ route('ingredients') }}"
-            class="text-sm text-gray-500 hover:text-gray-700"
-        >
-            Terug naar ingrediënten
-        </a>
+        @if ($recipeId)
+            <a
+                href="{{ route('recipes') }}"
+                class="text-sm text-gray-500 hover:text-gray-700"
+            >
+                Annuleren
+            </a>
+        @else
+            <a
+                href="{{ route('ingredients') }}"
+                class="text-sm text-gray-500 hover:text-gray-700"
+            >
+                Terug naar ingrediënten
+            </a>
+        @endif
     </div>
 </form>
