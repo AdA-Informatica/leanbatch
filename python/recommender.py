@@ -13,7 +13,7 @@ DIETS = ["vegan", "vegetarisch", "vis", "vlees"]
 
 def recipe_features(recipe):
     # Zet ingrediënten en tags om naar kenmerken.
-    # Een 1 betekent dat het kenmerk aanwezig is.
+    # Een waarde van 1 betekent dat het kenmerk aanwezig is.
     features = {}
 
     for ingredient in recipe.get("ingredients", []):
@@ -78,7 +78,8 @@ def matches_diet(recipe, diet):
 
     recipe_diets = recipe_tags.intersection(DIETS)
 
-    # Recepten zonder dieetlabel worden niet getoond.
+    # Recepten zonder dieetlabel worden niet getoond
+    # wanneer de gebruiker een dieet heeft gekozen.
     if not recipe_diets:
         return False
 
@@ -110,7 +111,7 @@ def recommend(
     # Haal het dieet en de smaakvoorkeuren op.
     diet, profile_features = get_taste_profile(taste_profile)
 
-    # Maak kenmerken van alle recepten.
+    # Zet alle recepten om naar kenmerken.
     recipe_documents = [
         recipe_features(recipe)
         for recipe in recipes
@@ -126,39 +127,48 @@ def recommend(
 
     # Zet ingrediënten en tags om naar binaire vectors.
     # Iedere kolom stelt één ingrediënt of tag voor.
-    vectorizer = DictVectorizer()
+    # sparse=False zorgt dat we een gewone NumPy-array krijgen.
+    vectorizer = DictVectorizer(sparse=False)
 
     matrix = vectorizer.fit_transform(
         recipe_documents + [profile_features]
-    )
+    ).astype(bool)
 
-    # De laatste vector bevat de voorkeuren van de gebruiker.
+    # De laatste rij bevat de voorkeuren van de gebruiker.
     recipe_matrix = matrix[:-1]
 
     # Gebruik eigen recepten als gebruikersprofiel.
-    # Anders gebruiken we de opgegeven voorkeuren.
-    if own:
-        profile_vector = np.asarray(
-            recipe_matrix[own].mean(axis=0)
-        )
+    # Een kenmerk moet in minstens de helft van de eigen
+    # recepten voorkomen om in het profiel te worden opgenomen.
+    if own and any(recipe_documents[i] for i in own):
+        profile_vector = (
+            recipe_matrix[own].mean(axis=0) >= 0.5
+        ).astype(bool).reshape(1, -1)
+
+    # Gebruik anders de opgegeven smaakvoorkeuren.
+    elif profile_features:
+        profile_vector = matrix[-1:].astype(bool)
+
+    # Zonder kenmerken kan geen overeenkomst worden berekend.
     else:
-        profile_vector = matrix[-1]
+        return []
 
     # KNN zoekt recepten die het meest op het profiel lijken.
-    # Cosine vergelijkt de richting van de kenmerkenvectors.
+    # Jaccard vergelijkt gedeelde kenmerken met alle unieke kenmerken.
     model = NearestNeighbors(
         n_neighbors=len(recipes),
-        metric="cosine",
+        metric="jaccard",
+        algorithm="brute",
     )
 
     model.fit(recipe_matrix)
 
-    # Zoek de recepten met de kleinste cosine-afstand.
+    # Zoek de recepten met de kleinste Jaccard-afstand.
     distances, indexes = model.kneighbors(profile_vector)
 
     # Zet de afstand om naar een matchscore van 0 tot 100.
-    # Een afstand van 0 betekent maximale overeenkomst.
-    # Een afstand van 1 betekent geen overeenkomst.
+    # Een afstand van 0 betekent dezelfde kenmerken.
+    # Een afstand van 1 betekent geen gedeelde kenmerken.
     scores = np.zeros(len(recipes))
 
     for distance, index in zip(distances[0], indexes[0]):
