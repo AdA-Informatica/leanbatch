@@ -11,119 +11,48 @@ use Illuminate\Support\Facades\Http;
 
 class RecommenderController extends Controller
 {
-    // Toon de opgeslagen aanbevelingen van het ingelogde account.
+    // Toon de eerder opgeslagen aanbevelingen voor het ingelogde account.
     public function show(): View
     {
         $accountId = (string) auth()->id();
 
-        // Sorteer aanbevelingen op de hoogste overeenkomst.
         $recommendations = Recommendation::where(
             'account_id',
             $accountId
         )->get()->sortByDesc('score')->values();
 
-        // Verzamel de ID's van de bijbehorende recepten.
+        // Haal de bijbehorende recepten op uit MongoDB.
         $recipeIds = $recommendations
             ->pluck('recipe_id')
             ->map(fn ($id) => (string) $id)
             ->unique()
             ->values();
 
-        // Haal de recepten in één keer op uit MongoDB.
         $recipes = $recipeIds->isEmpty()
             ? collect()
             : Recipe::whereIn('_id', $recipeIds->all())
                 ->get()
                 ->keyBy(fn (Recipe $recipe) => (string) $recipe->getKey());
 
-        // Combineer iedere aanbeveling met de gegevens van het recept.
+        // Combineer ieder resultaat met het bijbehorende recept.
         $items = $recommendations->map(function (
             Recommendation $recommendation
         ) use ($recipes) {
-            $recipe = $recipes->get(
-                (string) $recommendation->recipe_id
-            );
+            $recipe = $recipes->get((string) $recommendation->recipe_id);
 
-            // Sla aanbevelingen over waarvan het recept niet meer bestaat.
+            // Sla resultaten over als het recept niet meer bestaat.
             if (!$recipe) {
                 return null;
             }
 
-            $score = (float) $recommendation->score;
-
-            // Verzamel de ingrediënten voor de receptkaart.
-            $ingredients = collect($recipe->ingredients ?? []);
-
-            // Zoek een beschikbare afbeelding bij een ingrediënt.
-            $image = $ingredients
-                ->pluck('image')
-                ->filter()
-                ->first();
-
-            // Bewaar maximaal vier ingrediëntnamen voor de weergave.
-            $ingredientNames = $ingredients
-                ->pluck('name')
-                ->filter()
-                ->take(4)
-                ->implode(', ');
-
-            // Zorg dat de tags als een gewone array beschikbaar zijn.
-            $tags = $recipe->tags ?? [];
-
-            if (!is_array($tags)) {
-                $tags = [];
-            }
-
             return [
                 'recipe' => $recipe,
-                'score' => $score,
-                'match_label' => $this->matchLabel($score),
+                'score' => (float) $recommendation->score,
                 'type' => $recommendation->type,
-                'ingredients' => $ingredients,
-                'ingredient_count' => $ingredients->count(),
-                'image' => $image,
-                'ingredient_names' => $ingredientNames,
-                'tags' => array_slice($tags, 0, 3),
             ];
         })->filter()->values();
 
-        // Groepeer de resultaten voor de twee secties op de pagina.
-        $sections = collect([
-            [
-                'heading' => 'Aanbevolen recepten',
-                'items' => $items
-                    ->where('type', Recommendation::TYPE_RECOMMENDATION)
-                    ->values(),
-            ],
-            [
-                'heading' => 'Meer recepten om te proberen',
-                'items' => $items
-                    ->where('type', Recommendation::TYPE_SUGGESTION)
-                    ->values(),
-            ],
-        ])->filter(
-            fn ($section) => $section['items']->isNotEmpty()
-        )->values();
-
-        return view('recommendations', compact('items', 'sections'));
-    }
-
-    // Zet de numerieke overeenkomst om naar een begrijpelijk label.
-    private function matchLabel(float $score): string
-    {
-        if ($score >= 85) {
-            return 'Sterke match';
-        }
-
-        if ($score >= 65) {
-            return 'Goede match';
-        }
-
-        if ($score >= 40) {
-            return 'Redelijke match';
-        }
-
-        return 'Beperkte match';
+        return view('recommendations', compact('items'));
     }
 
     // Bereken aanbevelingen via Python en sla ze op in MongoDB.
@@ -133,7 +62,7 @@ class RecommenderController extends Controller
         $accountId = (string) $account->getKey();
 
         try {
-            // Vraag nieuwe aanbevelingen op bij de Flask-API.
+            // Vraag aanbevelingen op bij de Flask-API.
             $response = Http::acceptJson()
                 ->timeout(20)
                 ->post(
@@ -141,6 +70,8 @@ class RecommenderController extends Controller
                     [
                         'top' => 5,
                         'suggestions' => 5,
+
+                        // Wordt gebruikt zodra smaakprofielen zijn toegevoegd.
                         'taste_profile' => $account->taste_profile ?? null,
                     ]
                 );
@@ -151,7 +82,7 @@ class RecommenderController extends Controller
             ]);
         }
 
-        // Behoud bestaande aanbevelingen als Python een fout teruggeeft.
+        // Voorkom dat een mislukte Python-aanvraag bestaande data wist.
         if (!$response->successful()) {
             return back()->withErrors([
                 'recommendations' =>
@@ -159,7 +90,7 @@ class RecommenderController extends Controller
             ]);
         }
 
-        // Lees de berekende aanbevelingen uit de JSON-response.
+        // Lees de berekende resultaten uit de JSON-response.
         $results = collect($response->json('recommendations', []))
             ->filter(fn ($item) =>
                 is_array($item)
@@ -170,11 +101,11 @@ class RecommenderController extends Controller
                     Recommendation::TYPE_SUGGESTION,
                 ], true)
             )
-            // Ieder recept mag maar één keer voorkomen.
+            // Eén recept mag maar één keer per account voorkomen.
             ->unique(fn ($item) => (string) $item['recipe_id'])
             ->values();
 
-        // Laat bestaande gegevens staan als Python niets vindt.
+        // Laat bestaande aanbevelingen staan als Python niets teruggeeft.
         if ($results->isEmpty()) {
             return back()->with(
                 'status',
@@ -183,7 +114,7 @@ class RecommenderController extends Controller
             );
         }
 
-        // Controleer of de recept-ID's ook in Laravel bestaan.
+        // Controleer of de recept-ID's uit Python echt in Laravel bestaan.
         $recipeIds = $results
             ->pluck('recipe_id')
             ->map(fn ($id) => (string) $id)
@@ -195,12 +126,10 @@ class RecommenderController extends Controller
             ->keyBy(fn (Recipe $recipe) => (string) $recipe->getKey());
 
         $validResults = $results->filter(
-            fn ($item) => $existingRecipes->has(
-                (string) $item['recipe_id']
-            )
+            fn ($item) => $existingRecipes->has((string) $item['recipe_id'])
         )->values();
 
-        // Wis niets als Laravel de recepten niet kan vinden.
+        // Wis niets als de twee applicaties niet dezelfde recepten vinden.
         if ($validResults->isEmpty()) {
             return back()->withErrors([
                 'recommendations' =>
@@ -209,7 +138,7 @@ class RecommenderController extends Controller
             ]);
         }
 
-        // Vervang alleen de aanbevelingen van het huidige account.
+        // Vervang uitsluitend de aanbevelingen van het huidige account.
         Recommendation::where('account_id', $accountId)->delete();
 
         $calculatedAt = now();
@@ -228,8 +157,7 @@ class RecommenderController extends Controller
             ->route('recommendations')
             ->with(
                 'status',
-                $validResults->count()
-                . ' aanbevelingen en suggesties opgeslagen.'
+                $validResults->count() . ' aanbevelingen en suggesties opgeslagen.'
             );
     }
 }
