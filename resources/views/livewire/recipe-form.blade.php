@@ -147,13 +147,36 @@
                             </p>
                             @enderror
                         </div>
+
+                        @if ($recipeId && count($items) > 1)
+                            <button
+                                type="button"
+                                wire:click="removeItem('{{ $code }}')"
+                                class="cursor-pointer py-2 text-sm text-red-600 hover:text-red-800"
+                            >
+                                Verwijderen
+                            </button>
+                        @endif
                     </li>
                 @endforeach
             </ul>
         </div>
+
+        @error('lines')
+        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+
+        @if ($recipeId)
+            <button
+                type="button"
+                wire:click="addIngredients"
+                class="mt-3 cursor-pointer text-sm font-medium text-green-700 hover:text-green-800"
+            >
+                + Ingrediënten toevoegen
+            </button>
+        @endif
     </div>
 
-    {{-- Opslaan of teruggaan --}}
     <div class="flex items-center gap-4">
         <button
             type="submit"

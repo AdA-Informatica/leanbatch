@@ -12,6 +12,9 @@ class RecipeForm extends Component
 {
     private const string SESSION_KEY = 'recipe_basket';
 
+    // Bewaart in edit welk recept bewerkt wordt en de ingevulde velden.
+    private const string EDIT_KEY = 'recipe_edit';
+
     // Gebruik dezelfde dieet-labels als de Python-recommender.
     private const array DIETS = [
         'vegan',
@@ -20,7 +23,7 @@ class RecipeForm extends Component
         'vlees',
     ];
 
-    // Staat alleen gevuld in tijdens het editen van recepten. Locked voorkomt dat de browser dit id kan wijzigen.
+    // Staan alleen gevuld tijdens editen van recepten. Locked voorkomt dat de browser dit id kan wijzigen.
     #[Locked]
     public ?string $recipeId = null;
 
@@ -34,13 +37,13 @@ class RecipeForm extends Component
 
     public array $lines = [];
 
-    public function mount(?string $recipeId = null): void
+    public function mount(?string $recipeId = null, bool $resume = false): void
     {
         // Haal bestaande tags op zodat gebruikers dezelfde labels kiezen.
         $this->availableTags = $this->availableTagOptions();
 
         if ($recipeId !== null) {
-            $this->loadRecipe($recipeId);
+            $this->loadRecipe($recipeId, $resume);
 
             return;
         }
@@ -111,6 +114,13 @@ class RecipeForm extends Component
 
     public function save(): void
     {
+        // Een recept zonder ingredienten kan niet worden opgeslagen.
+        if ($this->items() === []) {
+            $this->addError('lines', 'Een recept heeft minimaal één ingrediënt nodig.');
+
+            return;
+        }
+
         $this->validate();
 
         // Bouw de ingrediënten op met de ingevulde hoeveelheden.
@@ -143,6 +153,8 @@ class RecipeForm extends Component
                 'tags' => $recipeTags,
             ]);
 
+            // Wis ingredienten mandje en de edit gegevens uit de sessie.
+            session()->forget([self::SESSION_KEY, self::EDIT_KEY]);
             session()->flash('status', 'Recept bijgewerkt.');
         } else {
             Recipe::create([
@@ -160,6 +172,36 @@ class RecipeForm extends Component
         $this->redirectRoute('recipes');
     }
 
+    // Tijdens edit haal een ingredient uit het recept er moet minimaal één ingredient overblijven.
+    public function removeItem(string $code): void
+    {
+        if ($this->recipeId === null) {
+            return;
+        }
+
+        $items = $this->items();
+
+        if (count($items) <= 1) {
+            return;
+        }
+
+        unset($items[$code], $this->lines[$code]);
+
+        session([self::SESSION_KEY => $items]);
+    }
+
+    // Edit-modus: bewaar wat je hebt ingevuld en ga naar de ingrediëntenpagina.
+    public function addIngredients(): void
+    {
+        if ($this->recipeId === null) {
+            return;
+        }
+
+        $this->saveDraft();
+
+        $this->redirectRoute('ingredients');
+    }
+
     public function render(): View
     {
         return view('livewire.recipe-form', [
@@ -170,13 +212,6 @@ class RecipeForm extends Component
 
     private function items(): array
     {
-        // Edit-modus: ingrediënten komen uit het recept, met de barcode als sleutel.
-        if ($this->recipeId !== null) {
-            return collect($this->ownedRecipe()->ingredients ?? [])
-                ->keyBy(fn (array $ingredient) => (string) $ingredient['code'])
-                ->all();
-        }
-
         return session(self::SESSION_KEY, []);
     }
 
@@ -189,15 +224,55 @@ class RecipeForm extends Component
         return $recipe;
     }
 
-    private function loadRecipe(string $recipeId): void
+    private function loadRecipe(string $recipeId, bool $resume): void
     {
         $this->recipeId = $recipeId;
 
         $recipe = $this->ownedRecipe();
 
+        // Terugkomen van de ingredientenpagina gebruik het bewaarde concept.
+        $draft = $resume && session(self::EDIT_KEY . '.id') === $recipeId
+            ? session(self::EDIT_KEY . '.draft')
+            : null;
+
+        if ($draft !== null) {
+            $this->title = (string) ($draft['title'] ?? '');
+            $this->diet = (string) ($draft['diet'] ?? '');
+            $this->tags = $draft['tags'] ?? [];
+
+            foreach ($this->items() as $code => $item) {
+                // Nieuw toegevoegde ingredienten hebben nog geen hoeveelheid.
+                $this->lines[$code] = $draft['lines'][$code] ?? [
+                    'quantity' => '',
+                    'unit' => 'g',
+                ];
+            }
+
+            return;
+        }
+
+        // Vul het mandje vanuit het recept en onthoud welk recept het is.
+        session([
+            self::SESSION_KEY => collect($recipe->ingredients ?? [])
+                ->mapWithKeys(fn (array $ingredient) => [
+                    (string) $ingredient['code'] => [
+                        'code' => (string) $ingredient['code'],
+                        'name' => $ingredient['name'],
+                        'brand' => $ingredient['brand'] ?? null,
+                        'image' => $ingredient['image'] ?? null,
+                        'kcal' => $ingredient['kcal'],
+                        'protein' => $ingredient['protein'],
+                        'carbs' => $ingredient['carbs'],
+                        'fat' => $ingredient['fat'],
+                    ],
+                ])
+                ->all(),
+            self::EDIT_KEY => ['id' => $recipeId, 'draft' => null],
+        ]);
+
         $this->title = (string) $recipe->title;
 
-        // Dieettag en overige tags zitten samen in tags[]; hier splitsen we ze weer.
+        // Dieettag en overige tags worden hier opgesplitst.
         $tags = collect($recipe->tags ?? [])
             ->map(fn ($tag) => mb_strtolower(trim((string) $tag)));
 
@@ -207,12 +282,27 @@ class RecipeForm extends Component
             ->values()
             ->all();
 
-        foreach ($this->items() as $code => $item) {
-            $this->lines[$code] = [
-                'quantity' => (string) ($item['quantity'] ?? ''),
-                'unit' => $item['unit'] ?? 'g',
+        foreach ($recipe->ingredients ?? [] as $ingredient) {
+            $this->lines[(string) $ingredient['code']] = [
+                'quantity' => (string) ($ingredient['quantity'] ?? ''),
+                'unit' => $ingredient['unit'] ?? 'g',
             ];
         }
+    }
+
+    private function saveDraft(): void
+    {
+        session([
+            self::EDIT_KEY => [
+                'id' => $this->recipeId,
+                'draft' => [
+                    'title' => $this->title,
+                    'diet' => $this->diet,
+                    'tags' => $this->tags,
+                    'lines' => $this->lines,
+                ],
+            ],
+        ]);
     }
 
     private function availableTagOptions(): array
