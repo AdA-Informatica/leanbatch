@@ -127,7 +127,6 @@ def recommend(
 
     # Zet ingrediënten en tags om naar binaire vectors.
     # Iedere kolom stelt één ingrediënt of tag voor.
-    # sparse=False zorgt dat we een gewone NumPy-array krijgen.
     vectorizer = DictVectorizer(sparse=False)
 
     matrix = vectorizer.fit_transform(
@@ -166,13 +165,13 @@ def recommend(
     # Zoek de recepten met de kleinste Jaccard-afstand.
     distances, indexes = model.kneighbors(profile_vector)
 
-    # Zet de afstand om naar een matchscore van 0 tot 100.
-    # Een afstand van 0 betekent dezelfde kenmerken.
-    # Een afstand van 1 betekent geen gedeelde kenmerken.
+    # Verhoog lage en middelhoge scores met een wortelfunctie.
+    # De rangorde van de recepten blijft hierdoor gelijk.
     scores = np.zeros(len(recipes))
 
     for distance, index in zip(distances[0], indexes[0]):
-        scores[index] = np.clip(1 - distance, 0, 1) * 100
+        similarity = np.clip(1 - distance, 0, 1)
+        scores[index] = np.sqrt(similarity) * 100
 
     # Verwijder eigen recepten en controleer het dieet.
     own_set = set(own)
@@ -193,7 +192,7 @@ def recommend(
     # De beste matches worden aanbevelingen.
     top = candidates[:top_n]
 
-    # Zoek aanvullende matches met minstens 20% overeenkomst.
+    # Zoek aanvullende matches met minstens 20 punten.
     remaining = [
         i
         for i in candidates[top_n:]
