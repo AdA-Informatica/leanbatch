@@ -59,7 +59,26 @@ class RecipeFormTagsTest extends TestCase
     public function test_tags_are_loaded_from_the_json_file(): void
     {
         Livewire::test(RecipeForm::class)
-            ->assertSet('availableTags', ['hollands', 'indiaas', 'mediterraan', 'ontbijt', 'zoet']);
+            ->assertSet('availableTags',
+                [
+                    "avondeten",
+                    "aziatisch",
+                    "glutenvrij",
+                    "hollands",
+                    "indiaas",
+                    "italiaans",
+                    "kip",
+                    "lunch",
+                    "mediterraan",
+                    "mexicaans",
+                    "nederlands",
+                    "ontbijt",
+                    "ovenschotel",
+                    "rundvlees",
+                    "soep",
+                    "zoet"
+                ]
+            );
     }
 
     public function test_recipe_can_be_saved_without_existing_recipes(): void
