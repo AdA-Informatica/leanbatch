@@ -12,6 +12,7 @@ Thumbs.db
 /.codex
 /.cursor/
 /.idea
+/python/.idea
 /.nova
 /.phpunit.cache
 /.vscode
