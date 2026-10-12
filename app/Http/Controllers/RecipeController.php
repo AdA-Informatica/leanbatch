@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Mapper\RecipeMapper;
 use App\Models\Recipe;
+use App\Models\Recommendation;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\View;
 
 class RecipeController extends Controller
@@ -21,5 +23,23 @@ class RecipeController extends Controller
             ->map(fn (Recipe $recipe) => $this->recipeMapper->map($recipe));
 
         return view('recipes', ['recipes' => $recipes]);
+    }
+
+    public function destroy(string $recipe): RedirectResponse
+    {
+        $recipe = Recipe::findOrFail($recipe);
+
+        // Alleen de eigenaar mag verwijderen.
+        abort_unless($recipe->account_id === (string) auth()->id(), 403);
+
+        // Aanbevelingen die naar dit recept verwijzen ook weghalen.
+        Recommendation::whereIn('recipe_id', [(string) $recipe->getKey(), $recipe->getKey()])
+            ->delete();
+
+        $recipe->delete();
+
+        return redirect()
+            ->route('recipes')
+            ->with('status', 'Recept verwijderd.');
     }
 }

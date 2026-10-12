@@ -1,4 +1,4 @@
-@props(['recipe'])
+@props(['recipe', 'actions' => false])
 
 <article {{ $attributes->class('overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm') }}>
     @if ($recipe['cover'])
@@ -25,5 +25,18 @@
             E {{ $recipe['totals']['protein'] }} g &middot; K {{ $recipe['totals']['carbs'] }} g &middot; V {{ $recipe['totals']['fat'] }} g
             @if ($recipe['has_pieces']) &middot; excl. stuks @endif
         </p>
+
+        @if ($actions && !empty($recipe['id']))
+            <div class="mt-4 flex items-center gap-3 border-t border-gray-100 pt-3">
+                <form method="POST" action="{{ route('recipes.destroy', $recipe['id']) }}"
+                      onsubmit="return confirm('Weet je zeker dat je dit recept wilt verwijderen?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="text-sm font-medium text-red-600 hover:text-red-700">
+                        Verwijderen
+                    </button>
+                </form>
+            </div>
+        @endif
     </div>
 </article>
