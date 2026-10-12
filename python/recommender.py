@@ -7,13 +7,17 @@ TYPE_SUGGESTION = "suggestie"
 
 MIN_SUGGESTION_SCORE = 20
 
+# Ingrediënten wegen zwaarder dan tags.
+INGREDIENT_WEIGHT = 0.8
+TAG_WEIGHT = 0.2
+
 # Van streng naar minder streng.
 DIETS = ["vegan", "vegetarisch", "vis", "vlees"]
 
 
 def recipe_features(recipe):
     # Zet ingrediënten en tags om naar kenmerken.
-    # Een waarde van 1 betekent dat het kenmerk aanwezig is.
+    # Een kenmerk krijgt de waarde 1 als het aanwezig is.
     features = {}
 
     for ingredient in recipe.get("ingredients", []):
@@ -78,8 +82,7 @@ def matches_diet(recipe, diet):
 
     recipe_diets = recipe_tags.intersection(DIETS)
 
-    # Recepten zonder dieetlabel worden niet getoond
-    # wanneer de gebruiker een dieet heeft gekozen.
+    # Recepten zonder dieetlabel worden niet getoond.
     if not recipe_diets:
         return False
 
@@ -121,20 +124,18 @@ def recommend(
     if not own and not profile_features:
         return []
 
-    # Stop als er helemaal geen kenmerken zijn om te vergelijken.
+    # Stop als er geen kenmerken zijn om te vergelijken.
     if not any(recipe_documents) and not profile_features:
         return []
 
     # Zet ingrediënten en tags om naar binaire vectors.
-    # Iedere kolom stelt één ingrediënt of tag voor.
-    # sparse=False zorgt dat we een gewone NumPy-array krijgen.
     vectorizer = DictVectorizer(sparse=False)
 
     matrix = vectorizer.fit_transform(
         recipe_documents + [profile_features]
     ).astype(bool)
 
-    # De laatste rij bevat de voorkeuren van de gebruiker.
+    # De laatste rij bevat de opgegeven voorkeuren.
     recipe_matrix = matrix[:-1]
 
     # Gebruik eigen recepten als gebruikersprofiel.
@@ -153,28 +154,106 @@ def recommend(
     else:
         return []
 
-    # KNN zoekt recepten die het meest op het profiel lijken.
-    # Jaccard vergelijkt gedeelde kenmerken met alle unieke kenmerken.
+    # Bepaal welke kolommen ingrediënten en welke tags voorstellen.
+    feature_names = vectorizer.get_feature_names_out()
+
+    ingredient_columns = np.array([
+        name.startswith("ingredient:")
+        for name in feature_names
+    ])
+
+    tag_columns = np.array([
+        name.startswith("tag:")
+        for name in feature_names
+    ])
+
+    # Gebruik alleen kenmerksoorten die in het gebruikersprofiel staan.
+    use_ingredients = (
+        np.any(ingredient_columns)
+        and np.any(profile_vector[0, ingredient_columns])
+    )
+
+    use_tags = (
+        np.any(tag_columns)
+        and np.any(profile_vector[0, tag_columns])
+    )
+
+    def jaccard_similarity(left, right, columns):
+        # Vergelijk gedeelde kenmerken met alle unieke kenmerken.
+        left_features = left[columns]
+        right_features = right[columns]
+
+        shared = np.logical_and(
+            left_features,
+            right_features,
+        ).sum()
+
+        combined = np.logical_or(
+            left_features,
+            right_features,
+        ).sum()
+
+        # Zonder kenmerken is er geen overeenkomst.
+        if combined == 0:
+            return 0.0
+
+        return shared / combined
+
+    def weighted_jaccard_distance(left, right):
+        # Bereken de overeenkomst van ingrediënten en tags apart.
+        weighted_similarity = 0.0
+        total_weight = 0.0
+
+        if use_ingredients:
+            ingredient_similarity = jaccard_similarity(
+                left,
+                right,
+                ingredient_columns,
+            )
+
+            weighted_similarity += (
+                ingredient_similarity * INGREDIENT_WEIGHT
+            )
+            total_weight += INGREDIENT_WEIGHT
+
+        if use_tags:
+            tag_similarity = jaccard_similarity(
+                left,
+                right,
+                tag_columns,
+            )
+
+            weighted_similarity += tag_similarity * TAG_WEIGHT
+            total_weight += TAG_WEIGHT
+
+        # Zonder vergelijkbare kenmerken is er geen match.
+        if total_weight == 0:
+            return 1.0
+
+        # Combineer de scores en zet overeenkomst om naar afstand.
+        similarity = weighted_similarity / total_weight
+
+        return 1.0 - similarity
+
+    # KNN zoekt recepten met de kleinste gewogen Jaccard-afstand.
     model = NearestNeighbors(
         n_neighbors=len(recipes),
-        metric="jaccard",
+        metric=weighted_jaccard_distance,
         algorithm="brute",
     )
 
     model.fit(recipe_matrix)
 
-    # Zoek de recepten met de kleinste Jaccard-afstand.
+    # Zoek alle recepten en hun afstand tot het gebruikersprofiel.
     distances, indexes = model.kneighbors(profile_vector)
 
     # Zet de afstand om naar een matchscore van 0 tot 100.
-    # Een afstand van 0 betekent dezelfde kenmerken.
-    # Een afstand van 1 betekent geen gedeelde kenmerken.
     scores = np.zeros(len(recipes))
 
     for distance, index in zip(distances[0], indexes[0]):
-        scores[index] = np.clip(1 - distance, 0, 1) * 100
+        scores[index] = np.clip(1.0 - distance, 0.0, 1.0) * 100
 
-    # Verwijder eigen recepten en controleer het dieet.
+    # Verwijder eigen recepten en pas de dieetfilter toe.
     own_set = set(own)
 
     candidates = [
@@ -184,7 +263,7 @@ def recommend(
         and matches_diet(recipes[i], diet)
     ]
 
-    # Zet recepten met de hoogste score bovenaan.
+    # Zet recepten met de hoogste matchscore bovenaan.
     candidates.sort(
         key=lambda i: scores[i],
         reverse=True,
@@ -193,7 +272,7 @@ def recommend(
     # De beste matches worden aanbevelingen.
     top = candidates[:top_n]
 
-    # Zoek aanvullende matches met minstens 20% overeenkomst.
+    # Zoek aanvullende matches die minstens 20% scoren.
     remaining = [
         i
         for i in candidates[top_n:]
