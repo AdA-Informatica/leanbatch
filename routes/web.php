@@ -18,7 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
     Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes');
-    Route::delete('/recipes/{recipe}', [RecipeController::class, 'destroy'])->name('recipes.destroy');
 
     // Aanbevelingen bekijken en opnieuw laten berekenen.
     Route::get('/recommendations', [RecommenderController::class, 'show'])
