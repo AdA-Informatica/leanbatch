@@ -1,40 +1,40 @@
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.feature_extraction import DictVectorizer
+from sklearn.neighbors import NearestNeighbors
 
 TYPE_RECOMMENDATION = "aanbeveling"
 TYPE_SUGGESTION = "suggestie"
 
-MIN_SUGGESTION_SCORE = 0.2
+MIN_SUGGESTION_SCORE = 20
 
 # Van streng naar minder streng.
 DIETS = ["vegan", "vegetarisch", "vis", "vlees"]
 
 
 def recipe_features(recipe):
-    # Combineer ingredientbarcodes en recepttags tot kenmerken.
-    features = [
-        f"ingredient:{ingredient['code']}"
-        for ingredient in recipe.get("ingredients", [])
-        if ingredient.get("code")
-    ]
+    # Zet ingrediënten en tags om naar kenmerken.
+    # Een 1 betekent dat het kenmerk aanwezig is.
+    features = {}
 
-    # Gebruik tags om recepten ook op smaakvoorkeuren te vergelijken.
-    tags = recipe.get("tags", [])
+    for ingredient in recipe.get("ingredients", []):
+        code = ingredient.get("code")
 
-    for tag in tags:
+        if code:
+            features[f"ingredient:{code}"] = 1
+
+    for tag in recipe.get("tags", []):
         tag = str(tag).strip().lower()
 
         if tag:
-            features.append(f"tag:{tag}")
+            features[f"tag:{tag}"] = 1
 
     return features
 
 
 def get_taste_profile(taste_profile):
-    # Lees het dieet en de voorkeuren uit het smaakprofiel.
+    # Haal het dieet en de voorkeuren van de gebruiker op.
     if not isinstance(taste_profile, dict):
-        return None, []
+        return None, {}
 
     diet = taste_profile.get("diet")
     preferences = taste_profile.get("preferences", [])
@@ -43,30 +43,34 @@ def get_taste_profile(taste_profile):
     if diet not in DIETS:
         diet = None
 
-    # Verwijder ongeldige of dubbele voorkeuren.
+    # Verwijder ongeldige en dubbele voorkeuren.
     if not isinstance(preferences, list):
         preferences = []
 
-    preferences = sorted({
+    preferences = {
         str(preference).strip().lower()
         for preference in preferences
         if str(preference).strip()
-    })
+    }
 
-    tags = set(preferences)
+    # Zet voorkeuren om naar dezelfde kenmerken als recepttags.
+    features = {
+        f"tag:{preference}": 1
+        for preference in preferences
+    }
 
     if diet:
-        tags.add(diet)
+        features[f"tag:{diet}"] = 1
 
-    return diet, [f"tag:{tag}" for tag in sorted(tags)]
+    return diet, features
 
 
 def matches_diet(recipe, diet):
-    # Zonder dieetvoorkeur gelden er geen dieetbeperkingen.
+    # Zonder dieetvoorkeur gelden er geen beperkingen.
     if not diet:
         return True
 
-    # Zoek het dieetlabel van het recept.
+    # Verzamel de dieetlabels van het recept.
     recipe_tags = {
         str(tag).strip().lower()
         for tag in recipe.get("tags", [])
@@ -74,11 +78,11 @@ def matches_diet(recipe, diet):
 
     recipe_diets = recipe_tags.intersection(DIETS)
 
-    # Laat recepten zonder dieetlabel niet door de dieetfilter.
+    # Recepten zonder dieetlabel worden niet getoond.
     if not recipe_diets:
         return False
 
-    # Een strenger dieet mag ook recepten van strengere diëten tonen.
+    # Een strenger dieet past ook bij een minder streng dieet.
     return any(
         DIETS.index(recipe_diet) <= DIETS.index(diet)
         for recipe_diet in recipe_diets
@@ -92,19 +96,18 @@ def recommend(
     suggestions_n=5,
     taste_profile=None,
 ):
-    # Stop als er geen recepten zijn om mee te vergelijken.
+    # Stop als er geen recepten beschikbaar zijn.
     if not recipes:
         return []
 
-    # Zoek de eigen recepten van dit account.
+    # Zoek de recepten die bij de gebruiker horen.
     own = [
         i
         for i, recipe in enumerate(recipes)
         if str(recipe.get("account_id")) == str(account_id)
     ]
 
-    # Haal de voorkeuren op voor het geval er nog geen eigen
-    # recepten zijn om een gebruikersprofiel van te maken.
+    # Haal het dieet en de smaakvoorkeuren op.
     diet, profile_features = get_taste_profile(taste_profile)
 
     # Maak kenmerken van alle recepten.
@@ -113,77 +116,95 @@ def recommend(
         for recipe in recipes
     ]
 
-    # Zonder eigen recepten is een smaakprofiel noodzakelijk.
+    # Zonder eigen recepten of voorkeuren is er geen profiel.
     if not own and not profile_features:
         return []
 
-    # TF-IDF leert welke kenmerken onderscheidend zijn.
-    # Het laatste document bevat de voorkeuren van de gebruiker.
-    vectorizer = TfidfVectorizer(
-        analyzer=lambda features: features,
-        lowercase=False,
-    )
+    # Stop als er helemaal geen kenmerken zijn om te vergelijken.
+    if not any(recipe_documents) and not profile_features:
+        return []
+
+    # Zet ingrediënten en tags om naar binaire vectors.
+    # Iedere kolom stelt één ingrediënt of tag voor.
+    vectorizer = DictVectorizer()
 
     matrix = vectorizer.fit_transform(
         recipe_documents + [profile_features]
     )
 
-    # Gebruik eigen recepten als profiel wanneer die bestaan.
-    # Anders gebruiken we het opgegeven smaakprofiel.
+    # De laatste vector bevat de voorkeuren van de gebruiker.
+    recipe_matrix = matrix[:-1]
+
+    # Gebruik eigen recepten als gebruikersprofiel.
+    # Anders gebruiken we de opgegeven voorkeuren.
     if own:
         profile_vector = np.asarray(
-            matrix[own].mean(axis=0)
+            recipe_matrix[own].mean(axis=0)
         )
     else:
         profile_vector = matrix[-1]
 
-    # Vergelijk het gebruikersprofiel met alle recepten.
-    recipe_matrix = matrix[:-1]
-    scores = cosine_similarity(
-        profile_vector,
-        recipe_matrix,
-    ).ravel()
+    # KNN zoekt recepten die het meest op het profiel lijken.
+    # Cosine vergelijkt de richting van de kenmerkenvectors.
+    model = NearestNeighbors(
+        n_neighbors=len(recipes),
+        metric="cosine",
+    )
 
-    # Selecteer recepten van andere accounts die bij het dieet
-    # passen en een positieve overeenkomst hebben.
+    model.fit(recipe_matrix)
+
+    # Zoek de recepten met de kleinste cosine-afstand.
+    distances, indexes = model.kneighbors(profile_vector)
+
+    # Zet de afstand om naar een matchscore van 0 tot 100.
+    # Een afstand van 0 betekent maximale overeenkomst.
+    # Een afstand van 1 betekent geen overeenkomst.
+    scores = np.zeros(len(recipes))
+
+    for distance, index in zip(distances[0], indexes[0]):
+        scores[index] = np.clip(1 - distance, 0, 1) * 100
+
+    # Verwijder eigen recepten en controleer het dieet.
     own_set = set(own)
 
-    candidates = sorted(
-        (
-            i
-            for i, recipe in enumerate(recipes)
-            if i not in own_set
-            and scores[i] > 0
-            and matches_diet(recipe, diet)
-        ),
+    candidates = [
+        i
+        for i in range(len(recipes))
+        if i not in own_set
+        and matches_diet(recipes[i], diet)
+    ]
+
+    # Zet recepten met de hoogste score bovenaan.
+    candidates.sort(
         key=lambda i: scores[i],
         reverse=True,
     )
 
-    # De beste overeenkomsten worden aanbevelingen.
+    # De beste matches worden aanbevelingen.
     top = candidates[:top_n]
 
-    # Minder sterke, maar nog relevante overeenkomsten worden suggesties.
+    # Zoek aanvullende matches met minstens 20% overeenkomst.
     remaining = [
         i
         for i in candidates[top_n:]
         if scores[i] >= MIN_SUGGESTION_SCORE
     ]
 
+    # Kies iets verderop uit de lijst voor meer variatie.
     start = len(remaining) // 3
     suggestions = remaining[start:start + suggestions_n]
 
     # Geef de resultaten terug aan de Flask-API.
     results = []
 
-    for result_type, indexes in (
+    for result_type, selected_indexes in (
         (TYPE_RECOMMENDATION, top),
         (TYPE_SUGGESTION, suggestions),
     ):
-        for i in indexes:
+        for i in selected_indexes:
             results.append({
                 "recipe_id": recipes[i]["id"],
-                "score": round(float(scores[i]), 4),
+                "score": round(float(scores[i]), 2),
                 "type": result_type,
             })
 

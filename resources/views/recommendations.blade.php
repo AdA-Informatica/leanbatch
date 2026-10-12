@@ -112,7 +112,7 @@
                                             </h3>
 
                                             <span class="shrink-0 rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-800">
-                                                {{ number_format($item['score'] * 100, 1, ',', '.') }}%
+                                                {{ number_format((float) ($item['score'] ?? 0), 1, ',', '.') }}%
                                             </span>
                                         </div>
 
