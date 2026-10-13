@@ -41,7 +41,7 @@ class RecipeBasket extends Component
         $this->persist();
     }
 
-    // code om dubbele ingredienten te voorkomen
+    // Code om dubbele ingredienten te voorkomen.
     public function remove(string $code): void
     {
         unset($this->items[$code]);

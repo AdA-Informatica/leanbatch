@@ -1,5 +1,7 @@
 <form wire:submit="save" class="space-y-8">
-    <h1 class="text-xl font-semibold text-gray-900">Recept maken</h1>
+    <h1 class="text-xl font-semibold text-gray-900">
+        {{ $recipeId ? 'Recept bewerken' : 'Recept maken' }}
+    </h1>
 
     {{-- Titel van het recept --}}
     <div>
@@ -145,13 +147,36 @@
                             </p>
                             @enderror
                         </div>
+
+                        @if ($recipeId && count($items) > 1)
+                            <button
+                                type="button"
+                                wire:click="removeItem('{{ $code }}')"
+                                class="cursor-pointer py-2 text-sm text-red-600 hover:text-red-800"
+                            >
+                                Verwijderen
+                            </button>
+                        @endif
                     </li>
                 @endforeach
             </ul>
         </div>
+
+        @error('lines')
+        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+
+        @if ($recipeId)
+            <button
+                type="button"
+                wire:click="addIngredients"
+                class="mt-3 cursor-pointer text-sm font-medium text-green-700 hover:text-green-800"
+            >
+                + Ingrediënten toevoegen
+            </button>
+        @endif
     </div>
 
-    {{-- Opslaan of teruggaan --}}
     <div class="flex items-center gap-4">
         <button
             type="submit"
@@ -159,15 +184,26 @@
             wire:target="save"
             class="cursor-pointer rounded-lg bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2 disabled:opacity-50"
         >
-            <span wire:loading.remove wire:target="save">Recept opslaan</span>
+            <span wire:loading.remove wire:target="save">
+                {{ $recipeId ? 'Wijzigingen opslaan' : 'Recept opslaan' }}
+            </span>
             <span wire:loading wire:target="save">Opslaan...</span>
         </button>
 
-        <a
-            href="{{ route('ingredients') }}"
-            class="text-sm text-gray-500 hover:text-gray-700"
-        >
-            Terug naar ingrediënten
-        </a>
+        @if ($recipeId)
+            <a
+                href="{{ route('recipes') }}"
+                class="text-sm text-gray-500 hover:text-gray-700"
+            >
+                Annuleren
+            </a>
+        @else
+            <a
+                href="{{ route('ingredients') }}"
+                class="text-sm text-gray-500 hover:text-gray-700"
+            >
+                Terug naar ingrediënten
+            </a>
+        @endif
     </div>
 </form>
