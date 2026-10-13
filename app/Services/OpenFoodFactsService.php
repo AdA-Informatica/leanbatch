@@ -13,6 +13,8 @@ class OpenFoodFactsService
 
     private string $userAgent;
 
+    private const int SEARCH_DELAY_SECONDS = 3;
+
     public function __construct()
     {
         $this->baseUrl = config('services.openfoodfacts.search_url', 'https://search.openfoodfacts.org');
@@ -21,10 +23,11 @@ class OpenFoodFactsService
 
     public function search(string $query, int $pageSize = 1): array
     {
+        sleep(self::SEARCH_DELAY_SECONDS);
+
         try {
             $response = Http::withUserAgent($this->userAgent)
-                ->connectTimeout(5)
-                ->timeout(12)
+                ->connectTimeout(self::SEARCH_DELAY_SECONDS)
                 ->retry(2, 500)
                 ->get($this->baseUrl . '/search', [
                     'q' => $query . ' AND countries_tags:"en:netherlands"',
