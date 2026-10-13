@@ -65,7 +65,7 @@
 
                             <span class="font-semibold text-gray-900">
                                 @if ($item['value'] !== null)
-                                    {{ $item['value'] }} {{ $item['unit'] }}
+                                    {{ round($item['value'], 1) }} {{ $item['unit'] }}
                                     @if ($item['estimated'])
                                         <span class="text-xs font-normal text-amber-600">(geschat)</span>
                                     @endif
