@@ -190,7 +190,7 @@ class RecipeForm extends Component
         session([self::SESSION_KEY => $items]);
     }
 
-    // Edit-modus: bewaar wat je hebt ingevuld en ga naar de ingrediëntenpagina.
+    // Tijdens editen bewaar ingevoerde velden zoals tags titel etc.
     public function addIngredients(): void
     {
         if ($this->recipeId === null) {
