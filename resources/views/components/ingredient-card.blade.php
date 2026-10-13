@@ -1,6 +1,6 @@
 @props(['ingredient'])
 
-<article {{ $attributes->class('group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1') }}>
+<article {{ $attributes->class('group relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl') }}>
     <div class="relative overflow-hidden">
         @if (!empty($ingredient['image']))
             <img src="{{ $ingredient['image'] }}" alt="{{ $ingredient['name'] }}"
@@ -11,6 +11,16 @@
             <div class="h-48 w-full bg-gradient-to-br from-green-50 to-green-100"></div>
         @endif
     </div>
+
+    <button type="button"
+            onclick="Livewire.dispatch('ingredient-added', { ingredient: @js(\Illuminate\Support\Arr::only($ingredient, ['code', 'name', 'brand', 'image', 'kcal', 'protein', 'carbs', 'fat'])) })"
+            aria-label="{{ $ingredient['name'] }} toevoegen"
+            title="Toevoegen"
+            class="absolute right-3 top-3 flex size-10 cursor-pointer items-center justify-center rounded-full bg-green-700 text-white shadow-md transition hover:scale-105 hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5" aria-hidden="true">
+            <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+        </svg>
+    </button>
 
     <div class="p-5">
         <h3 class="text-xl font-bold text-gray-900 line-clamp-2 leading-tight">{{ $ingredient['name'] }}</h3>
@@ -47,12 +57,7 @@
                 </span>
             </div>
         </div>
-        <div class="mt-5 space-y-2">
-            <button type="button"
-                    onclick="Livewire.dispatch('ingredient-added', { ingredient: @js(\Illuminate\Support\Arr::only($ingredient, ['code', 'name', 'brand', 'image', 'kcal', 'protein', 'carbs', 'fat'])) })"
-                    class="w-full cursor-pointer rounded-lg bg-green-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-green-800 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2 active:scale-95">
-                Toevoegen
-            </button>
+        <div class="mt-5">
             <a href="{{ route('ingredients.details', ['id' => $ingredient['code']]) }}"
                class="block w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 text-center transition-all hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 active:scale-95">
                 Productdetails bekijken

@@ -34,6 +34,8 @@ Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/home', [HomeController::class, 'index'])
         ->name('home');
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
 
     // Ingredients
     Route::get('/ingredients', [IngredientController::class, 'index'])
@@ -46,6 +48,10 @@ Route::middleware('auth')->group(function () {
     // Recipes
     Route::get('/recipes', [RecipeController::class, 'index'])
         ->name('recipes');
+    Route::delete('/recipes/{recipe}', [RecipeController::class, 'destroy'])
+        ->name('recipes.destroy');
+    Route::get('/recipes/{recipe}/edit', [RecipeController::class, 'edit'])
+        ->name('recipes.edit');
 
     Route::view('/recipes/create', 'recipes.create')
         ->name('recipes.create');

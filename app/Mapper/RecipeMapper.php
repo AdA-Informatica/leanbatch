@@ -19,6 +19,7 @@ final class RecipeMapper
         $ingredients = collect($recipe->ingredients ?? []);
 
         return [
+            'id' => (string) $recipe->getKey(),
             'code' => $recipe->code,
             'title' => $recipe->title,
             'cover' => $ingredients->pluck('image')->filter()->first(),

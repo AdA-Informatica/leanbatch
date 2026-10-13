@@ -1,14 +1,14 @@
-@props(['recipe'])
+@props(['recipe', 'actions' => false])
 
-<article {{ $attributes->class('overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm') }}>
+<article {{ $attributes->class('flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm') }}>
     @if ($recipe['cover'])
         <img src="{{ $recipe['cover'] }}" alt="{{ $recipe['title'] }}" class="h-40 w-full object-cover">
     @else
         <div class="h-40 w-full bg-green-50"></div>
     @endif
 
-    <div class="p-4">
-        <h3 class="mt-1 text-lg font-semibold text-gray-900">{{ $recipe['title'] }}</h3>
+    <div class="flex-1 p-4">
+        <h3 class="text-lg font-semibold text-gray-900">{{ $recipe['title'] }}</h3>
         <p class="text-sm font-semibold text-green-700">
             {{ $recipe['count'] }} {{ $recipe['count'] === 1 ? 'ingrediënt' : 'ingrediënten' }}
         </p>
@@ -26,4 +26,23 @@
             @if ($recipe['has_pieces']) &middot; excl. stuks @endif
         </p>
     </div>
+
+    @if ($actions && !empty($recipe['id']))
+        <div class="grid grid-cols-2 divide-x divide-gray-200 border-t border-gray-200 bg-gray-50/60">
+            <a href="{{ route('recipes.edit', $recipe['id']) }}"
+               class="block py-3 text-center text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-green-700">
+                Bewerken
+            </a>
+
+            <form method="POST" action="{{ route('recipes.destroy', $recipe['id']) }}"
+                  onsubmit="return confirm('Weet je zeker dat je dit recept wilt verwijderen?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit"
+                        class="w-full cursor-pointer py-3 text-center text-sm font-medium text-gray-500 hover:bg-red-50 hover:text-red-600 focus:outline-none">
+                    Verwijderen
+                </button>
+            </form>
+        </div>
+    @endif
 </article>
