@@ -26,7 +26,7 @@
         @else
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($recipes as $recipe)
-                    <x-recipes-card :recipe="$recipe"/>
+                    <x-recipes-card :recipe="$recipe" :actions="true"/>
                 @endforeach
             </div>
         @endif

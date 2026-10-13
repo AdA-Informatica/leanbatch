@@ -7,6 +7,7 @@ use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class RecipeForm extends Component
@@ -14,6 +15,9 @@ class RecipeForm extends Component
     private const string SESSION_KEY = 'recipe_basket';
 
     private const string TAGS_FILE = 'seeders/generated/recipe-tags.json';
+    
+    // Bewaart in edit welk recept bewerkt wordt en de ingevulde velden.
+    private const string EDIT_KEY = 'recipe_edit';
 
     // Gebruik dezelfde dieet-labels als de Python-recommender.
     private const array DIETS = [
@@ -22,6 +26,10 @@ class RecipeForm extends Component
         'vis',
         'vlees',
     ];
+
+    // Staan alleen gevuld tijdens editen van recepten. Locked voorkomt dat de browser dit id kan wijzigen.
+    #[Locked]
+    public ?string $recipeId = null;
 
     public string $title = '';
 
@@ -32,14 +40,17 @@ class RecipeForm extends Component
     public array $availableTags = [];
 
     public array $lines = [];
-
-    /**
-     * @throws FileNotFoundException
-     */
-    public function mount(): void
+  
+    public function mount(?string $recipeId = null, bool $resume = false): void
     {
         // Laad de vaste tags uit het JSON-bestand zodat gebruikers dezelfde labels kiezen.
         $this->availableTags = $this->availableTagOptions();
+
+        if ($recipeId !== null) {
+            $this->loadRecipe($recipeId, $resume);
+
+            return;
+        }
 
         $items = $this->items();
 
@@ -107,6 +118,13 @@ class RecipeForm extends Component
 
     public function save(): void
     {
+        // Een recept zonder ingredienten kan niet worden opgeslagen.
+        if ($this->items() === []) {
+            $this->addError('lines', 'Een recept heeft minimaal één ingrediënt nodig.');
+
+            return;
+        }
+
         $this->validate();
 
         // Bouw de ingrediënten op met de ingevulde hoeveelheden.
@@ -132,18 +150,60 @@ class RecipeForm extends Component
             ...$this->tags,
         ]));
 
-        Recipe::create([
-            'account_id' => (string) auth()->id(),
-            'title' => trim($this->title),
-            'ingredients' => $ingredients,
-            'tags' => $recipeTags,
-        ]);
+        if ($this->recipeId !== null) {
+            $this->ownedRecipe()->update([
+                'title' => trim($this->title),
+                'ingredients' => $ingredients,
+                'tags' => $recipeTags,
+            ]);
 
-        // Ruim het mandje op nadat het recept is opgeslagen.
-        session()->forget(self::SESSION_KEY);
-        session()->flash('status', 'Recept opgeslagen.');
+            // Wis ingredienten mandje en de edit gegevens uit de sessie.
+            session()->forget([self::SESSION_KEY, self::EDIT_KEY]);
+            session()->flash('status', 'Recept bijgewerkt.');
+        } else {
+            Recipe::create([
+                'account_id' => (string) auth()->id(),
+                'title' => trim($this->title),
+                'ingredients' => $ingredients,
+                'tags' => $recipeTags,
+            ]);
+
+            // Ruim het mandje op nadat het recept is opgeslagen.
+            session()->forget(self::SESSION_KEY);
+            session()->flash('status', 'Recept opgeslagen.');
+        }
 
         $this->redirectRoute('recipes');
+    }
+
+    // Tijdens edit haal een ingredient uit het recept er moet minimaal één ingredient overblijven.
+    public function removeItem(string $code): void
+    {
+        if ($this->recipeId === null) {
+            return;
+        }
+
+        $items = $this->items();
+
+        if (count($items) <= 1) {
+            return;
+        }
+
+        unset($items[$code], $this->lines[$code]);
+
+        session([self::SESSION_KEY => $items]);
+    }
+
+    // Tijdens editen bewaar ingevoerde velden zoals tags titel etc.
+    public function addIngredients(): void
+    {
+        if ($this->recipeId === null) {
+            return;
+        }
+
+        $this->saveDraft();
+
+        $this->redirectRoute('ingredients');
     }
 
     public function render(): View
@@ -159,9 +219,96 @@ class RecipeForm extends Component
         return session(self::SESSION_KEY, []);
     }
 
-    /**
-     * @throws FileNotFoundException
-     */
+    private function ownedRecipe(): Recipe
+    {
+        $recipe = Recipe::findOrFail($this->recipeId);
+
+        abort_unless($recipe->account_id === (string) auth()->id(), 403);
+
+        return $recipe;
+    }
+
+    private function loadRecipe(string $recipeId, bool $resume): void
+    {
+        $this->recipeId = $recipeId;
+
+        $recipe = $this->ownedRecipe();
+
+        // Terugkomen van de ingredientenpagina gebruik het bewaarde concept.
+        $draft = $resume && session(self::EDIT_KEY . '.id') === $recipeId
+            ? session(self::EDIT_KEY . '.draft')
+            : null;
+
+        if ($draft !== null) {
+            $this->title = (string) ($draft['title'] ?? '');
+            $this->diet = (string) ($draft['diet'] ?? '');
+            $this->tags = $draft['tags'] ?? [];
+
+            foreach ($this->items() as $code => $item) {
+                // Nieuw toegevoegde ingredienten hebben nog geen hoeveelheid.
+                $this->lines[$code] = $draft['lines'][$code] ?? [
+                    'quantity' => '',
+                    'unit' => 'g',
+                ];
+            }
+
+            return;
+        }
+
+        // Vul het mandje vanuit het recept en onthoud welk recept het is.
+        session([
+            self::SESSION_KEY => collect($recipe->ingredients ?? [])
+                ->mapWithKeys(fn (array $ingredient) => [
+                    (string) $ingredient['code'] => [
+                        'code' => (string) $ingredient['code'],
+                        'name' => $ingredient['name'],
+                        'brand' => $ingredient['brand'] ?? null,
+                        'image' => $ingredient['image'] ?? null,
+                        'kcal' => $ingredient['kcal'],
+                        'protein' => $ingredient['protein'],
+                        'carbs' => $ingredient['carbs'],
+                        'fat' => $ingredient['fat'],
+                    ],
+                ])
+                ->all(),
+            self::EDIT_KEY => ['id' => $recipeId, 'draft' => null],
+        ]);
+
+        $this->title = (string) $recipe->title;
+
+        // Dieettag en overige tags worden hier opgesplitst.
+        $tags = collect($recipe->tags ?? [])
+            ->map(fn ($tag) => mb_strtolower(trim((string) $tag)));
+
+        $this->diet = $tags->first(fn ($tag) => in_array($tag, self::DIETS, true)) ?? '';
+        $this->tags = $tags
+            ->reject(fn ($tag) => in_array($tag, self::DIETS, true))
+            ->values()
+            ->all();
+
+        foreach ($recipe->ingredients ?? [] as $ingredient) {
+            $this->lines[(string) $ingredient['code']] = [
+                'quantity' => (string) ($ingredient['quantity'] ?? ''),
+                'unit' => $ingredient['unit'] ?? 'g',
+            ];
+        }
+    }
+
+    private function saveDraft(): void
+    {
+        session([
+            self::EDIT_KEY => [
+                'id' => $this->recipeId,
+                'draft' => [
+                    'title' => $this->title,
+                    'diet' => $this->diet,
+                    'tags' => $this->tags,
+                    'lines' => $this->lines,
+                ],
+            ],
+        ]);
+    }
+
     private function availableTagOptions(): array
     {
         // Laad de vaste tags uit het JSON-bestand.
