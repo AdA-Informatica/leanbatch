@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Recipe;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
@@ -15,8 +16,8 @@ class RecipeForm extends Component
     private const string SESSION_KEY = 'recipe_basket';
 
     private const string TAGS_FILE = 'seeders/generated/recipe-tags.json';
-    
-    // Bewaart in edit welk recept bewerkt wordt en de ingevulde velden.
+
+    // Bewaart in edit, welk recept bewerkt wordt en de ingevulde velden.
     private const string EDIT_KEY = 'recipe_edit';
 
     // Gebruik dezelfde dieet-labels als de Python-recommender.
@@ -40,7 +41,10 @@ class RecipeForm extends Component
     public array $availableTags = [];
 
     public array $lines = [];
-  
+
+    /**
+     * @throws FileNotFoundException
+     */
     public function mount(?string $recipeId = null, bool $resume = false): void
     {
         // Laad de vaste tags uit het JSON-bestand zodat gebruikers dezelfde labels kiezen.
@@ -68,6 +72,9 @@ class RecipeForm extends Component
         }
     }
 
+    /**
+     * @throws FileNotFoundException
+     */
     protected function rules(): array
     {
         return [
@@ -118,7 +125,7 @@ class RecipeForm extends Component
 
     public function save(): void
     {
-        // Een recept zonder ingredienten kan niet worden opgeslagen.
+        // Een recept zonder ingrediënten kan niet worden opgeslagen.
         if ($this->items() === []) {
             $this->addError('lines', 'Een recept heeft minimaal één ingrediënt nodig.');
 
@@ -157,7 +164,7 @@ class RecipeForm extends Component
                 'tags' => $recipeTags,
             ]);
 
-            // Wis ingredienten mandje en de edit gegevens uit de sessie.
+            // Wis ingrediënten mandje en edit gegevens uit de sessie.
             session()->forget([self::SESSION_KEY, self::EDIT_KEY]);
             session()->flash('status', 'Recept bijgewerkt.');
         } else {
@@ -194,7 +201,7 @@ class RecipeForm extends Component
         session([self::SESSION_KEY => $items]);
     }
 
-    // Tijdens editen bewaar ingevoerde velden zoals tags titel etc.
+    // Tijdens editen bewaart ingevoerde velden zoals tags titel etc.
     public function addIngredients(): void
     {
         if ($this->recipeId === null) {
@@ -219,7 +226,7 @@ class RecipeForm extends Component
         return session(self::SESSION_KEY, []);
     }
 
-    private function ownedRecipe(): Recipe
+    private function ownedRecipe(): Recipe|Model
     {
         $recipe = Recipe::findOrFail($this->recipeId);
 
@@ -245,7 +252,7 @@ class RecipeForm extends Component
             $this->tags = $draft['tags'] ?? [];
 
             foreach ($this->items() as $code => $item) {
-                // Nieuw toegevoegde ingredienten hebben nog geen hoeveelheid.
+                // Nieuw toegevoegde ingrediënten hebben nog geen hoeveelheid.
                 $this->lines[$code] = $draft['lines'][$code] ?? [
                     'quantity' => '',
                     'unit' => 'g',
@@ -255,7 +262,7 @@ class RecipeForm extends Component
             return;
         }
 
-        // Vul het mandje vanuit het recept en onthoud welk recept het is.
+        // Vul het mandje vanuit het recept en onthoud, welk recept het is.
         session([
             self::SESSION_KEY => collect($recipe->ingredients ?? [])
                 ->mapWithKeys(fn (array $ingredient) => [
@@ -276,7 +283,7 @@ class RecipeForm extends Component
 
         $this->title = (string) $recipe->title;
 
-        // Dieettag en overige tags worden hier opgesplitst.
+        // Dieet tag en overige tags worden hier opgesplitst.
         $tags = collect($recipe->tags ?? [])
             ->map(fn ($tag) => mb_strtolower(trim((string) $tag)));
 
@@ -309,6 +316,9 @@ class RecipeForm extends Component
         ]);
     }
 
+    /**
+     * @throws FileNotFoundException
+     */
     private function availableTagOptions(): array
     {
         // Laad de vaste tags uit het JSON-bestand.
