@@ -60,6 +60,7 @@ class IngredientController extends Controller
             'query' => $query,
             'heading' => $heading,
             'throttled' => $status === HttpStatus::HTTP_TOO_MANY_REQUESTS,
+            'cacheHours' => self::CACHE_HOURS,
         ], $status);
     }
 
