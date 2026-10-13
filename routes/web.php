@@ -34,7 +34,6 @@ Route::middleware('auth')->group(function () {
     // Dashboard
     Route::get('/home', [HomeController::class, 'index'])
         ->name('home');
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
 
     // Ingredients
