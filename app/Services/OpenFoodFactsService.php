@@ -27,7 +27,7 @@ class OpenFoodFactsService
                 ->timeout(12)
                 ->retry(2, 500)
                 ->get($this->baseUrl . '/search', [
-                    'q' => $query . ' countries_tags:"en:netherlands"',
+                    'q' => $query . ' AND countries_tags:"en:netherlands"',
                     'langs' => 'nl,en',
                     'page_size' => $pageSize,
                     'fields' => 'code,product_name,brands,categories,nova_group,nutriments,image_front_small_url',
