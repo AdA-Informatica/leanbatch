@@ -48,7 +48,7 @@ final class RecommenderController extends Controller
             );
         } catch (RuntimeException) {
             return back()->withErrors([
-                'recommendations' => 'Het model is nog niet getraind. Draai php artisan recommender:train.',
+                'recommendations' => 'Het machine learning model is nog niet getraind. Neem contact op met de developers.',
             ]);
         }
 
