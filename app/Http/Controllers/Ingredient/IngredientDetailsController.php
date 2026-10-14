@@ -19,7 +19,9 @@ final class IngredientDetailsController extends Controller
         $product = $this->openFoodFactsProductService->findByProductCode($id);
 
         if ($product->isEmpty()) {
-            abort(404, 'Product niet gevonden.');
+            return view('ingredients.show', [
+                'product' => null,
+            ]);
         }
 
         $nutrition = $this->nutritionPredictionService->complete($product->all());

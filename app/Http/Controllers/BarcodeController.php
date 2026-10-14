@@ -8,12 +8,7 @@ use Illuminate\Http\JsonResponse;
 
 class BarcodeController extends Controller
 {
-    public function index()
-    {
-        return view('scan');
-    }
-
-    public function lookup(
+    public function __invoke(
         Request $request,
         OpenFoodFactsService $openFoodFacts
     ): JsonResponse {
