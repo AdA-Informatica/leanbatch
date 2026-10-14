@@ -11,7 +11,6 @@ class OpenFoodFactsService
 {
     private string $baseUrl;
     private string $userAgent;
-
     private const int SEARCH_DELAY_SECONDS = 3;
 
     public function __construct()
