@@ -21,184 +21,7 @@
     {{-- Profiel informatie --}}
     <section class="space-y-3">
 
-        {{-- Voedingsbehoefte --}}
-        <details class="group overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm open:border-green-200 open:shadow-md">
 
-            <summary class="flex cursor-pointer list-none items-center justify-between p-5 transition hover:bg-green-50/50">
-
-                <div class="flex items-center gap-4">
-
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-green-100">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             class="h-5 w-5 text-green-700"
-                             fill="none"
-                             viewBox="0 0 24 24"
-                             stroke="currentColor">
-                            <path stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  stroke-width="2"
-                                  d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-
-                    <div>
-                        <p class="font-medium text-gray-900">
-                            Voedingsbehoefte
-                        </p>
-
-                        <p class="text-sm text-gray-500">
-                            Dagelijkse richtlijnen voor mannen en vrouwen
-                        </p>
-                    </div>
-
-                </div>
-
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="h-5 w-5 text-green-600 transition group-open:rotate-90"
-                     fill="none"
-                     viewBox="0 0 24 24"
-                     stroke="currentColor">
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M9 5l7 7-7 7"/>
-                </svg>
-
-            </summary>
-
-
-            <div class="border-t border-green-50 px-5 pb-5 pt-4">
-
-                <p class="mb-5 text-sm leading-6 text-gray-600">
-                    De dagelijkse voedingsbehoefte kan verschillen per persoon.
-                    Hieronder staan algemene richtlijnen voor mannen en vrouwen.
-                    De persoonlijke behoefte kan daarnaast afhangen van onder andere
-                    leeftijd, lengte, gewicht en activiteit.
-                </p>
-
-
-                <div class="grid gap-4 sm:grid-cols-2">
-
-                    {{-- Man --}}
-                    <div class="rounded-xl border border-green-100 bg-green-50/70 p-4">
-
-                        <p class="mb-4 font-semibold text-gray-900">
-                            Man
-                        </p>
-
-                        <div class="space-y-3">
-
-                            {{-- Calorieën --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Calorieën
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    2.500 kcal
-                                </span>
-                            </div>
-
-                            {{-- Eiwitten --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Eiwitten
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    60 g
-                                </span>
-                            </div>
-
-                            {{-- Koolhydraten --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Koolhydraten
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    300 g
-                                </span>
-                            </div>
-
-                            {{-- Vetten --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Vetten
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    80 g
-                                </span>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    {{-- Vrouw --}}
-                    <div class="rounded-xl border border-green-100 bg-green-50/70 p-4">
-
-                        <p class="mb-4 font-semibold text-gray-900">
-                            Vrouw
-                        </p>
-
-                        <div class="space-y-3">
-
-                            {{-- Calorieën --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Calorieën
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    2.000 kcal
-                                </span>
-                            </div>
-
-                            {{-- Eiwitten --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Eiwitten
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    50 g
-                                </span>
-                            </div>
-
-                            {{-- Koolhydraten --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Koolhydraten
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    250 g
-                                </span>
-                            </div>
-
-                            {{-- Vetten --}}
-                            <div class="flex items-center justify-between">
-                                <span class="text-sm text-gray-600">
-                                    Vetten
-                                </span>
-
-                                <span class="font-semibold text-gray-900">
-                                    65 g
-                                </span>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </details>
 
 
         {{-- Machine Learning --}}
@@ -264,7 +87,41 @@
         </details>
 
     </section>
+{{-- Gegevens bewerken --}}
+<a href="{{ route('profile.edit') }}"
+   class="flex items-center justify-between rounded-2xl border border-green-100 bg-white p-5 shadow-sm transition hover:border-green-200 hover:bg-green-50/40">
 
+    <div class="flex items-center gap-4">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-green-100">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="h-5 w-5 text-green-700"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke="currentColor">
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+            </svg>
+        </div>
+
+        <div>
+            <p class="font-medium text-gray-900">Gegevens bewerken</p>
+            <p class="text-sm text-gray-500">Naam, e-mail, gebruikersnaam en meer</p>
+        </div>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 text-green-600"
+         fill="none"
+         viewBox="0 0 24 24"
+         stroke="currentColor">
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"/>
+    </svg>
+</a>
 
     {{-- Wachtwoord wijzigen --}}
     <a href="{{ route('profile.password.edit') }}"

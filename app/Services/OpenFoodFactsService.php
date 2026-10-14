@@ -12,6 +12,8 @@ class OpenFoodFactsService
     private string $baseUrl;
     private string $userAgent;
 
+    private const int SEARCH_DELAY_SECONDS = 3;
+
     public function __construct()
     {
         $this->baseUrl = config(
@@ -24,21 +26,19 @@ class OpenFoodFactsService
             ')';
     }
 
-    /**
-     * Zoek producten op basis van een zoekterm.
-     */
     public function search(string $query, int $pageSize = 1): array
     {
+        sleep(self::SEARCH_DELAY_SECONDS);
+
         try {
             $response = Http::withUserAgent($this->userAgent)
-                ->connectTimeout(5)
-                ->timeout(12)
+                ->connectTimeout(self::SEARCH_DELAY_SECONDS)
                 ->retry(2, 500)
                 ->get($this->baseUrl . '/search', [
-                    'q' => $query . ' countries_tags:"en\\:netherlands"',
+                    'q' => $query . ' AND countries_tags:"en:netherlands"',
                     'langs' => 'nl,en',
                     'page_size' => $pageSize,
-                    'fields' => 'code,product_name,brands,categories,categories_tags,nova_group,nutriments,image_front_small_url',
+                    'fields' => 'code,product_name,brands,categories,nova_group,nutriments,image_front_small_url',
                 ]);
 
             $response->throw();

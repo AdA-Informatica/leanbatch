@@ -1,4 +1,6 @@
 <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+    @php($editId = session('recipe_edit.id'))
+
     <div class="flex items-center justify-between">
         <h2 class="text-lg font-semibold text-gray-900">
             Receptmandje ({{ count($items) }})
@@ -33,10 +35,17 @@
                     </button>
                 </li>
             @endforeach
-            <a href="{{ route('recipes.create') }}"
-               class="mt-4 block w-full rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-green-800">
-                Recept maken
-            </a>
+            @if ($editId)
+                <a href="{{ route('recipes.edit', ['recipe' => $editId, 'resume' => 1]) }}"
+                   class="mt-4 block w-full rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-green-800">
+                    Terug naar recept
+                </a>
+            @else
+                <a href="{{ route('recipes.create') }}"
+                   class="mt-4 block w-full rounded-lg bg-green-700 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-green-800">
+                    Recept maken
+                </a>
+            @endif
         </ul>
     @endif
 </div>

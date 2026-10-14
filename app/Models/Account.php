@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use MongoDB\Laravel\Auth\User as Authenticatable;
 
 class Account extends Authenticatable
 {
+    use HasFactory;
+
     protected $connection = 'mongodb';
     protected $table = 'accounts';
 
