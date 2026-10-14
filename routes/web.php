@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BarcodeController;
 use App\Http\Controllers\Ingredient\IngredientDetailsController;
 use App\Http\Controllers\RecommenderController;
 use Illuminate\Support\Facades\Route;
@@ -61,6 +62,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/recommendations/refresh', [RecommenderController::class, 'refresh'])
         ->name('recommendations.refresh');
+
+    Route::get('/scan', [BarcodeController::class, 'index'])->name('scan');
+    Route::post('/scan/lookup', [BarcodeController::class, 'lookup'])->name('scan.lookup');
 
     // Weekly menu
     Route::view('/weekly-menu', 'weekly_menu')
