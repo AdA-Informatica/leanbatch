@@ -1,1 +1,1 @@
-//
+import './ingredient-search';

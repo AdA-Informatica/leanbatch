@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'openfoodfacts' => [
+        'search_url' => env('OPENFOODFACTS_URL', 'https://search.openfoodfacts.org'),
+        'contact_email' => env('OPENFOODFACTS_CONTACT_EMAIL'),
+    ],
+
 ];
