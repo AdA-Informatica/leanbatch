@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     qrbox: { width: 250, height: 150 },
                     aspectRatio: 1.5
                 },
-                (barcode) => {
+                async (barcode) => {
                     if (!scannerActive || barcodeRead) {
                         return;
                     }
@@ -35,9 +35,42 @@ document.addEventListener('DOMContentLoaded', () => {
                     scannerActive = false;
 
                     console.log(barcode);
-                    window.location.replace('/ingredients/details/' + barcode);
 
                     stopScanner();
+
+                    try {
+                        const response = await fetch('/scan/lookup', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector(
+                                    'meta[name="csrf-token"]'
+                                ).content
+                            },
+                            body: JSON.stringify({ barcode })
+                        });
+
+                        const data = await response.json();
+
+                        if (!response.ok) {
+                            throw new Error(
+                                data.message ||
+                                'De scan kon niet worden opgeslagen.'
+                            );
+                        }
+
+                        window.location.replace(
+                            '/ingredients/details/' +
+                            encodeURIComponent(barcode)
+                        );
+                    } catch (error) {
+                        console.error('Scan verwerken mislukt:', error);
+                        alert(
+                            error.message ||
+                            'De scan kon niet worden verwerkt.'
+                        );
+                    }
                 },
                 () => {
                     // Geen barcode gevonden: dit is normaal.
@@ -99,4 +132,3 @@ document.addEventListener('DOMContentLoaded', () => {
     startBtn.addEventListener('click', startScanner);
     stopBtn.addEventListener('click', stopScanner);
 });
-

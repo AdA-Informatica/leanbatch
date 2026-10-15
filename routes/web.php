@@ -4,6 +4,8 @@ use App\Http\Controllers\BarcodeController;
 use App\Http\Controllers\Ingredient\IngredientDetailsController;
 use App\Http\Controllers\RecommenderController;
 use Illuminate\Support\Facades\Route;
+use App\Models\ScanHistory;
+use App\Http\Controllers\ScanHistoryController;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientController;
@@ -93,6 +95,8 @@ Route::middleware('auth')->group(function () {
         'update',
     ])->name('profile.password');
 
+    Route::get('/scan/history', [ScanHistoryController::class, 'index'])->name('scan.history');
+    Route::get('/scan/history/{id}', [ScanHistoryController::class, 'show'])->name('scan.history.show');
 });
 
 /*

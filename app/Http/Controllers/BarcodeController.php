@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ScanHistory;
 use App\Services\OpenFoodFactsService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
@@ -20,26 +21,23 @@ class BarcodeController extends Controller
             $validated['barcode']
         );
 
-        // Product staat niet in Open Food Facts.
         if ($result['status'] === 'not_found') {
             return response()->json([
-                'message' => 'Product niet gevonden. Deze barcode staat niet in Open Food Facts. Het product kan wel bestaan, maar ontbreken in de database.',
+                'message' => 'Product niet gevonden in Open Food Facts.',
                 'error_code' => 'PRODUCT_NOT_FOUND',
             ], 404);
         }
 
-        // Product gevonden, maar niet geregistreerd voor Nederland.
         if ($result['status'] === 'not_in_netherlands') {
             return response()->json([
-                'message' => 'Product gevonden, maar Nederland staat niet bij de geregistreerde verkooplanden in Open Food Facts. Dit betekent niet zeker dat het product niet in Nederland verkocht wordt.',
+                'message' => 'Nederland staat niet bij de geregistreerde verkooplanden.',
                 'error_code' => 'NOT_REGISTERED_IN_NETHERLANDS',
             ], 422);
         }
 
-        // Open Food Facts is niet bereikbaar.
         if ($result['status'] === 'api_error') {
             return response()->json([
-                'message' => 'Open Food Facts kon niet worden bereikt. Controleer je internetverbinding en probeer het opnieuw.',
+                'message' => 'Open Food Facts kon niet worden bereikt.',
                 'error_code' => 'OPEN_FOOD_FACTS_UNAVAILABLE',
             ], 502);
         }
@@ -47,10 +45,8 @@ class BarcodeController extends Controller
         $product = $result['product'];
         $nutriments = $product['nutriments'] ?? [];
 
-        // Haal de calorieën van het gescande product op.
         $caloriesPer100g = $this->getCaloriesPer100g($nutriments);
 
-        // Zoek een vergelijkbaar product met minder calorieën.
         $alternative = $openFoodFacts->findLowerCalorieAlternative(
             $product
         );
@@ -68,24 +64,35 @@ class BarcodeController extends Controller
             ];
         }
 
+        // Sla de scan op voor de ingelogde gebruiker.
+        if (auth()->check()) {
+            ScanHistory::create([
+                'user_id' => (string) auth()->id(),
+                'barcode' => $product['code'] ?? $validated['barcode'],
+                'name' => $product['product_name'] ?? 'Onbekend product',
+                'brand' => $product['brands'] ?? null,
+                'image' => $product['image_front_small_url'] ?? null,
+                'protein_per_100g' => $nutriments['proteins_100g'] ?? null,
+                'protein_per_serving' => $nutriments['proteins_serving'] ?? null,
+                'calories_per_100g' => $caloriesPer100g,
+                'serving_size' => $product['serving_size'] ?? null,
+                'alternative' => $alternativeData,
+            ]);
+        }
+
         return response()->json([
             'barcode' => $product['code'] ?? $validated['barcode'],
             'name' => $product['product_name'] ?? 'Onbekend product',
             'brand' => $product['brands'] ?? null,
             'image' => $product['image_front_small_url'] ?? null,
             'serving_size' => $product['serving_size'] ?? null,
-
             'protein_per_100g' => $nutriments['proteins_100g'] ?? null,
             'protein_per_serving' => $nutriments['proteins_serving'] ?? null,
-
             'calories_per_100g' => $caloriesPer100g,
             'alternative' => $alternativeData,
         ]);
     }
 
-    /**
-     * Haal kcal per 100 gram/ml op.
-     */
     private function getCaloriesPer100g(array $nutriments): ?float
     {
         if (
