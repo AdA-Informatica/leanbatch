@@ -116,12 +116,3 @@ Route::post('/register', RegisterController::class);
 // Logout
 Route::post('/logout', LogoutController::class)
     ->name('logout');
-
-/*
-|--------------------------------------------------------------------------
-| Development / Testing Routes
-|--------------------------------------------------------------------------
-*/
-
-// TODO: Remove this, only for testing purposes.
-Route::get('/python', [RecommenderController::class, 'index']);
