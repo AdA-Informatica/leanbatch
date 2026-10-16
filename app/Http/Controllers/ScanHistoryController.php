@@ -10,7 +10,7 @@ class ScanHistoryController extends Controller
     public function index(Request $request)
     {
         $scans = ScanHistory::where(
-            'user_id',
+            'account_id',
             (string) $request->user()->id
         )
             ->orderBy('created_at', 'desc')
@@ -22,7 +22,7 @@ class ScanHistoryController extends Controller
     public function show(Request $request, string $id)
     {
         $scan = ScanHistory::where(
-            'user_id',
+            'account_id',
             (string) $request->user()->id
         )
             ->findOrFail($id);

@@ -67,7 +67,7 @@ class BarcodeController extends Controller
         // Sla de scan op voor de ingelogde gebruiker.
         if (auth()->check()) {
             ScanHistory::create([
-                'user_id' => (string) auth()->id(),
+                'account_id' => (string) auth()->id(),
                 'barcode' => $product['code'] ?? $validated['barcode'],
                 'name' => $product['product_name'] ?? 'Onbekend product',
                 'brand' => $product['brands'] ?? null,

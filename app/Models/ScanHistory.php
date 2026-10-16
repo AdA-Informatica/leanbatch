@@ -10,7 +10,7 @@ class ScanHistory extends Model
     protected $collection = 'scan_histories';
 
     protected $fillable = [
-        'user_id',
+        'account_id',
         'barcode',
         'name',
         'brand',
