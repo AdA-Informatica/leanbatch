@@ -5,6 +5,10 @@ namespace App\Models;
 use MongoDB\Laravel\Eloquent\Model;
 use MongoDB\Laravel\Relations\BelongsTo;
 
+use App\Observers\RecipeObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+
+#[ObservedBy(RecipeObserver::class)]
 class Recipe extends Model
 {
     protected $connection = 'mongodb';
