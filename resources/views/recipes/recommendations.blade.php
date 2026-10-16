@@ -23,7 +23,7 @@
                 @csrf
                 <button
                     type="submit"
-                    class="rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800"
+                    class="cursor-pointer rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800"
                 >
                     Aanbevelingen geven
                 </button>
