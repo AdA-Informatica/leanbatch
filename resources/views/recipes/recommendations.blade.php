@@ -74,7 +74,7 @@
 
                             <p class="mt-1 text-sm text-gray-500">
                                 De overeenkomst-score geeft aan hoeveel kenmerken het profiel en recept delen.
-                                Het is geen kans dat je het recept lekker vindt.
+                                Er is misschien een kans dat je het recept niet lekker vindt.
                             </p>
                         </div>
 

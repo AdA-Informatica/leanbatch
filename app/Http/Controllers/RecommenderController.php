@@ -36,7 +36,6 @@ final class RecommenderController extends Controller
     }
 
     // Bereken aanbevelingen met het getrainde model en sla ze op.
-    // Bereken aanbevelingen met het getrainde model en sla ze op.
     public function refresh(RecommendationService $recommendations): RedirectResponse
     {
         $account = auth()->user();
