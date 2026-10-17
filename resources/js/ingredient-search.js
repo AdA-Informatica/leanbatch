@@ -2,7 +2,6 @@ const form = document.getElementById('search-form');
 
 if (form) {
     const button = document.getElementById('search-button');
-    const label = document.getElementById('search-label');
     const spinner = document.getElementById('search-spinner');
     const status = document.getElementById('search-status');
     const section = document.getElementById('results-section');
@@ -16,8 +15,7 @@ if (form) {
 
     const setBusy = (busy) => {
         button.disabled = busy;
-        label.textContent = busy ? 'Bezig...' : 'Zoeken';
-        spinner.classList.toggle('hidden', !busy);
+        spinner.classList.toggle('invisible', !busy);
         results.classList.toggle('hidden', busy);
         skeleton.classList.toggle('hidden', !busy);
         section.setAttribute('aria-busy', String(busy));

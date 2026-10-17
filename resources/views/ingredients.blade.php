@@ -28,9 +28,6 @@
 
                 <button id="search-button" type="submit"
                     @class([
-                        'inline-flex',
-                        'items-center',
-                        'gap-2',
                         'cursor-pointer',
                         'rounded-lg',
                         'bg-green-700',
@@ -47,12 +44,7 @@
                         'disabled:cursor-not-allowed',
                         'disabled:opacity-60',
                     ])>
-                    <svg id="search-spinner" class="hidden h-4 w-4 motion-safe:animate-spin" xmlns="http://www.w3.org/2000/svg"
-                         fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z"></path>
-                    </svg>
-                    <span id="search-label">Zoeken</span>
+                    Zoeken
                 </button>
 
                 {{-- tooltip over het opslaan van zoekresultaten in de cache --}}
@@ -87,6 +79,12 @@
                         <p>Dezelfde zoekopdracht geeft daardoor sneller resultaat.</p>
                     </div>
                 </div>
+
+                <svg id="search-spinner" class="invisible size-5 shrink-0 text-green-700 motion-safe:animate-spin"
+                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z"></path>
+                </svg>
             </form>
             <p id="search-status" class="sr-only" role="status"></p>
         </section>
