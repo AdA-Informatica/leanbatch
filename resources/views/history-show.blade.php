@@ -60,7 +60,7 @@
             </div>
         </div>
 
-        @if (!empty($scan->alternative))
+        @if (is_array($scan->alternative) && !empty($scan->alternative))
             <div class="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
                 <p class="text-xs font-bold tracking-wider text-blue-700">AANBEVOLEN ALTERNATIEF</p>
                 <p class="mt-2 font-semibold text-gray-900">
