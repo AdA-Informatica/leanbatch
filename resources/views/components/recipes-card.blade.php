@@ -4,7 +4,9 @@
     @if ($recipe['cover'])
         <img src="{{ $recipe['cover'] }}" alt="{{ $recipe['title'] }}" class="h-40 w-full object-cover">
     @else
-        <div class="h-40 w-full bg-green-50"></div>
+        <div class="flex h-48 w-full items-center justify-center bg-green-50 text-sm text-green-700">
+            Geen afbeelding beschikbaar
+        </div>
     @endif
 
     <div class="flex-1 p-4">
