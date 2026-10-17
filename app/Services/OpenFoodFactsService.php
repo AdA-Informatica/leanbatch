@@ -142,85 +142,79 @@ class OpenFoodFactsService
      *
      * Geeft het beste gevonden alternatief terug, of null.
      */
+
+
     public function findLowerCalorieAlternative(array $product): ?array
     {
         $barcode = $product['code'] ?? '';
         $categories = $product['categories_tags'] ?? [];
-
         $originalCalories = $this->getCaloriesPer100g($product);
 
-        // Zonder calorieën of categorie kunnen we niet betrouwbaar vergelijken.
         if ($originalCalories === null || empty($categories)) {
             return null;
         }
 
-        // Zoek eerst op de meest specifieke categorie.
-        $category = end($categories);
+        $alternatives = [];
 
         try {
-            $response = Http::withUserAgent($this->userAgent)
-                ->connectTimeout(5)
-                ->timeout(12)
-                ->retry(2, 500)
-                ->get($this->baseUrl . '/search', [
-                    'q' => 'categories_tags:"' . $category . '"',
-                    'langs' => 'nl,en',
-                    'page_size' => 50,
-                    'fields' => 'code,product_name,brands,categories_tags,nutriments,image_front_small_url',
-                ]);
+            foreach (array_reverse($categories) as $category) {
+                $response = Http::withUserAgent($this->userAgent)
+                    ->connectTimeout(5)
+                    ->timeout(12)
+                    ->retry(2, 500)
+                    ->get($this->baseUrl . '/search', [
+                        'q' => 'categories_tags:"' . $category . '" AND countries_tags:"en:netherlands"',
+                        'langs' => 'nl,en',
+                        'page_size' => 50,
+                        'fields' => 'code,product_name,brands,categories_tags,nutriments,image_front_small_url',
+                    ]);
 
-            $response->throw();
+                $response->throw();
 
-            $hits = $response->json('hits', []);
-            $alternatives = [];
+                foreach ($response->json('hits', []) as $candidate) {
+                    if (
+                        empty($candidate['code']) ||
+                        $candidate['code'] === $barcode
+                    ) {
+                        continue;
+                    }
 
-            foreach ($hits as $candidate) {
-                // Sla producten zonder barcode of het originele product over.
-                if (
-                    empty($candidate['code']) ||
-                    $candidate['code'] === $barcode
-                ) {
-                    continue;
+                    $candidateCategories = $candidate['categories_tags'] ?? [];
+
+                    if (empty(array_intersect($categories, $candidateCategories))) {
+                        continue;
+                    }
+
+                    $calories = $this->getCaloriesPer100g($candidate);
+
+                    if ($calories === null || $calories >= $originalCalories) {
+                        continue;
+                    }
+
+                    $candidate['calories_per_100g'] = $calories;
+                    $candidate['calories_saved'] = round(
+                        $originalCalories - $calories,
+                        1
+                    );
+
+                    $alternatives[$candidate['code']] = $candidate;
                 }
 
-                $candidateCategories = $candidate['categories_tags'] ?? [];
-
-                // Producten moeten minstens één categorie delen.
-                if (
-                    empty(array_intersect($categories, $candidateCategories))
-                ) {
-                    continue;
+                if (!empty($alternatives)) {
+                    break;
                 }
-
-                $candidateCalories = $this->getCaloriesPer100g($candidate);
-
-                // Ontbrekende calorieën zijn geen nul calorieën.
-                if (
-                    $candidateCalories === null ||
-                    $candidateCalories >= $originalCalories
-                ) {
-                    continue;
-                }
-
-                $candidate['calories_per_100g'] = $candidateCalories;
-                $candidate['calories_saved'] = round(
-                    $originalCalories - $candidateCalories,
-                    1
-                );
-
-                $alternatives[] = $candidate;
             }
 
             if (empty($alternatives)) {
                 return null;
             }
 
-            // Kies het product met de laagste bekende calorieën.
+            $alternatives = array_values($alternatives);
+
             usort(
                 $alternatives,
                 fn(array $a, array $b): int =>
-                $a['calories_per_100g']
-                    <=> $b['calories_per_100g']
+                $a['calories_per_100g'] <=> $b['calories_per_100g']
             );
 
             return $alternatives[0];
@@ -234,9 +228,6 @@ class OpenFoodFactsService
         }
     }
 
-    /**
-     * Haal kcal per 100 gram/ml uit de voedingswaarden.
-     */
     private function getCaloriesPer100g(array $product): ?float
     {
         $nutriments = $product['nutriments'] ?? [];
@@ -248,7 +239,6 @@ class OpenFoodFactsService
             return (float) $nutriments['energy-kcal_100g'];
         }
 
-        // Sommige producten bevatten energie alleen in kJ.
         if (
             isset($nutriments['energy_100g']) &&
             is_numeric($nutriments['energy_100g'])
