@@ -28,7 +28,7 @@
     </div>
 
     @if ($actions && !empty($recipe['id']))
-        <div class="grid grid-cols-2 divide-x divide-gray-200 border-t border-gray-200 bg-gray-50/60">
+        <div class="grid grid-cols-2 divide-x divide-gray-200 border-t bg-gray-50/60">
             <a href="{{ route('recipes.edit', $recipe['id']) }}"
                class="block py-3 text-center text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-green-700">
                 Bewerken
