@@ -4,11 +4,13 @@ namespace App\Services;
 
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use RuntimeException;
 
-final class RecommendationService
+// Readonly: de eigenschappen kunnen na het aanmaken niet meer veranderen.
+final readonly class RecommendationService
 {
     public function __construct(
-        private readonly RecipeRecommenderService $recipeRecommenderService,
+        private RecipeRecommenderService $recipeRecommenderService,
     ) {}
 
     /**
@@ -42,7 +44,7 @@ final class RecommendationService
      */
     public function refresh(string $accountId, ?array $tasteProfile): int
     {
-        $results = $this->recipeRecommenderService->recommend($accountId, 5, 5, $tasteProfile);
+        $results = $this->recommend($accountId, $tasteProfile);
 
         // Laat bestaande aanbevelingen staan als er niets gevonden is.
         if ($results === []) {
@@ -62,5 +64,25 @@ final class RecommendationService
         }
 
         return count($results);
+    }
+
+    /**
+     * Haalt aanbevelingen op en traint het model eerst als het nog niet getraind is.
+     *
+     * @param  array<string, mixed>|null  $tasteProfile
+     * @return array<int, array<string, mixed>>
+     */
+    private function recommend(string $accountId, ?array $tasteProfile): array
+    {
+        try {
+            return $this->recipeRecommenderService->recommend($accountId, 5, 5, $tasteProfile);
+        } catch (RuntimeException) {
+            // Model nog niet getraind: train het en probeer het opnieuw.
+            if ($this->train() === 0) {
+                return [];
+            }
+
+            return $this->recipeRecommenderService->recommend($accountId, 5, 5, $tasteProfile);
+        }
     }
 }

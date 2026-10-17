@@ -7,7 +7,6 @@ use Illuminate\Console\Command;
 
 final class TrainRecipeRecommender extends Command
 {
-    // run php artisan recommender:train als je de error krijgt dat het model nog niet getraind is!
     protected $signature = 'recommender:train';
 
     protected $description = 'Train het recepten-model op alle recepten in de database';
