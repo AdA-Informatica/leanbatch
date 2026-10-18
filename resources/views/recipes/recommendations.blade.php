@@ -5,7 +5,7 @@
 @section('content')
     <main class="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
 
-        {{-- Paginaheader en knop om nieuwe aanbevelingen te berekenen. --}}
+        {{-- Paginaheader en knop om aanbevelingen te geven. --}}
         <header class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <p class="text-sm font-semibold tracking-wide text-green-700">
@@ -23,14 +23,14 @@
                 @csrf
                 <button
                     type="submit"
-                    class="rounded-xl bg-green-600 px-5 py-3 font-semibold text-white transition hover:bg-green-700"
+                    class="cursor-pointer rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800"
                 >
-                    Aanbevelingen berekenen
+                    Aanbevelingen geven
                 </button>
             </form>
         </header>
 
-        {{-- Toon feedback na het berekenen of opslaan. --}}
+        {{-- Toon feedback na het opslaan. --}}
         @if (session('status'))
             <div class="rounded-xl border border-green-200 bg-green-50 p-4 text-green-800">
                 {{ session('status') }}
@@ -49,7 +49,7 @@
                     Nog geen aanbevelingen
                 </h2>
                 <p class="mt-2 text-gray-600">
-                    Klik op de knop hierboven om recepten te laten berekenen door de Python-recommender.
+                    Maak eerst een recept of kies voorkeuren in je smaakprofiel, dan kunnen we aanbevelingen geven.
                 </p>
             </section>
         @else
@@ -73,8 +73,8 @@
                             </h2>
 
                             <p class="mt-1 text-sm text-gray-500">
-                                De overeenkomstscore geeft aan hoeveel kenmerken het profiel en recept delen.
-                                Het is geen kans dat je het recept lekker vindt.
+                                De overeenkomst-score geeft aan hoeveel kenmerken het profiel en recept delen.
+                                Er is misschien een kans dat je het recept niet lekker vindt.
                             </p>
                         </div>
 

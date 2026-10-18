@@ -130,7 +130,7 @@ final class NutritionPredictionService
 
     private function train(string $target): RegressionTree
     {
-        $path = base_path('data/processed/ingredients.csv');
+        $path = base_path('data/extracted/ingredients.csv');
 
         if (! is_readable($path)) {
             throw new RuntimeException("Nutrition training data is not readable: $path");
