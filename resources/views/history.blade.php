@@ -45,9 +45,9 @@
                             {{ $scan->name ?? 'Onbekend product' }}
                         </p>
                         <p class="truncate text-sm text-gray-500">
-                            {{ $scan->brand ?: 'Geen merk' }}
+                           {{ is_array($scan->brand) ? implode(', ', $scan->brand) : ($scan->brand ?: 'Geen merk') }}
                             ·
-                            {{ $scan->created_at?->format('d-m-Y H:i') }}
+                        {{ $scan->created_at?->timezone('Europe/Amsterdam')->format('d-m-Y H:i') }}
                         </p>
                     </div>
 

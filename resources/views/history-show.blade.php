@@ -25,7 +25,9 @@
                 <h1 class="text-xl font-bold text-gray-900 sm:text-2xl">
                     {{ $scan->name ?? 'Onbekend product' }}
                 </h1>
-                <p class="mt-1 text-sm text-gray-500">{{ $scan->brand }}</p>
+                <p class="mt-1 text-sm text-gray-500">
+                    {{ is_array($scan->brand) ? implode(', ', $scan->brand) : ($scan->brand ?? '') }}
+                </p>
             </div>
         </div>
 
@@ -61,14 +63,20 @@
         </div>
 
         @if (is_array($scan->alternative) && !empty($scan->alternative))
+            @php
+                $altName = $scan->alternative['name'] ?? 'Onbekend product';
+                $altBrand = $scan->alternative['brand'] ?? '';
+                if (is_array($altName)) {
+                    $altName = implode(', ', $altName);
+                }
+                if (is_array($altBrand)) {
+                    $altBrand = implode(', ', $altBrand);
+                }
+            @endphp
             <div class="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
                 <p class="text-xs font-bold tracking-wider text-blue-700">AANBEVOLEN ALTERNATIEF</p>
-                <p class="mt-2 font-semibold text-gray-900">
-                    {{ $scan->alternative['name'] ?? 'Onbekend product' }}
-                </p>
-                <p class="mt-1 text-sm text-gray-500">
-                    {{ $scan->alternative['brand'] ?? '' }}
-                </p>
+                <p class="mt-2 font-semibold text-gray-900">{{ $altName }}</p>
+                <p class="mt-1 text-sm text-gray-500">{{ $altBrand }}</p>
                 @if (isset($scan->alternative['calories_per_100g']))
                     <p class="mt-2 text-sm text-gray-600">
                         Calorieën per 100 g/ml:
@@ -88,7 +96,7 @@
         @endif
 
         <p class="mt-6 text-xs text-gray-400">
-            Gescand op {{ $scan->created_at?->format('d-m-Y \o\m H:i') }}
+           {{ $scan->created_at?->timezone('Europe/Amsterdam')->format('d-m-Y H:i') }}
         </p>
     </div>
 

@@ -1,15 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
     let scanner = null;
     let scannerActive = false;
-    let tryingToStopScanner = false;
+    let isStopping = false;
     let barcodeRead = false;
 
     const startBtn = document.getElementById('startBtn');
     const stopBtn = document.getElementById('stopBtn');
 
-    // Start de camera.
     async function startScanner() {
-        if (scannerActive || scanner || tryingToStopScanner) {
+        if (scannerActive || scanner || isStopping) {
             return;
         }
 
@@ -32,65 +31,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                     barcodeRead = true;
-                    scannerActive = false;
 
-                    console.log(barcode);
+                    await stopScanner();
 
-                    stopScanner();
-
-                    try {
-                        const response = await fetch('/scan/lookup', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': 'application/json',
-                                'X-CSRF-TOKEN': document.querySelector(
-                                    'meta[name="csrf-token"]'
-                                ).content
-                            },
-                            body: JSON.stringify({ barcode })
-                        });
-
-                        const data = await response.json();
-
-                        if (!response.ok) {
-                            throw new Error(
-                                data.message ||
-                                'De scan kon niet worden opgeslagen.'
-                            );
-                        }
-
-                        window.location.replace(
-                            '/ingredients/details/' +
-                            encodeURIComponent(barcode)
-                        );
-                    } catch (error) {
-                        console.error('Scan verwerken mislukt:', error);
-                        alert(
-                            error.message ||
-                            'De scan kon niet worden verwerkt.'
-                        );
-                    }
+                    window.location.replace(
+                        '/ingredients/details/' + encodeURIComponent(barcode) + '?scan=1'
+                    );
                 },
-                () => {
-                    // Geen barcode gevonden: dit is normaal.
-                }
+                () => {}
             );
 
             scannerActive = true;
             startBtn.disabled = true;
             stopBtn.disabled = false;
         } catch (error) {
-            console.error('Scanner starten mislukt:', error);
+            console.error('Failed to start scanner:', error);
 
             if (scanner) {
                 try {
                     await scanner.clear();
                 } catch (clearError) {
-                    console.error(
-                        'Scanner opruimen mislukt:',
-                        clearError
-                    );
+                    console.error('Failed to clear scanner:', clearError);
                 }
             }
 
@@ -101,34 +62,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Stop de camera.
-    function stopScanner() {
-        if (!scanner || tryingToStopScanner) return;
+    async function stopScanner() {
+        if (!scanner || isStopping) {
+            return;
+        }
 
-        tryingToStopScanner = true;
+        isStopping = true;
 
-        const actieveScanner = scanner;
+        const activeScanner = scanner;
         scanner = null;
         scannerActive = false;
 
         try {
-            actieveScanner.stop();
+            await activeScanner.stop();
         } catch (error) {
-            console.error('Scanner stoppen mislukt:', error);
+            console.error('Failed to stop scanner:', error);
         } finally {
             try {
-                actieveScanner.clear();
+                await activeScanner.clear();
             } catch (error) {
-                console.error('Scanner opruimen mislukt:', error);
+                console.error('Failed to clear scanner:', error);
             }
 
-            tryingToStopScanner = false;
+            isStopping = false;
             startBtn.disabled = false;
             stopBtn.disabled = true;
         }
     }
 
-    // Koppel de knoppen.
     startBtn.addEventListener('click', startScanner);
     stopBtn.addEventListener('click', stopScanner);
 });
