@@ -8,12 +8,13 @@ use Rubix\ML\Datasets\Labeled;
 use Rubix\ML\Graph\Trees\BallTree;
 use Rubix\ML\Kernels\Distance\Jaccard;
 use RuntimeException;
+use JsonException;
 
 final class RecipeRecommenderService
 {
     private const int MIN_SUGGESTION_SCORE = 20;
 
-    // Experiment V2: tags tellen voor 50% mee; ingrediënten blijven op 100%.
+    // tags tellen voor 50% mee; ingrediënten blijven op 100%.
     private const float TAG_WEIGHT = 0.50;
 
     // Van streng naar minder streng.
@@ -25,7 +26,8 @@ final class RecipeRecommenderService
     /**
      * Bouwt de KNN-boom uit alle recepten en slaat het model op.
      *
-     * @param  list<array<string, mixed>>  $recipes
+     * @param list<array<string, mixed>> $recipes
+     * @throws JsonException
      */
     public function fit(array $recipes): void
     {
@@ -336,6 +338,9 @@ final class RecipeRecommenderService
         return base_path('storage/app/models/vocabulary.json');
     }
 
+    /**
+     * @throws JsonException
+     */
     private function save(): void
     {
         File::ensureDirectoryExists(dirname($this->modelPath()));
