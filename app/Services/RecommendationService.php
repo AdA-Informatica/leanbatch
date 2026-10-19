@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use JsonException;
 
 final readonly class RecommendationService
 {
@@ -13,6 +14,7 @@ final readonly class RecommendationService
 
     /**
      * Traint het model op alle recepten. Geeft het aantal recepten terug (0 = niets getraind).
+     * @throws JsonException
      */
     public function train(): int
     {

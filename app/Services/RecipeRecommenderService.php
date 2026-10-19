@@ -13,14 +13,10 @@ use JsonException;
 final class RecipeRecommenderService
 {
     private const int MIN_SUGGESTION_SCORE = 20;
-
     // tags tellen voor 50% mee; ingrediënten blijven op 100%.
     private const float TAG_WEIGHT = 0.50;
-
     // Van streng naar minder streng.
     private const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
-
-    /** @var array{vocabulary: array<string, int>, recipes: list<array{id: string, account_id: string, tags: list<string>, features: list<int>}>, tree: BallTree}|null */
     private ?array $model = null;
 
     /**
@@ -237,7 +233,7 @@ final class RecipeRecommenderService
 
         $diet = $tasteProfile['diet'] ?? null;
 
-        // Accepteer alleen bekende dieetwaarden.
+        // Accepteer alleen bekende dieet-waarden.
         if (! in_array($diet, self::DIETS, true)) {
             $diet = null;
         }
@@ -265,14 +261,14 @@ final class RecipeRecommenderService
      */
     private function matchesDiet(array $tags, ?string $diet): bool
     {
-        // Zonder dieetvoorkeur gelden er geen beperkingen.
+        // Zonder dieet-voorkeur gelden er geen beperkingen.
         if ($diet === null) {
             return true;
         }
 
         $recipeDiets = array_intersect($tags, self::DIETS);
 
-        // Recepten zonder dieetlabel worden niet getoond
+        // Recepten zonder dieet-label worden niet getoond
         // wanneer de gebruiker een dieet heeft gekozen.
         if ($recipeDiets === []) {
             return false;
@@ -356,9 +352,6 @@ final class RecipeRecommenderService
         ]));
     }
 
-    /**
-     * @return array{vocabulary: array<string, int>, recipes: list<array{id: string, account_id: string, tags: list<string>, features: list<int>}>, tree: BallTree}
-     */
     private function load(): array
     {
         if ($this->model !== null) {
