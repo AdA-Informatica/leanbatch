@@ -5,10 +5,10 @@ namespace App\Services;
 use App\Models\Recipe;
 use App\Models\Recommendation;
 
-final class RecommendationService
+final readonly class RecommendationService
 {
     public function __construct(
-        private readonly RecipeRecommenderService $recipeRecommenderService,
+        private RecipeRecommenderService $recipeRecommenderService,
     ) {}
 
     /**
