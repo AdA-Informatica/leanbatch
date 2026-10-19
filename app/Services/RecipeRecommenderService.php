@@ -13,6 +13,9 @@ final class RecipeRecommenderService
 {
     private const int MIN_SUGGESTION_SCORE = 20;
 
+    // Experiment V2: tags tellen voor 50% mee; ingrediënten blijven op 100%.
+    private const float TAG_WEIGHT = 0.50;
+
     // Van streng naar minder streng.
     private const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
 
@@ -53,8 +56,9 @@ final class RecipeRecommenderService
             ];
         }
 
+        $weights = $this->featureWeights($vocabulary);
         $samples = array_map(
-            fn (array $entry): array => $this->vector(count($vocabulary), $entry['features']),
+            fn (array $entry): array => $this->vector(count($vocabulary), $entry['features'], $weights),
             $entries
         );
 
@@ -84,6 +88,7 @@ final class RecipeRecommenderService
         $model = $this->load();
         $recipes = $model['recipes'];
         $vocabulary = $model['vocabulary'];
+        $weights = $this->featureWeights($vocabulary);
 
         // Zoek de recepten die bij de gebruiker horen.
         $own = [];
@@ -133,7 +138,7 @@ final class RecipeRecommenderService
         }
 
         // KNN: zoek alle recepten, gesorteerd op Jaccard-afstand.
-        $profileVector = $this->vector(count($vocabulary), $profileIndexes);
+        $profileVector = $this->vector(count($vocabulary), $profileIndexes, $weights);
 
         [, $labels, $distances] = $model['tree']->nearest($profileVector, count($recipes));
 
@@ -285,17 +290,35 @@ final class RecipeRecommenderService
 
     /**
      * @param  list<int>  $indexes
-     * @return list<int>
+     * @param  list<float>  $weights
+     * @return list<float>
      */
-    private function vector(int $width, array $indexes): array
+    private function vector(int $width, array $indexes, array $weights): array
     {
-        $vector = array_fill(0, $width, 0);
+        $vector = array_fill(0, $width, 0.0);
 
         foreach ($indexes as $index) {
-            $vector[$index] = 1;
+            $vector[$index] = $weights[$index];
         }
 
         return $vector;
+    }
+
+    /**
+     * @param  array<string, int>  $vocabulary
+     * @return list<float>
+     */
+    private function featureWeights(array $vocabulary): array
+    {
+        $weights = array_fill(0, count($vocabulary), 1.0);
+
+        foreach ($vocabulary as $feature => $index) {
+            if (str_starts_with($feature, 'tag:')) {
+                $weights[$index] = self::TAG_WEIGHT;
+            }
+        }
+
+        return $weights;
     }
 
     private function normalize(mixed $value): string
