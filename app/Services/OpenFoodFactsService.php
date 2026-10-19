@@ -166,7 +166,7 @@ class OpenFoodFactsService
                         'q' => 'categories_tags:"' . $category . '" AND countries_tags:"en:netherlands"',
                         'langs' => 'nl,en',
                         'page_size' => 50,
-                        'fields' => 'code,product_name,brands,categories_tags,nutriments,image_front_small_url',
+                        'fields' => 'code,product_name,brands,categories_tags,countries_tags,nutriments,image_front_small_url',
                     ]);
 
                 $response->throw();
@@ -176,6 +176,12 @@ class OpenFoodFactsService
                         empty($candidate['code']) ||
                         $candidate['code'] === $barcode
                     ) {
+                        continue;
+                    }
+
+                    $countries = $candidate['countries_tags'] ?? [];
+
+                    if (!in_array('en:netherlands', $countries, true)) {
                         continue;
                     }
 
