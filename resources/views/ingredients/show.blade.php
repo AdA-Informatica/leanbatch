@@ -47,10 +47,10 @@
 
                     <div class="mt-4 flex flex-wrap items-center gap-2">
                         @if ($product->get('brands'))
-                            <span class="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700">
-                                {{ $product->get('brands') }}
-                            </span>
-                        @endif
+    <span class="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700">
+        {{ is_array($product->get('brands')) ? implode(', ', $product->get('brands')) : $product->get('brands') }}
+    </span>
+@endif
 
                         @if ($product->get('quantity'))
                             <span class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-600">
