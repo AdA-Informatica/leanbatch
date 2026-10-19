@@ -12,6 +12,7 @@ use JsonException;
 
 final class RecipeRecommenderService
 {
+    private const string MODEL_VERSION = 'v2';
     private const int MIN_SUGGESTION_SCORE = 20;
     // tags tellen voor 50% mee; ingrediënten blijven op 100%.
     private const float TAG_WEIGHT = 0.50;
@@ -75,7 +76,7 @@ final class RecipeRecommenderService
 
     /**
      * @param  array<string, mixed>|null  $tasteProfile
-     * @return list<array{recipe_id: string, score: float, type: string}>
+     * @return list<array{recipe_id: string, score: float, type: string, model_version: string, matching_ingredients: int, matching_tags: int}>
      */
     public function recommend(
         string $accountId,
@@ -181,13 +182,19 @@ final class RecipeRecommenderService
         $types = array_fill_keys($top, Recommendation::TYPE_RECOMMENDATION)
             + array_fill_keys($suggestions, Recommendation::TYPE_SUGGESTION);
 
+        $featureNames = array_flip($vocabulary);
         $results = [];
 
         foreach ($types as $i => $type) {
+            $matches = $this->matchCounts($recipes[$i]['features'], $profileIndexes, $featureNames);
+
             $results[] = [
                 'recipe_id' => $recipes[$i]['id'],
                 'score' => round($scores[$i], 2),
                 'type' => $type,
+                'model_version' => self::MODEL_VERSION,
+                'matching_ingredients' => $matches['ingredients'],
+                'matching_tags' => $matches['tags'],
             ];
         }
 
@@ -219,6 +226,25 @@ final class RecipeRecommenderService
         }
 
         return array_keys($features);
+    }
+
+    /**
+     * Telt hoeveel kenmerken van een recept overeenkomen met het profiel.
+     *
+     * @param  list<int>  $recipeFeatures
+     * @param  list<int>  $profileIndexes
+     * @param  array<int, string>  $featureNames
+     * @return array{ingredients: int, tags: int}
+     */
+    private function matchCounts(array $recipeFeatures, array $profileIndexes, array $featureNames): array
+    {
+        $counts = ['ingredients' => 0, 'tags' => 0];
+
+        foreach (array_intersect($recipeFeatures, $profileIndexes) as $index) {
+            $counts[str_starts_with($featureNames[$index], 'tag:') ? 'tags' : 'ingredients']++;
+        }
+
+        return $counts;
     }
 
     /**

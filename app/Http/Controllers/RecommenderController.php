@@ -41,12 +41,14 @@ final class RecommenderController extends Controller
             ->map(function (Recommendation $recommendation) use ($recipes): array {
                 /** @var Recipe $recipe */
                 $recipe = $recipes->get((string) $recommendation->recipe_id);
+                $mapped = $this->recipeMapper->map($recipe);
 
                 return [
-                    ...$this->recipeMapper->map($recipe),
+                    ...$mapped,
                     'tags' => array_slice($recipe->tags ?? [], 0, self::TAG_COUNT),
-                    'score' => number_format((float) $recommendation->score, 1, ',', '.'),
                     'type' => $recommendation->type,
+                    'model_version' => $recommendation->model_version ?? 'onbekend',
+                    'reasons' => $this->buildReasons($recommendation, $mapped['count']),
                 ];
             })
             ->values();
@@ -85,5 +87,23 @@ final class RecommenderController extends Controller
         return redirect()
             ->route('recommendations')
             ->with('status', "$count aanbevelingen en suggesties opgeslagen.");
+    }
+
+    // Bouw de pills; waarden met 0 overeenkomsten en oude aanbevelingen worden weggelaten.
+    private function buildReasons(Recommendation $recommendation, int $ingredientCount): array
+    {
+        $ingredients = $recommendation->matching_ingredients;
+        $tags = $recommendation->matching_tags;
+        $reasons = [];
+
+        if ($ingredients > 0) {
+            $reasons[] = sprintf('%d van %d ingrediënten', $ingredients, $ingredientCount);
+        }
+
+        if ($tags > 0) {
+            $reasons[] = sprintf('%d %s', $tags, $tags === 1 ? 'tag' : 'tags');
+        }
+
+        return $reasons;
     }
 }
