@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use JsonException;
 use RuntimeException;
 
 // Readonly: de eigenschappen kunnen na het aanmaken niet meer veranderen.
@@ -15,6 +16,7 @@ final readonly class RecommendationService
 
     /**
      * Traint het model op alle recepten. Geeft het aantal recepten terug (0 = niets getraind).
+     * @throws JsonException
      */
     public function train(): int
     {
@@ -69,8 +71,9 @@ final readonly class RecommendationService
     /**
      * Haalt aanbevelingen op en traint het model eerst als het nog niet getraind is.
      *
-     * @param  array<string, mixed>|null  $tasteProfile
+     * @param array<string, mixed>|null $tasteProfile
      * @return array<int, array<string, mixed>>
+     * @throws JsonException
      */
     private function recommend(string $accountId, ?array $tasteProfile): array
     {
