@@ -4,12 +4,13 @@ namespace App\Services;
 
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use App\Services\Recommendation\RecipeModelService;
 use JsonException;
 
 final readonly class RecommendationService
 {
     public function __construct(
-        private RecipeRecommenderService $recipeRecommenderService,
+        private RecipeModelService $recipeRecommenderService,
     ) {}
 
     /**
