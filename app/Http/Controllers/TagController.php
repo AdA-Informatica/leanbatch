@@ -14,6 +14,7 @@ use Illuminate\Validation\Rule;
 
 class TagController extends Controller
 {
+    // Alle tags worden op alfabetische volgorde getoond.
     public function index(): View
     {
         $rows = Tag::orderBy('name')->get()->map(fn (Tag $tag) => [
@@ -24,6 +25,7 @@ class TagController extends Controller
         return view('tags', ['rows' => $rows]);
     }
 
+    // Nieuwe tag toevoegen alle gebruikers delen dezelfde tags.
     public function store(Request $request): RedirectResponse
     {
         Tag::create(['name' => $this->validatedName($request)]);
@@ -43,7 +45,7 @@ class TagController extends Controller
             // Recepten bewaren de tagnaam zelf, dus daar ook hernoemen.
             Recipe::where('tags', $oldName)->update(['tags.$' => $newName]);
 
-            // Een mass-update triggert de RecipeObserver niet.
+            // Een mass update triggert de RecipeObserver niet.
             TrainRecommender::dispatchAfterResponse();
         }
 
@@ -74,6 +76,7 @@ class TagController extends Controller
 
     private function validatedName(Request $request, ?Tag $tag = null): string
     {
+        // Normaliseren van tag naam.
         $request->merge(['name' => mb_strtolower(trim((string) $request->input('name')))]);
 
         return $request->validate([
@@ -84,6 +87,7 @@ class TagController extends Controller
                 'max:30',
                 'regex:/^[\p{L}\p{N}]+(?:[ _-][\p{L}\p{N}]+)*$/u',
                 Rule::notIn(RecipeForm::DIETS),
+                // Controleer op dubbele namen.
                 function (string $attribute, mixed $value, Closure $fail) use ($tag) {
                     $exists = Tag::where('name', $value)
                         ->when($tag, fn ($q) => $q->where($tag->getKeyName(), '!=', $tag->getKey()))

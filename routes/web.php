@@ -20,9 +20,6 @@ Route::redirect('/', '/home');
 Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-    Route::get('/tags', [TagController::class, 'index'])->name('tags');
-    Route::resource('tags', TagController::class)->only(['store', 'update', 'destroy']);
-
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
     Route::get('/ingredients/details/{id}', IngredientDetailsController::class)
         ->where('id', '[0-9]{8,14}')
@@ -32,6 +29,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/recipes/{recipe}', [RecipeController::class, 'destroy'])->name('recipes.destroy');
     Route::get('/recipes/{recipe}/edit', [RecipeController::class, 'edit'])->name('recipes.edit');
     Route::view('/recipes/create', 'recipes.create')->name('recipes.create');
+
+    Route::get('/tags', [TagController::class, 'index'])->name('tags');
+    Route::resource('tags', TagController::class)->only(['store', 'update', 'destroy']);
 
     Route::get('/recommendations', [RecommenderController::class, 'show'])->name('recommendations');
     Route::post('/recommendations/refresh', [RecommenderController::class, 'refresh'])->name('recommendations.refresh');
