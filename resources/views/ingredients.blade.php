@@ -79,7 +79,14 @@
                         <p>Dezelfde zoekopdracht geeft daardoor sneller resultaat.</p>
                     </div>
                 </div>
+
+                <svg id="search-spinner" class="invisible size-5 shrink-0 text-green-700 motion-safe:animate-spin"
+                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z"></path>
+                </svg>
             </form>
+            <p id="search-status" class="sr-only" role="status"></p>
         </section>
 
         <section>
@@ -87,28 +94,39 @@
         </section>
 
         {{-- overzicht met kaarten --}}
-        <section>
+        <section id="results-section" aria-busy="false">
             <h1 class="mb-6 text-xl font-semibold text-gray-900">{{ $heading }}</h1>
 
-            @if ($throttled)
-                <p class="text-sm text-gray-500">
-                    Er zijn op dit moment te veel zoekopdrachten. Probeer het over een minuut opnieuw.
-                </p>
-            @elseif (!$query)
-                <p class="text-sm text-gray-500">
-                    Nog geen zoekterm ingevuld.
-                </p>
-            @elseif ($ingredients->isEmpty())
-                <p class="text-sm text-gray-500">
-                    Geen ingrediënten gevonden. Probeer een andere zoekterm.
-                </p>
-            @else
+            <div id="results">
+                @if ($throttled)
+                    <p class="text-sm text-gray-500">
+                        Er zijn op dit moment te veel zoekopdrachten. Probeer het over een minuut opnieuw.
+                    </p>
+                @elseif (!$query)
+                    <p class="text-sm text-gray-500">
+                        Nog geen zoekterm ingevuld.
+                    </p>
+                @elseif ($ingredients->isEmpty())
+                    <p class="text-sm text-gray-500">
+                        Geen ingrediënten gevonden. Probeer een andere zoekterm.
+                    </p>
+                @else
+                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        @foreach ($ingredients as $ingredient)
+                            <x-ingredient-card :ingredient="$ingredient"/>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            {{-- skeleton tijdens het laden --}}
+            <div id="results-skeleton" class="hidden" aria-hidden="true">
                 <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($ingredients as $ingredient)
-                        <x-ingredient-card :ingredient="$ingredient"/>
-                    @endforeach
+                    @for ($i = 0; $i < 8; $i++)
+                        <x-ingredient-card-skeleton/>
+                    @endfor
                 </div>
-            @endif
+            </div>
         </section>
     </div>
 @endsection
