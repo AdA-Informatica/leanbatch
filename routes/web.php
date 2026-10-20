@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Ingredient\IngredientDetailsController;
 use App\Http\Controllers\RecommenderController;
+use App\Http\Controllers\RecommendedRecipeController;
 use App\Http\Controllers\ScanHistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientController;
@@ -31,6 +32,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/recommendations', [RecommenderController::class, 'show'])->name('recommendations');
     Route::post('/recommendations/refresh', [RecommenderController::class, 'refresh'])->name('recommendations.refresh');
+
+    Route::get('/recommendations/recipes/{recipeId}', [RecommendedRecipeController::class, 'show'])
+        ->name('recommendations.recipe');
 
     Route::view('/scan', 'scan')->name('scan');
     Route::get('/scan/history', [ScanHistoryController::class, 'index'])->name('scan.history');

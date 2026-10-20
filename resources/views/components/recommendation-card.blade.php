@@ -50,7 +50,17 @@
             </div>
         @endif
 
-        <p class="mt-auto border-t border-gray-100 pt-3 text-xs text-gray-400">
+        <a
+            href="{{ route('recommendations.recipe', $recipe['id']) }}"
+            class="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
+        >
+            Bekijk recept
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M7.2 3.8a.75.75 0 0 1 1.06 0l6 5.67a.75.75 0 0 1 0 1.09l-6 5.67a.75.75 0 1 1-1.03-1.09L12.65 10 7.2 4.89a.75.75 0 0 1 0-1.09Z" clip-rule="evenodd" />
+            </svg>
+        </a>
+
+        <p class="border-t border-gray-100 pt-3 text-xs text-gray-400">
             Model {{ $recipe['model_version'] }}
         </p>
     </div>
