@@ -3,10 +3,36 @@
 namespace App\Services\Recommendation;
 
 use App\Models\UserEvent;
+use App\Contracts\TasteProfileProvider;
 
-final class RecipeTasteProfileService
+final class RecipeTasteProfileService implements TasteProfileProvider
 {
     private const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
+
+    public function __construct(private readonly RecipeModelStoreService $storage) {}
+
+    public function forAccount(string $accountId, ?array $tasteProfile = null): array
+    {
+        ['recipes' => $recipes, 'vocabulary' => $vocabulary] = $this->storage->load();
+
+        $own = array_keys(array_filter(
+            $recipes,
+            fn (array $recipe): bool => $recipe['account_id'] === $accountId
+        ));
+
+        [$diet, $weights, $ignored] = $this->resolve($accountId, $recipes, $own, $vocabulary, $tasteProfile);
+
+        $names = array_flip($vocabulary);
+
+        return [
+            'diet' => $diet,
+            'weights' => array_combine(
+                array_map(fn (int $index): string => $names[$index], array_keys($weights)),
+                $weights
+            ),
+            'ignored' => $ignored,
+        ];
+    }
 
     public function resolve(
         string $accountId,
