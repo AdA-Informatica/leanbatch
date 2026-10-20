@@ -4,7 +4,9 @@
     @if ($recipe['cover'])
         <img src="{{ $recipe['cover'] }}" alt="{{ $recipe['title'] }}" class="h-40 w-full object-cover">
     @else
-        <div class="h-40 w-full bg-green-50"></div>
+        <div class="flex h-48 w-full items-center justify-center bg-green-50 text-sm text-green-700">
+            Geen afbeelding beschikbaar
+        </div>
     @endif
 
     <div class="flex-1 p-4">
@@ -28,7 +30,7 @@
     </div>
 
     @if ($actions && !empty($recipe['id']))
-        <div class="grid grid-cols-2 divide-x divide-gray-200 border-t border-gray-200 bg-gray-50/60">
+        <div class="grid grid-cols-2 divide-x divide-gray-200 border-t bg-gray-50/60">
             <a href="{{ route('recipes.edit', $recipe['id']) }}"
                class="block py-3 text-center text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-green-700">
                 Bewerken

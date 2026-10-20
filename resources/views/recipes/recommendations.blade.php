@@ -95,7 +95,7 @@
                     Nog geen aanbevelingen
                 </p>
                 <p class="mx-auto mt-2 max-w-md text-gray-600">
-                    Maak eerst een recept of kies voorkeuren in je smaakprofiel, en klik daarna op "Aanbevelingen geven".
+                    Maak eerst een recept die je lekker vindt en klik daarna op "Aanbevelingen geven".
                 </p>
             </section>
         @endforelse
