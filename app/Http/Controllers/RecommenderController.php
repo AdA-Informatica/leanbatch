@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mapper\RecipeMapper;
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use App\Models\UserEvent;
 use App\Services\RecommendationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;

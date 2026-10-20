@@ -7,7 +7,6 @@ use MongoDB\Laravel\Eloquent\Model;
 class UserEvent extends Model
 {
     protected $connection = 'mongodb';
-
     protected $collection = 'user_events';
 
     protected $fillable = [

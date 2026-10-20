@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Mapper\RecipeMapper;
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use App\Models\UserEvent;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\View;
 
 final class RecommendedRecipeController extends Controller
@@ -22,6 +24,16 @@ final class RecommendedRecipeController extends Controller
 
         $recipe = Recipe::findOrFail($recipeId);
 
+        UserEvent::updateOrCreate(
+            [
+                'account_id' => (string) auth()->id(),
+                'recipe_id' => (string) $recipe->getKey(),
+            ],
+            [
+                'type' => UserEvent::TYPE_LOOKED_AT,
+            ],
+        );
+
         $rawIngredients = $recipe->ingredients ?? [];
         $rawIngredients = is_array($rawIngredients) ? $rawIngredients : [];
 
@@ -37,8 +49,8 @@ final class RecommendedRecipeController extends Controller
         $tags = $recipe->tags ?? [];
         $tags = is_array($tags) ? $tags : [];
 
-        $ingredientMatches = (int) ($recommendation->matching_ingredients ?? 0);
-        $tagMatches = (int) ($recommendation->matching_tags ?? 0);
+        $ingredientMatches = $recommendation->matching_ingredients ?? 0;
+        $tagMatches = $recommendation->matching_tags ?? 0;
         $totalMatches = $ingredientMatches + $tagMatches;
         $modelVersion = $recommendation->model_version ?? 'onbekend';
 
@@ -56,5 +68,27 @@ final class RecommendedRecipeController extends Controller
             'totalMatches',
             'modelVersion',
         ));
+    }
+
+    public function ignore(string $recipeId): RedirectResponse
+    {
+        $recommendation = Recommendation::where(
+            'account_id',
+            (string) auth()->id()
+        )
+            ->where('recipe_id', $recipeId)
+            ->firstOrFail();
+
+        UserEvent::create([
+            'account_id' => (string) auth()->id(),
+            'type' => UserEvent::TYPE_IGNORED,
+            'recipe_id' => (string) $recommendation->recipe_id,
+        ]);
+
+        $recommendation->delete();
+
+        return redirect()
+            ->route('recommendations')
+            ->with('status', 'Aanbeveling genegeerd.');
     }
 }
