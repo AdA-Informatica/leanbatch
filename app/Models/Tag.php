@@ -11,7 +11,7 @@ class Tag extends Model
 
     protected $fillable = ['name'];
 
-    // Altijd getrimd en lowercase opslaan, net als in de recepten.
+    // Altijd getrimd en lowercase opslaan.
     public function setNameAttribute(string $value): void
     {
         $this->attributes['name'] = mb_strtolower(trim($value));
