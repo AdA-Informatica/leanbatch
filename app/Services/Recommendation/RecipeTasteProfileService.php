@@ -2,23 +2,41 @@
 
 namespace App\Services\Recommendation;
 
+use App\Models\UserEvent;
+
 final class RecipeTasteProfileService
 {
     private const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
 
     public function resolve(
+        string $accountId,
         array $recipes,
         array $own,
         array $vocabulary,
         ?array $tasteProfile,
     ): array {
         [$diet, $profileFeatures] = $this->tasteProfile($tasteProfile);
-        $profileIndexes = [];
+        $profileWeights = $this->buildProfileWeights($recipes, $own, $vocabulary, $profileFeatures);
+        $matchProfileIndexes = array_keys($profileWeights);
 
-        $ownWithFeatures = array_filter(
-            $own,
-            fn (int $i): bool => $recipes[$i]['features'] !== []
-        );
+        [$profileWeights, $ignoredRecipeIds] = $this->applyEvents($accountId, $recipes, $profileWeights);
+
+        return [
+            $diet,
+            array_filter($profileWeights, fn (float $weight): bool => $weight > 0.0),
+            $ignoredRecipeIds,
+            $matchProfileIndexes,
+        ];
+    }
+
+    private function buildProfileWeights(
+        array $recipes,
+        array $own,
+        array $vocabulary,
+        array $profileFeatures,
+    ): array {
+        $weights = [];
+        $ownWithFeatures = array_filter($own, fn (int $i): bool => $recipes[$i]['features'] !== []);
 
         if ($ownWithFeatures !== []) {
             $counts = [];
@@ -31,18 +49,63 @@ final class RecipeTasteProfileService
 
             foreach ($counts as $index => $count) {
                 if ($count * 2 >= count($own)) {
-                    $profileIndexes[] = $index;
+                    $weights[$index] = 1.0;
                 }
             }
         } else {
             foreach ($profileFeatures as $feature) {
                 if (isset($vocabulary[$feature])) {
-                    $profileIndexes[] = $vocabulary[$feature];
+                    $weights[$vocabulary[$feature]] = 1.0;
                 }
             }
         }
 
-        return [$diet, $profileIndexes];
+        return $weights;
+    }
+
+    private function applyEvents(string $accountId, array $recipes, array $profileWeights): array
+    {
+        $recipesById = [];
+
+        foreach ($recipes as $recipe) {
+            $recipesById[$recipe['id']] = $recipe;
+        }
+
+        $latestByRecipe = [];
+
+        foreach (
+            UserEvent::where('account_id', $accountId)
+                ->orderBy('created_at')
+                ->get(['recipe_id', 'type']) as $event
+        ) {
+            $latestByRecipe[(string) $event->recipe_id] = (string) $event->type;
+        }
+
+        $ignoredRecipeIds = [];
+
+        foreach ($latestByRecipe as $recipeId => $type) {
+            if (! isset($recipesById[$recipeId])) {
+                continue;
+            }
+
+            if ($type === UserEvent::TYPE_LOOKED_AT) {
+                $adjustment = 0.25;
+            } elseif ($type === UserEvent::TYPE_IGNORED) {
+                $adjustment = -0.50;
+                $ignoredRecipeIds[] = $recipeId;
+            } else {
+                continue;
+            }
+
+            foreach ($recipesById[$recipeId]['features'] as $index) {
+                $profileWeights[$index] = max(
+                    0.0,
+                    min(1.0, ($profileWeights[$index] ?? 0.0) + $adjustment)
+                );
+            }
+        }
+
+        return [$profileWeights, $ignoredRecipeIds];
     }
 
     public function matchesDiet(array $tags, ?string $diet): bool
@@ -82,11 +145,7 @@ final class RecipeTasteProfileService
 
         $features = [];
 
-        foreach (
-            is_array($tasteProfile['preferences'] ?? null)
-                ? $tasteProfile['preferences']
-                : [] as $preference
-        ) {
+        foreach (is_array($tasteProfile['preferences'] ?? null) ? $tasteProfile['preferences'] : [] as $preference) {
             $preference = $this->normalize($preference);
 
             if ($preference !== '') {
@@ -103,8 +162,6 @@ final class RecipeTasteProfileService
 
     private function normalize(mixed $value): string
     {
-        return is_scalar($value)
-            ? mb_strtolower(trim((string) $value))
-            : '';
+        return is_scalar($value) ? mb_strtolower(trim((string) $value)) : '';
     }
 }

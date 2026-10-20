@@ -44,6 +44,23 @@ final class RecipeFeatureService
         return $vector;
     }
 
+    public function weightedVector(
+        int $width,
+        array $profileWeights,
+        array $weights,
+    ): array {
+        $vector = array_fill(0, $width, 0.0);
+
+        foreach ($profileWeights as $index => $preference) {
+            if (isset($weights[$index])) {
+                $preference = max(0.0, min(1.0, (float) $preference));
+                $vector[$index] = $weights[$index] * $preference;
+            }
+        }
+
+        return $vector;
+    }
+
     public function featureWeights(array $vocabulary): array
     {
         $weights = array_fill(0, count($vocabulary), 1.0);

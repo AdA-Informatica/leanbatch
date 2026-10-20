@@ -72,21 +72,25 @@ final class RecipeModelService
             }
         }
 
-        [$diet, $profileIndexes] = $this->profiles->resolve(
-            $recipes,
-            $own,
-            $vocabulary,
-            $tasteProfile
-        );
+        [$diet, $profileWeights, $ignoredRecipeIds, $matchProfileIndexes] =
+            $this->profiles->resolve(
+                $accountId,
+                $recipes,
+                $own,
+                $vocabulary,
+                $tasteProfile
+            );
+
+        $profileIndexes = array_keys($profileWeights);
 
         if ($profileIndexes === []) {
             return [];
         }
 
-        $profileVector = $this->features->vector(
+        $profileVector = $this->features->weightedVector(
             count($vocabulary),
-            $profileIndexes,
-            $weights
+            $profileWeights,
+            $weights,
         );
 
         [, $labels, $distances] = $model['tree']->nearest(
@@ -109,6 +113,7 @@ final class RecipeModelService
 
             if (
                 ! in_array($i, $own, true)
+                && ! in_array($recipe['id'], $ignoredRecipeIds, true)
                 && $this->profiles->matchesDiet($recipe['tags'], $diet)
             ) {
                 $candidates[] = $i;
@@ -142,7 +147,7 @@ final class RecipeModelService
         foreach ($types as $i => $type) {
             $matches = $this->features->matchCounts(
                 $recipes[$i]['features'],
-                $profileIndexes,
+                $matchProfileIndexes,
                 $featureNames
             );
 
