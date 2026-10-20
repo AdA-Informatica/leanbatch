@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\Authentication\ChangePasswordController;
 use App\Http\Controllers\Authentication\EditProfileController;
 use App\Http\Controllers\Authentication\LoginController;
@@ -18,6 +19,9 @@ Route::redirect('/', '/home');
 
 Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+    Route::get('/tags', [TagController::class, 'index'])->name('tags');
+    Route::resource('tags', TagController::class)->only(['store', 'update', 'destroy']);
 
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
     Route::get('/ingredients/details/{id}', IngredientDetailsController::class)
