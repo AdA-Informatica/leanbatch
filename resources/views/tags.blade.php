@@ -19,12 +19,8 @@
 
         <div>
             <h1 class="text-xl font-semibold text-gray-900">Tags</h1>
-            <p class="mt-1 text-sm text-gray-500">
-                Gedeeld door alle gebruikers. Elk recept heeft minimaal één tag nodig.
-            </p>
         </div>
 
-        {{-- Nieuwe tag --}}
         <form method="POST" action="{{ route('tags.store') }}" class="flex gap-3">
             @csrf
             <input
@@ -42,7 +38,6 @@
             </button>
         </form>
 
-        {{-- Bestaande tags --}}
         @if ($rows->isEmpty())
             <p class="text-sm text-gray-500">Er zijn nog geen tags.</p>
         @else
@@ -63,16 +58,17 @@
                                 class="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-700"
                             >
                             <button type="submit"
-                                    class="cursor-pointer text-sm font-medium text-green-700 hover:text-green-800">
+                                    class="shrink-0 cursor-pointer text-sm font-medium text-green-700 hover:text-green-800">
                                 Opslaan
                             </button>
                         </form>
 
-                        <span class="text-xs text-gray-500">
+                        <span class="w-24 shrink-0 text-right text-xs text-gray-500">
                             {{ $row['recipes'] }} {{ $row['recipes'] === 1 ? 'recept' : 'recepten' }}
                         </span>
 
                         <form method="POST" action="{{ route('tags.destroy', $row['tag']->getKey()) }}"
+                              class="w-24 shrink-0 text-right"
                               onsubmit="return confirm('Weet je zeker dat je deze tag wilt verwijderen?')">
                             @csrf
                             @method('DELETE')
