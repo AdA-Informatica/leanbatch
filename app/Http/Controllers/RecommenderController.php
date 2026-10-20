@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mapper\RecipeMapper;
 use App\Models\Recipe;
 use App\Models\Recommendation;
 use App\Services\RecommendationService;
@@ -11,6 +12,19 @@ use RuntimeException;
 
 final class RecommenderController extends Controller
 {
+    private const array SECTIONS = [
+        'aanbeveling' => 'Aanbevolen recepten',
+        'suggestie' => 'Meer recepten om te proberen',
+    ];
+
+    private const int TAG_COUNT = 3;
+
+    public function __construct(
+        private readonly RecipeMapper $recipeMapper,
+        private readonly RecommendationService $recommendationService,
+    ) {
+    }
+
     // Toon de opgeslagen aanbevelingen voor het ingelogde account.
     public function show(): View
     {
@@ -22,26 +36,41 @@ final class RecommenderController extends Controller
             ->get()
             ->keyBy(fn (Recipe $recipe): string => (string) $recipe->getKey());
 
-        // Sla resultaten over als het recept niet meer bestaat.
-        $items = $recommendations
+        $recommendedRecipes = $recommendations
             ->filter(fn (Recommendation $recommendation): bool => $recipes->has((string) $recommendation->recipe_id))
-            ->map(fn (Recommendation $recommendation): array => [
-                'recipe' => $recipes->get((string) $recommendation->recipe_id),
-                'score' => (float) $recommendation->score,
-                'type' => $recommendation->type,
-            ])
+            ->map(function (Recommendation $recommendation) use ($recipes): array {
+                /** @var Recipe $recipe */
+                $recipe = $recipes->get((string) $recommendation->recipe_id);
+                $mapped = $this->recipeMapper->map($recipe);
+
+                return [
+                    ...$mapped,
+                    'tags' => array_slice($recipe->tags ?? [], 0, self::TAG_COUNT),
+                    'type' => $recommendation->type,
+                    'model_version' => $recommendation->model_version ?? 'onbekend',
+                    'reasons' => $this->buildReasons($recommendation, $mapped['count']),
+                ];
+            })
             ->values();
 
-        return view('recipes.recommendations', compact('items'));
+        // Groepeer per type en laat lege secties weg.
+        $sections = collect(self::SECTIONS)
+            ->map(fn (string $heading, string $type): array => [
+                'heading' => $heading,
+                'recipes' => $recommendedRecipes->where('type', $type)->values(),
+            ])
+            ->filter(fn (array $section): bool => $section['recipes']->isNotEmpty());
+
+        return view('recipes.recommendations', compact('sections'));
     }
 
     // Bereken aanbevelingen met het getrainde model en sla ze op.
-    public function refresh(RecommendationService $recommendations): RedirectResponse
+    public function refresh(): RedirectResponse
     {
         $account = auth()->user();
 
         try {
-            $count = $recommendations->refresh(
+            $count = $this->recommendationService->refresh(
                 (string) $account->getKey(),
                 $account->taste_profile ?? null,
             );
@@ -58,5 +87,23 @@ final class RecommenderController extends Controller
         return redirect()
             ->route('recommendations')
             ->with('status', "$count aanbevelingen en suggesties opgeslagen.");
+    }
+
+    // Bouw de pills; waarden met 0 overeenkomsten en oude aanbevelingen worden weggelaten.
+    private function buildReasons(Recommendation $recommendation, int $ingredientCount): array
+    {
+        $ingredients = $recommendation->matching_ingredients;
+        $tags = $recommendation->matching_tags;
+        $reasons = [];
+
+        if ($ingredients > 0) {
+            $reasons[] = sprintf('%d van %d ingrediënten', $ingredients, $ingredientCount);
+        }
+
+        if ($tags > 0) {
+            $reasons[] = sprintf('%d %s', $tags, $tags === 1 ? 'tag' : 'tags');
+        }
+
+        return $reasons;
     }
 }
