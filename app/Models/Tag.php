@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use MongoDB\Laravel\Eloquent\Model;
 
 class Tag extends Model
@@ -13,8 +12,8 @@ class Tag extends Model
     protected $fillable = ['name'];
 
     // Altijd getrimd en lowercase opslaan, net als in de recepten.
-    protected function name(): Attribute
+    public function setNameAttribute(string $value): void
     {
-        return Attribute::make(set: fn (string $value) => mb_strtolower(trim($value)));
+        $this->attributes['name'] = mb_strtolower(trim($value));
     }
 }
