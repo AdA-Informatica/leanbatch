@@ -91,7 +91,7 @@
                                         ->implode(', ');
                                 @endphp
 
-                                <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                                <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                                     @if ($image)
                                         <img
                                             src="{{ $image }}"
@@ -136,7 +136,7 @@
                                             </div>
                                         @endif
                                     </div>
-                                </article>
+                                </section>
                             @endforeach
                         </div>
                     </section>
