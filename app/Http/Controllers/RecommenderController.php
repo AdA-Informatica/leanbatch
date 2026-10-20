@@ -107,4 +107,13 @@ final class RecommenderController extends Controller
 
         return $reasons;
     }
+
+    public function resetEvents(): RedirectResponse
+    {
+        UserEvent::where('account_id', (string) auth()->id())->delete();
+
+        return redirect()
+            ->route('recommendations')
+            ->with('status', 'Je interactiegegevens zijn gereset. Genereer opnieuw aanbevelingen.');
+    }
 }

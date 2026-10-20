@@ -24,11 +24,13 @@ final class RecommendedRecipeController extends Controller
 
         $recipe = Recipe::findOrFail($recipeId);
 
-        UserEvent::create([
-            'account_id' => (string) auth()->id(),
-            'recipe_id' => (string) $recipe->getKey(),
-            'type' => UserEvent::TYPE_LOOKED_AT,
-        ]);
+        UserEvent::updateOrCreate(
+            [
+                'account_id' => (string) auth()->id(),
+                'recipe_id' => (string) $recipe->getKey(),
+            ],
+            ['type' => UserEvent::TYPE_LOOKED_AT],
+        );
 
         $rawIngredients = $recipe->ingredients ?? [];
         $rawIngredients = is_array($rawIngredients) ? $rawIngredients : [];
@@ -75,11 +77,13 @@ final class RecommendedRecipeController extends Controller
             ->where('recipe_id', $recipeId)
             ->firstOrFail();
 
-        UserEvent::create([
-            'account_id' => (string) auth()->id(),
-            'recipe_id' => (string) $recommendation->recipe_id,
-            'type' => UserEvent::TYPE_IGNORED,
-        ]);
+        UserEvent::updateOrCreate(
+            [
+                'account_id' => (string) auth()->id(),
+                'recipe_id' => (string) $recommendation->recipe_id,
+            ],
+            ['type' => UserEvent::TYPE_IGNORED],
+        );
 
         $recommendation->delete();
 

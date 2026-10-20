@@ -39,6 +39,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/recommendations/recipes/{recipeId}/ignore', [RecommendedRecipeController::class, 'ignore'])
         ->name('recommendations.recipe.ignore');
 
+    Route::delete('/recommendations/events', [RecommenderController::class, 'resetEvents'])
+        ->name('recommendations.events.reset');
+
     Route::view('/scan', 'scan')->name('scan');
     Route::get('/scan/history', [ScanHistoryController::class, 'index'])->name('scan.history');
     Route::get('/scan/history/{id}', [ScanHistoryController::class, 'show'])->name('scan.history.show');

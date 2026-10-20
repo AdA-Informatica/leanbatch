@@ -75,7 +75,7 @@ final class RecipeTasteProfileService
 
         foreach (
             UserEvent::where('account_id', $accountId)
-                ->orderBy('created_at')
+                ->orderBy('updated_at')
                 ->get(['recipe_id', 'type']) as $event
         ) {
             $latestByRecipe[(string) $event->recipe_id] = (string) $event->type;
