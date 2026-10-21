@@ -4,15 +4,17 @@ namespace App\Services;
 
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use JsonException;
 
-final class RecommendationService
+final readonly class RecommendationService
 {
     public function __construct(
-        private readonly RecipeRecommenderService $recipeRecommenderService,
+        private RecipeRecommenderService $recipeRecommenderService,
     ) {}
 
     /**
      * Traint het model op alle recepten. Geeft het aantal recepten terug (0 = niets getraind).
+     * @throws JsonException
      */
     public function train(): int
     {
@@ -57,6 +59,9 @@ final class RecommendationService
                 'recipe_id' => $result['recipe_id'],
                 'score' => $result['score'],
                 'type' => $result['type'],
+                'model_version' => $result['model_version'],
+                'matching_ingredients' => $result['matching_ingredients'],
+                'matching_tags' => $result['matching_tags'],
                 'calculated_at' => now(),
             ]);
         }
