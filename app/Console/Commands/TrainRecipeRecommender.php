@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Services\RecommendationService;
 use Illuminate\Console\Command;
+use JsonException;
 
 final class TrainRecipeRecommender extends Command
 {
@@ -12,6 +13,9 @@ final class TrainRecipeRecommender extends Command
 
     protected $description = 'Train het recepten-model op alle recepten in de database';
 
+    /**
+     * @throws JsonException
+     */
     public function handle(RecommendationService $recommendationService): int
     {
         $count = $recommendationService->train();

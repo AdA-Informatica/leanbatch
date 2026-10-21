@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mapper\RecipeMapper;
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use App\Models\UserEvent;
 use App\Services\RecommendationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -105,5 +106,14 @@ final class RecommenderController extends Controller
         }
 
         return $reasons;
+    }
+
+    public function resetEvents(): RedirectResponse
+    {
+        UserEvent::where('account_id', (string) auth()->id())->delete();
+
+        return redirect()
+            ->route('recommendations')
+            ->with('status', 'Je interactiegegevens zijn gereset. Genereer opnieuw aanbevelingen.');
     }
 }
