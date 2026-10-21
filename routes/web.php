@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\Ingredient\IngredientDetailsController;
 use App\Http\Controllers\RecommenderController;
+use App\Http\Controllers\RecommendedRecipeController;
 use App\Http\Controllers\ScanHistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\Authentication\ChangePasswordController;
 use App\Http\Controllers\Authentication\EditProfileController;
 use App\Http\Controllers\Authentication\LoginController;
@@ -29,8 +31,20 @@ Route::middleware('auth')->group(function () {
     Route::get('/recipes/{recipe}/edit', [RecipeController::class, 'edit'])->name('recipes.edit');
     Route::view('/recipes/create', 'recipes.create')->name('recipes.create');
 
+    Route::get('/tags', [TagController::class, 'index'])->name('tags');
+    Route::resource('tags', TagController::class)->only(['store', 'update', 'destroy']);
+
     Route::get('/recommendations', [RecommenderController::class, 'show'])->name('recommendations');
     Route::post('/recommendations/refresh', [RecommenderController::class, 'refresh'])->name('recommendations.refresh');
+
+    Route::get('/recommendations/recipes/{recipeId}', [RecommendedRecipeController::class, 'show'])
+        ->name('recommendations.recipe');
+
+    Route::post('/recommendations/recipes/{recipeId}/ignore', [RecommendedRecipeController::class, 'ignore'])
+        ->name('recommendations.recipe.ignore');
+
+    Route::delete('/recommendations/events', [RecommenderController::class, 'resetEvents'])
+        ->name('recommendations.events.reset');
 
     Route::view('/scan', 'scan')->name('scan');
     Route::get('/scan/history', [ScanHistoryController::class, 'index'])->name('scan.history');

@@ -3,10 +3,9 @@
 namespace App\Livewire;
 
 use App\Models\Recipe;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
+use App\Models\Tag;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -15,13 +14,11 @@ class RecipeForm extends Component
 {
     private const string SESSION_KEY = 'recipe_basket';
 
-    private const string TAGS_FILE = 'seeders/generated/recipe-tags.json';
-
     // Bewaart in edit, welk recept bewerkt wordt en de ingevulde velden.
     private const string EDIT_KEY = 'recipe_edit';
 
     // Gebruik dezelfde dieet-labels als de Python-recommender.
-    private const array DIETS = [
+    public const array DIETS = [
         'vegan',
         'vegetarisch',
         'vis',
@@ -42,12 +39,9 @@ class RecipeForm extends Component
 
     public array $lines = [];
 
-    /**
-     * @throws FileNotFoundException
-     */
     public function mount(?string $recipeId = null, bool $resume = false): void
     {
-        // Laad de vaste tags uit het JSON-bestand zodat gebruikers dezelfde labels kiezen.
+        // Laad de tags uit de database zodat gebruikers dezelfde labels kiezen.
         $this->availableTags = $this->availableTagOptions();
 
         if ($recipeId !== null) {
@@ -72,9 +66,6 @@ class RecipeForm extends Component
         }
     }
 
-    /**
-     * @throws FileNotFoundException
-     */
     protected function rules(): array
     {
         return [
@@ -316,22 +307,13 @@ class RecipeForm extends Component
         ]);
     }
 
-    /**
-     * @throws FileNotFoundException
-     */
     private function availableTagOptions(): array
     {
-        // Laad de vaste tags uit het JSON-bestand.
-        return collect(File::json(database_path(self::TAGS_FILE)))
-            ->map(fn ($tag) => is_string($tag)
-                ? mb_strtolower(trim($tag))
-                : null
-            )
-            ->filter(fn ($tag) =>
-                $tag !== null
-                && $tag !== ''
-                && !in_array($tag, self::DIETS, true)
-            )
+        // Laad de tags uit de database.
+        return Tag::query()
+            ->pluck('name')
+            ->map(fn ($tag) => mb_strtolower(trim((string) $tag)))
+            ->filter(fn ($tag) => $tag !== '' && !in_array($tag, self::DIETS, true))
             ->unique()
             ->sort()
             ->values()
