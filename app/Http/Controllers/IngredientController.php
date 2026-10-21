@@ -25,12 +25,24 @@ class IngredientController extends Controller
         IngredientMapper $mapper
     ) {
         $query = trim($request->string('search')->toString());
+        $novaGroup = $request->integer('nova_group');
+        $filters = [
+            'brand' => trim($request->string('brand')->toString()),
+            'nova_group' => in_array($novaGroup, [1, 2, 3, 4], true) ? $novaGroup : null,
+            'has_image' => $request->boolean('has_image'),
+        ];
 
         if ($query === '') {
-            return $this->render(collect(), $query, 'Zoek een ingrediënt op in het zoekveld');
+            return $this->render(
+                collect(),
+                $query,
+                'Zoek een ingrediënt op in het zoekveld',
+                HttpStatus::HTTP_OK,
+                $filters
+            );
         }
 
-        $cacheKey = $this->cacheKey($query);
+        $cacheKey = $this->cacheKey($query, $filters);
         $products = Cache::get($cacheKey);
 
         if ($products === null) {
@@ -39,34 +51,44 @@ class IngredientController extends Controller
                     collect(),
                     $query,
                     'Wacht even voordat je opnieuw zoekt',
-                    HttpStatus::HTTP_TOO_MANY_REQUESTS
+                    HttpStatus::HTTP_TOO_MANY_REQUESTS,
+                    $filters
                 );
             }
 
-            $products = $this->fetchProducts($openFoodFacts, $query, $cacheKey);
+            $products = $this->fetchProducts($openFoodFacts, $query, $filters, $cacheKey);
         }
 
         return $this->render(
             $mapper->mapMany($products),
             $query,
-            sprintf('Resultaten voor "%s"', $query)
+            sprintf('Resultaten voor "%s"', $query),
+            HttpStatus::HTTP_OK,
+            $filters
         );
     }
 
-    private function render(Collection $ingredients, string $query, string $heading, int $status = HttpStatus::HTTP_OK): Response
+    private function render(
+        Collection $ingredients,
+        string $query,
+        string $heading,
+        int $status = HttpStatus::HTTP_OK,
+        array $filters = []
+    ): Response
     {
         return response()->view('ingredients', [
             'ingredients' => $ingredients,
             'query' => $query,
             'heading' => $heading,
+            'filters' => $filters,
             'throttled' => $status === HttpStatus::HTTP_TOO_MANY_REQUESTS,
             'cacheHours' => self::CACHE_HOURS,
         ], $status);
     }
 
-    private function cacheKey(string $query): string
+    private function cacheKey(string $query, array $filters): string
     {
-        return 'off_search_' . md5(mb_strtolower($query));
+        return 'off_search_' . md5(mb_strtolower($query) . '|' . serialize($filters));
     }
 
     private function isThrottled(): bool
@@ -79,9 +101,14 @@ class IngredientController extends Controller
         );
     }
 
-    private function fetchProducts(OpenFoodFactsService $openFoodFacts, string $query, string $cacheKey): array
+    private function fetchProducts(
+        OpenFoodFactsService $openFoodFacts,
+        string $query,
+        array $filters,
+        string $cacheKey
+    ): array
     {
-        $products = $openFoodFacts->search($query, self::RESULT_LIMIT);
+        $products = $openFoodFacts->search($query, self::RESULT_LIMIT, $filters);
 
         if ($products !== []) {
             Cache::put($cacheKey, $products, now()->addHours(self::CACHE_HOURS));
