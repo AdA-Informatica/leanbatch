@@ -1,3 +1,5 @@
+import { Html5Qrcode } from 'html5-qrcode';
+
 document.addEventListener('DOMContentLoaded', () => {
     let scanner = null;
     let scannerActive = false;
@@ -6,6 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startBtn = document.getElementById('startBtn');
     const stopBtn = document.getElementById('stopBtn');
+
+    if (!startBtn || !stopBtn) {
+        return;
+    }
 
     async function startScanner() {
         if (scannerActive || scanner || isStopping) {
@@ -23,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 {
                     fps: 10,
                     qrbox: { width: 250, height: 150 },
-                    aspectRatio: 1.5
+                    aspectRatio: 1.5,
                 },
                 async (barcode) => {
                     if (!scannerActive || barcodeRead) {
@@ -31,11 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                     barcodeRead = true;
-
                     await stopScanner();
 
                     window.location.replace(
-                        '/ingredients/details/' + encodeURIComponent(barcode) + '?scan=1'
+                        '/ingredients/details/' +
+                            encodeURIComponent(barcode) +
+                            '?scan=1'
                     );
                 },
                 () => {}
@@ -68,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         isStopping = true;
-
         const activeScanner = scanner;
         scanner = null;
         scannerActive = false;

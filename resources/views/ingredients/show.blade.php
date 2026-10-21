@@ -263,27 +263,5 @@
     </div>
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const toggle = document.getElementById('alternativeToggle');
-        const content = document.getElementById('alternativeContent');
-        const chevron = document.getElementById('alternativeChevron');
-
-        if (!toggle || !content || !chevron) {
-            return;
-        }
-
-        toggle.addEventListener('click', function () {
-            const expanded = toggle.getAttribute('aria-expanded') === 'true';
-
-            toggle.setAttribute('aria-expanded', String(!expanded));
-            content.hidden = expanded;
-            chevron.classList.toggle('rotate-180', !expanded);
-        });
-    });
-</script>
-
-
-
     </main>
 @endsection

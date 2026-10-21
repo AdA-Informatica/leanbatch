@@ -184,7 +184,5 @@
 </div>
 @endsection
 
-{{-- Scannerbibliotheek en eigen JavaScript --}}
-<script src="https://unpkg.com/html5-qrcode"></script>
-@vite('resources/js/scanner.js')
+
 
