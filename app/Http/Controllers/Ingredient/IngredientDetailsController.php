@@ -19,19 +19,33 @@ final class IngredientDetailsController extends Controller
         private readonly OpenFoodFactsProductService $openFoodFactsProductService,
         private readonly OpenFoodFactsService $openFoodFacts,
         private readonly NutritionPredictionService $nutritionPredictionService,
+        private readonly OpenFoodFactsService $openFoodFactsService,
         private readonly IngredientMapper $ingredientMapper,
     ) {}
 
     public function __invoke(Request $request, string $id): View
     {
-        $product = $this->openFoodFactsProductService->findByProductCode($id);
+
+        $product = $this->openFoodFactsProductService
+            ->findByProductCode($id);
+
 
         if ($product->isEmpty()) {
             return view('ingredients.show', [
                 'product' => null,
+                'nutrition' => [],
+                'alternative' => null,
             ]);
         }
 
+
+        $nutrition = $this->nutritionPredictionService->complete(
+            $product->all()
+        );
+
+
+        $alternative = $this->openFoodFactsService
+            ->findLowerCalorieAlternative($product->all());
         if ($request->boolean('scan')) {
             $this->storeScan($id, $product->all());
         }
@@ -41,6 +55,7 @@ final class IngredientDetailsController extends Controller
         return view('ingredients.show', [
             'product' => $product,
             'nutrition' => $nutrition,
+            'alternative' => $alternative,
         ]);
     }
 

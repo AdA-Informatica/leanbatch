@@ -5,11 +5,15 @@ namespace App\Jobs;
 use App\Models\Account;
 use App\Services\RecommendationService;
 use Illuminate\Foundation\Bus\Dispatchable;
+use JsonException;
 
 final class TrainRecommender
 {
     use Dispatchable;
 
+    /**
+     * @throws JsonException
+     */
     public function handle(RecommendationService $recommendations): void
     {
         if ($recommendations->train() === 0) {

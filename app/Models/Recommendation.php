@@ -16,6 +16,9 @@ class Recommendation extends Model
     protected $fillable = [
         'account_id',
         'recipe_id',
+        'model_version',
+        'matching_ingredients',
+        'matching_tags',
         'score',
         'type',
         'calculated_at',
@@ -26,6 +29,8 @@ class Recommendation extends Model
         return [
             'score' => 'float',
             'calculated_at' => 'datetime',
+            'matching_ingredients' => 'integer',
+            'matching_tags' => 'integer',
         ];
     }
 

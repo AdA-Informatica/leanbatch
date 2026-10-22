@@ -5,32 +5,82 @@
 @section('content')
     <main class="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
 
-        {{-- Paginaheader en knop om aanbevelingen te geven. --}}
-        <header class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-                <p class="text-sm font-semibold tracking-wide text-green-700">
-                    Persoonlijke maaltijdinspiratie
-                </p>
-                <h1 class="mt-1 text-3xl font-bold text-gray-900">
-                    Aanbevelingen voor jou
-                </h1>
-                <p class="mt-2 text-gray-600">
-                    Recepten geselecteerd op basis van overeenkomsten met jouw recepten.
-                </p>
+        {{-- Paginaheader met aanbevelingsknoppen. --}}
+        <header>
+            <h1 class="text-3xl font-bold text-gray-900">
+                Aanbevolen recepten voor jou
+            </h1>
+
+            <div class="mt-2 max-w-2xl space-y-1 text-gray-600">
+                <p>Gekozen op basis van overeenkomsten met jouw recepten.</p>
+                <p>Er is een kans dat er een recept bij staat dat je misschien niet lekker vindt.</p>
             </div>
 
-            <form action="{{ route('recommendations.refresh') }}" method="POST">
-                @csrf
-                <button
-                    type="submit"
-                    class="cursor-pointer rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800"
-                >
-                    Aanbevelingen geven
-                </button>
-            </form>
+            <div
+                class="relative mt-5 w-full"
+                x-data="{ open: false }"
+                @keydown.escape="open = false"
+                @click.outside="open = false">
+                <div class="flex flex-wrap items-center gap-3">
+                    <form action="{{ route('recommendations.refresh') }}" method="POST">
+                        @csrf
+
+                        <button
+                            type="submit"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-green-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2">
+                            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L9 13.6V4a1 1 0 0 1 1-1Z" clip-rule="evenodd" />
+                            </svg>
+                            Aanbevelingen geven
+                        </button>
+                    </form>
+
+                    <form
+                        action="{{ route('recommendations.events.reset') }}"
+                        method="POST"
+                        onsubmit="return confirm('Weet je zeker dat je je interactiegegevens wilt resetten?')">
+                        @csrf
+                        @method('DELETE')
+
+                        <button
+                            type="submit"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-red-700 bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:border-red-800 hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M8 2.75A1.75 1.75 0 0 0 6.25 4.5v.25H4a.75.75 0 0 0 0 1.5h.75l.68 9.02A2.5 2.5 0 0 0 7.92 17.5h4.16a2.5 2.5 0 0 0 2.49-2.23l.68-9.02H16a.75.75 0 0 0 0-1.5h-2.25V4.5A1.75 1.75 0 0 0 12 2.75H8Zm4.25 2V4.5a.25.25 0 0 0-.25-.25H8a.25.25 0 0 0-.25.25v.25h4.5Zm-4 3a.75.75 0 0 1 .75.75v5a.75.75 0 0 1-1.5 0v-5a.75.75 0 0 1 .75-.75Zm3.5.75a.75.75 0 0 0-1.5 0v5a.75.75 0 0 0 1.5 0v-5Z" clip-rule="evenodd" />
+                            </svg>
+                            Reset interacties
+                        </button>
+                    </form>
+
+                    {{-- Het informatie-icoon staat direct rechts van de knoppen en opent de tooltip eronder. --}}
+                    <div
+                        class="inline-flex items-center sm:relative"
+                        @mouseenter="open = true"
+                        @mouseleave="open = false">
+                        <button
+                            type="button"
+                            class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-gray-400 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
+                            aria-label="Informatie over het geven van aanbevelingen"
+                            aria-describedby="refresh-tooltip"
+                            @click="open = !open"
+                            @focus="open = true">
+                            i
+                        </button>
+
+                        <div
+                            id="refresh-tooltip"
+                            role="tooltip"
+                            x-show="open"
+                            x-cloak
+                            class="absolute right-0 top-full z-10 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-700 shadow-lg sm:left-0 sm:right-auto">
+                            <p>Elke aanbeveling laat met een groene aanwijzing zien hoeveel overeenkomsten er zijn met je eigen recepten.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </header>
 
-        {{-- Toon feedback na het opslaan. --}}
+        {{-- Feedback na het opslaan. --}}
         @if (session('status'))
             <div class="rounded-xl border border-green-200 bg-green-50 p-4 text-green-800">
                 {{ session('status') }}
@@ -43,106 +93,30 @@
             </div>
         @endif
 
-        @if ($items->isEmpty())
-            <section class="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-                <h2 class="text-xl font-semibold text-gray-900">
+        @forelse ($sections as $section)
+            <section class="space-y-4">
+                @if ($section['heading'])
+                    <h2 class="text-xl font-bold text-gray-900">
+                        {{ $section['heading'] }}
+                    </h2>
+                @endif
+
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($section['recipes'] as $recipe)
+                        <x-recommendation-card :recipe="$recipe" />
+                    @endforeach
+                </div>
+            </section>
+        @empty
+            <section class="rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center">
+                <p class="text-lg font-semibold text-gray-900">
                     Nog geen aanbevelingen
-                </h2>
-                <p class="mt-2 text-gray-600">
-                    Maak eerst een recept of kies voorkeuren in je smaakprofiel, dan kunnen we aanbevelingen geven.
+                </p>
+                <p class="mx-auto mt-2 max-w-md text-gray-600">
+                    Maak eerst een recept dat je lekker vindt en klik daarna op "Aanbevelingen geven".
                 </p>
             </section>
-        @else
-            @php
-                $sections = [
-                    'aanbeveling' => 'Aanbevolen recepten',
-                    'suggestie' => 'Meer recepten om te proberen',
-                ];
-            @endphp
-
-            @foreach ($sections as $type => $heading)
-                @php
-                    $sectionItems = $items->where('type', $type);
-                @endphp
-
-                @if ($sectionItems->isNotEmpty())
-                    <section class="space-y-4">
-                        <div>
-                            <h2 class="text-2xl font-bold text-gray-900">
-                                {{ $heading }}
-                            </h2>
-
-                            <p class="mt-1 text-sm text-gray-500">
-                                De overeenkomst-score geeft aan hoeveel kenmerken het profiel en recept delen.
-                                Er is misschien een kans dat je het recept niet lekker vindt.
-                            </p>
-                        </div>
-
-                        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                            @foreach ($sectionItems as $item)
-                                @php
-                                    $recipe = $item['recipe'];
-                                    $ingredients = collect($recipe->ingredients ?? []);
-                                    $image = $ingredients->pluck('image')->filter()->first();
-                                    $ingredientNames = $ingredients
-                                        ->pluck('name')
-                                        ->filter()
-                                        ->take(4)
-                                        ->implode(', ');
-                                @endphp
-
-                                <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                                    @if ($image)
-                                        <img
-                                            src="{{ $image }}"
-                                            alt="{{ $recipe->title }}"
-                                            loading="lazy"
-                                            class="h-44 w-full object-cover"
-                                        >
-                                    @else
-                                        <div class="flex h-44 items-center justify-center bg-green-50 text-green-700">
-                                            Geen afbeelding beschikbaar
-                                        </div>
-                                    @endif
-
-                                    <div class="space-y-3 p-5">
-                                        <div class="flex items-start justify-between gap-3">
-                                            <h3 class="text-lg font-semibold text-gray-900">
-                                                {{ $recipe->title }}
-                                            </h3>
-
-                                            <span class="shrink-0 rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-800">
-                                                {{ number_format((float) ($item['score'] ?? 0), 1, ',', '.') }}%
-                                            </span>
-                                        </div>
-
-                                        <p class="text-sm text-gray-600">
-                                            {{ $ingredients->count() }} ingrediënten
-                                        </p>
-
-                                        @if ($ingredientNames !== '')
-                                            <p class="text-sm leading-6 text-gray-500">
-                                                {{ $ingredientNames }}
-                                            </p>
-                                        @endif
-
-                                        @if (!empty($recipe->tags))
-                                            <div class="flex flex-wrap gap-2">
-                                                @foreach (array_slice($recipe->tags, 0, 3) as $tag)
-                                                    <span class="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-700">
-                                                        {{ $tag }}
-                                                    </span>
-                                                @endforeach
-                                            </div>
-                                        @endif
-                                    </div>
-                                </section>
-                            @endforeach
-                        </div>
-                    </section>
-                @endif
-            @endforeach
-        @endif
+        @endforelse
 
     </main>
 @endsection
