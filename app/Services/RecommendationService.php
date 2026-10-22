@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use App\Services\Recommendation\RecipeModelService;
 use JsonException;
 use RuntimeException;
 
@@ -11,7 +12,7 @@ use RuntimeException;
 final readonly class RecommendationService
 {
     public function __construct(
-        private RecipeRecommenderService $recipeRecommenderService,
+        private RecipeModelService $recipeModelService,
     ) {}
 
     /**
@@ -33,7 +34,7 @@ final readonly class RecommendationService
             return 0;
         }
 
-        $this->recipeRecommenderService->fit($recipes);
+        $this->recipeModelService->fit($recipes);
 
         return count($recipes);
     }
@@ -42,7 +43,8 @@ final readonly class RecommendationService
      * Berekent nieuwe aanbevelingen en vervangt de opgeslagen aanbevelingen.
      * Geeft het aantal opgeslagen resultaten terug (0 = niets gewijzigd).
      *
-     * @param  array<string, mixed>|null  $tasteProfile
+     * @param array<string, mixed>|null $tasteProfile
+     * @throws JsonException
      */
     public function refresh(string $accountId, ?array $tasteProfile): int
     {
@@ -78,14 +80,14 @@ final readonly class RecommendationService
     private function recommend(string $accountId, ?array $tasteProfile): array
     {
         try {
-            return $this->recipeRecommenderService->recommend($accountId, 5, 5, $tasteProfile);
+            return $this->recipeModelService->recommend($accountId, 5, 5, $tasteProfile);
         } catch (RuntimeException) {
             // Model nog niet getraind: train het en probeer het opnieuw.
             if ($this->train() === 0) {
                 return [];
             }
 
-            return $this->recipeRecommenderService->recommend($accountId, 5, 5, $tasteProfile);
+            return $this->recipeModelService->recommend($accountId, 5, 5, $tasteProfile);
         }
     }
 }
