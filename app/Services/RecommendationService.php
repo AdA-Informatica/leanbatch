@@ -63,6 +63,9 @@ final readonly class RecommendationService
                 'recipe_id' => $result['recipe_id'],
                 'score' => $result['score'],
                 'type' => $result['type'],
+                'model_version' => $result['model_version'],
+                'matching_ingredients' => $result['matching_ingredients'],
+                'matching_tags' => $result['matching_tags'],
                 'calculated_at' => now(),
             ]);
         }
