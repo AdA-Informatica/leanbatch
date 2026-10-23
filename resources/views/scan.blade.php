@@ -5,7 +5,7 @@
 @section('content')
 <div class="mx-auto max-w-2xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
 
-    <section class="relative overflow-hidden rounded-3xl border border-green-100 bg-gradient-to-br from-green-50 via-white to-emerald-50 px-6 py-6 sm:px-8">
+    <section class="relative overflow-hidden rounded-3xl border border-green-100 bg-linear-to-br from-green-50 via-white to-emerald-50 px-6 py-6 sm:px-8">
         <div class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-green-200/40 blur-2xl"></div>
         <div class="pointer-events-none absolute -bottom-12 left-10 h-28 w-28 rounded-full bg-emerald-200/30 blur-2xl"></div>
 
@@ -16,12 +16,12 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-semibold tracking-wide text-green-700">LEANBATCH · SCANNER</p>
+                <p class="text-xs font-semibold tracking-wide text-green-700">LEANBATCH - SCANNER</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                     Scan je product
                 </h1>
                 <p class="mt-2 max-w-md text-sm leading-6 text-gray-600">
-                    Eiwit, calorieën en een slimmer alternatief — met één barcode.
+                    Eiwit, calorieën en een slimmer alternatief met één barcode!
                 </p>
             </div>
         </div>
@@ -58,7 +58,7 @@
 
         <div class="p-4 sm:p-5">
             <div class="overflow-hidden rounded-2xl bg-gray-950 p-1.5 ring-1 ring-gray-900/10">
-                <div id="reader" class="min-h-[300px] w-full overflow-hidden rounded-xl bg-gray-900 sm:min-h-[320px]"></div>
+                <div id="reader" class="min-h-75 w-full overflow-hidden rounded-xl bg-gray-900 sm:min-h-80"></div>
             </div>
 
             <div class="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -88,58 +88,5 @@
         <p id="substatus" class="mt-1 text-sm text-gray-500">Klik op Start om de camera te openen.</p>
         <p id="productMessage" role="status" aria-live="polite" class="mt-1 text-sm text-gray-500"></p>
     </div>
-
-    <section id="result" class="hidden">
-        <div class="overflow-hidden rounded-3xl border border-green-100 bg-white shadow-sm">
-            <div class="border-b border-green-50 bg-gradient-to-r from-green-50 to-emerald-50/50 px-5 py-4">
-                <p class="text-xs font-semibold uppercase tracking-wide text-green-700">Resultaat</p>
-                <div class="mt-3 flex items-center gap-4">
-                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-gray-100">
-                        <img id="productImage" src="" alt="" class="hidden max-h-full max-w-full rounded-lg object-contain">
-                    </div>
-                    <div class="min-w-0">
-                        <h2 id="productName" class="text-lg font-bold text-gray-900">Productnaam</h2>
-                        <p id="productBrand" class="mt-0.5 text-sm text-gray-500"></p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="space-y-4 p-5">
-                <div class="rounded-xl bg-gray-50 px-4 py-3">
-                    <p class="text-xs text-gray-500">Barcode</p>
-                    <p id="productBarcode" class="mt-0.5 break-all font-mono text-sm font-medium text-gray-800"></p>
-                </div>
-
-                <div class="grid gap-3 sm:grid-cols-2">
-                    <div class="rounded-2xl border border-green-100 bg-green-50 p-4">
-                        <p class="text-xs font-medium text-gray-600">Eiwit per 100 g</p>
-                        <p class="mt-1 text-2xl font-bold text-green-800"><span id="protein100g">—</span></p>
-                    </div>
-                    <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4">
-                        <p class="text-xs font-medium text-gray-600">Eiwit per portie</p>
-                        <p class="mt-1 text-2xl font-bold text-gray-900"><span id="proteinServing">—</span></p>
-                        <p id="servingSize" class="mt-1 text-xs text-gray-500"></p>
-                    </div>
-                    <div class="rounded-2xl border border-orange-100 bg-orange-50 p-4 sm:col-span-2">
-                        <p class="text-xs font-medium text-gray-600">Calorieën per 100 g/ml</p>
-                        <p class="mt-1 text-2xl font-bold text-orange-800"><span id="calories100g">—</span></p>
-                    </div>
-                </div>
-
-                <div id="alternative" class="hidden rounded-2xl border border-blue-100 bg-blue-50 p-4">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-blue-700">Lichter alternatief</p>
-                    <div class="mt-3 flex items-center gap-3">
-                        <img id="alternativeImage" src="" alt="" class="hidden h-14 w-14 rounded-xl object-contain bg-white">
-                        <div class="min-w-0">
-                            <p id="alternativeName" class="font-semibold text-gray-900"></p>
-                            <p id="alternativeBrand" class="text-sm text-gray-500"></p>
-                            <p class="mt-1 text-sm text-gray-600">
-                                <strong id="alternativeCalories" class="text-gray-900"></strong>
-                            </p>
-                            <p id="alternativeDifference" class="mt-1 text-sm font-semibold text-green-700"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <p id="noAlternative" class="hidden rounded-xl bg-gray-50 p-3 text-sm text-gray-500">
-                    Geen vergelijkbaar
+</div>
+@endsection
