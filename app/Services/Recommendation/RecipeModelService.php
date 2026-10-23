@@ -12,7 +12,7 @@ use JsonException;
 final class RecipeModelService
 {
     private const string MODEL_VERSION = 'v2';
-    private const int MIN_SUGGESTION_SCORE = 20;
+    private const float MIN_SUGGESTION_SCORE = 0.04;
 
     public function __construct(
         private readonly RecipeFeatureService      $features,
@@ -101,8 +101,7 @@ final class RecipeModelService
         $scoreById = [];
 
         foreach ($labels as $n => $id) {
-            $similarity = min(1.0, max(0.0, 1 - $distances[$n]));
-            $scoreById[(string) $id] = sqrt($similarity) * 100;
+            $scoreById[(string) $id] = min(1.0, max(0.0, 1 - $distances[$n]));
         }
 
         $scores = [];
@@ -153,7 +152,7 @@ final class RecipeModelService
 
             $results[] = [
                 'recipe_id' => $recipes[$i]['id'],
-                'score' => round($scores[$i], 2),
+                'score' => round($scores[$i], 4),
                 'type' => $type,
                 'model_version' => self::MODEL_VERSION,
                 'matching_ingredients' => $matches['ingredients'],
