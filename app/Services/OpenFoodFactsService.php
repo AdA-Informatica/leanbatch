@@ -30,24 +30,45 @@ class OpenFoodFactsService
             ')';
     }
 
-    public function search(string $query, int $pageSize = 1): array
+    public function search(string $query, int $pageSize = 1, array $filters = []): array
     {
         sleep(self::SEARCH_DELAY_SECONDS);
 
         try {
+            $searchQuery = $query . ' AND countries_tags:"en:netherlands"';
+
+            if (!empty($filters['brand'])) {
+                $searchQuery .= ' AND brands:"' . $this->escapeSearchValue($filters['brand']) . '"';
+            }
+
+            if (!empty($filters['nova_group'])) {
+                $searchQuery .= ' AND nova_group:' . (int) $filters['nova_group'];
+            }
+
             $response = Http::withUserAgent($this->userAgent)
                 ->connectTimeout(self::SEARCH_DELAY_SECONDS)
                 ->retry(2, 500)
                 ->get($this->baseUrl . '/search', [
-                    'q' => $query . ' AND countries_tags:"en:netherlands"',
+                    'q' => $searchQuery,
                     'langs' => 'nl,en',
-                    'page_size' => $pageSize,
+                    'page_size' => !empty($filters['has_image'])
+                        ? max($pageSize * 8, 100)
+                        : $pageSize,
                     'fields' => 'code,product_name,brands,categories,nova_group,nutriments,image_front_small_url',
                 ]);
 
             $response->throw();
 
-            return $response->json('hits', []);
+            $hits = $response->json('hits', []);
+
+            if (!empty($filters['has_image'])) {
+                $hits = array_values(array_filter(
+                    $hits,
+                    fn(array $product): bool => !empty($product['image_front_small_url'])
+                ));
+            }
+
+            return array_slice($hits, 0, $pageSize);
         } catch (ConnectionException | RequestException $e) {
             Log::error('Open Food Facts search failed', [
                 'query' => $query,
@@ -58,6 +79,16 @@ class OpenFoodFactsService
         }
     }
 
+    private function escapeSearchValue(string $value): string
+    {
+        return str_replace(['\\', '"'], ['\\\\', '\\"'], $value);
+    }
+
+    /**
+     * Zoek een vergelijkbaar product met minder calorieën.
+     *
+     * Geeft het beste gevonden alternatief terug, of null.
+     */
     public function findLowerCalorieAlternative(array $product): ?array
     {
         $barcode = $product['code'] ?? '';
