@@ -6,11 +6,13 @@ use App\Models\Recipe;
 use App\Models\Recommendation;
 use App\Services\Recommendation\RecipeModelService;
 use JsonException;
+use RuntimeException;
 
+// Readonly: de eigenschappen kunnen na het aanmaken niet meer veranderen.
 final readonly class RecommendationService
 {
     public function __construct(
-        private RecipeModelService $recipeRecommenderService,
+        private RecipeModelService $recipeModelService,
     ) {}
 
     /**
@@ -32,7 +34,7 @@ final readonly class RecommendationService
             return 0;
         }
 
-        $this->recipeRecommenderService->fit($recipes);
+        $this->recipeModelService->fit($recipes);
 
         return count($recipes);
     }
@@ -41,11 +43,12 @@ final readonly class RecommendationService
      * Berekent nieuwe aanbevelingen en vervangt de opgeslagen aanbevelingen.
      * Geeft het aantal opgeslagen resultaten terug (0 = niets gewijzigd).
      *
-     * @param  array<string, mixed>|null  $tasteProfile
+     * @param array<string, mixed>|null $tasteProfile
+     * @throws JsonException
      */
     public function refresh(string $accountId, ?array $tasteProfile): int
     {
-        $results = $this->recipeRecommenderService->recommend($accountId, 5, 5, $tasteProfile);
+        $results = $this->recommend($accountId, $tasteProfile);
 
         // Laat bestaande aanbevelingen staan als er niets gevonden is.
         if ($results === []) {
@@ -68,5 +71,26 @@ final readonly class RecommendationService
         }
 
         return count($results);
+    }
+
+    /**
+     * Haalt aanbevelingen op en traint het model eerst als het nog niet getraind is.
+     *
+     * @param array<string, mixed>|null $tasteProfile
+     * @return array<int, array<string, mixed>>
+     * @throws JsonException
+     */
+    private function recommend(string $accountId, ?array $tasteProfile): array
+    {
+        try {
+            return $this->recipeModelService->recommend($accountId, 5, 5, $tasteProfile);
+        } catch (RuntimeException) {
+            // Model nog niet getraind: train het en probeer het opnieuw.
+            if ($this->train() === 0) {
+                return [];
+            }
+
+            return $this->recipeModelService->recommend($accountId, 5, 5, $tasteProfile);
+        }
     }
 }
