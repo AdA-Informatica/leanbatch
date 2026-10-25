@@ -48,6 +48,9 @@
                 </span>
             @endif
         </div>
+        <div class="mt-3">
+            <x-prep-score :ingredient="$ingredient"/>
+        </div>
         <div class="mt-4 space-y-2 border-t border-gray-100 pt-3">
             <p class="text-sm font-semibold text-gray-900">
                 {{ $ingredient['kcal'] }} <span class="text-xs font-normal text-gray-500">kcal per 100g</span>
