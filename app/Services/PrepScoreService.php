@@ -2,7 +2,256 @@
 
 namespace App\Services;
 
-class PrepScoreService
-{
+use App\Contracts\TasteProfileProvider;
+use App\Models\Recipe;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
+final class PrepScoreService
+{
+    private const RELEVANCE = 30;
+    private const TASTE = 25;
+    private const INTERACTION = 20;
+    private const QUALITY = 15;
+    private const COMPLETENESS = 10;
+
+    private const DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
+
+    public function __construct(private readonly TasteProfileProvider $tasteProfiles) {}
+
+    private const MAXIMA = [
+        'Relevantie' => self::RELEVANCE,
+        'Smaakprofiel' => self::TASTE,
+        'Jouw recepten' => self::INTERACTION,
+        'Productkwaliteit' => self::QUALITY,
+        'Volledigheid' => self::COMPLETENESS,
+    ];
+
+    public function rank(
+        Collection $ingredients,
+        string $query,
+        string $accountId,
+        ?array $tasteProfile = null,
+    ): Collection {
+        $profile = $this->tasteProfiles->forAccount($accountId, $tasteProfile);
+        $usage = $this->ownIngredientUsage($accountId);
+
+        return $ingredients
+            ->map(function (array $item) use ($query, $profile, $usage) {
+                $parts = [
+                    'Relevantie' => $this->relevance($item, $query),
+                    'Smaakprofiel' => $this->taste($item, $profile),
+                    'Jouw recepten' => $this->interaction($item, $profile, $usage),
+                    'Productkwaliteit' => $this->quality($item),
+                    'Volledigheid' => $this->completeness($item),
+                ];
+
+                $item['prep_score'] = (int) round(array_sum(array_column($parts, 0)));
+                $item['prep_score_tone'] = $this->tone($item['prep_score']);
+                $item['prep_score_parts'] = $this->present($parts);
+
+                return $item;
+            })
+            ->sortByDesc('prep_score')
+            ->values();
+    }
+
+    private function relevance(array $item, string $query): array
+    {
+        $name = Str::lower($item['name']);
+        $q = Str::lower($query);
+
+        return match (true) {
+            $name === $q => [self::RELEVANCE, 'Naam komt exact overeen met je zoekterm'],
+            str_starts_with($name, $q) => [self::RELEVANCE * 0.85, 'Naam begint met je zoekterm'],
+            preg_match('/\b' . preg_quote($q, '/') . '/u', $name) === 1 => [self::RELEVANCE * 0.6, 'Zoekterm is een los woord in de naam'],
+            str_contains($name, $q) => [self::RELEVANCE * 0.4, 'Zoekterm komt voor in de naam'],
+            default => [self::RELEVANCE * 0.1, 'Alleen indirect gerelateerd'],
+        };
+    }
+
+    private function taste(array $item, array $profile): array
+    {
+        $diet = $profile['diet'];
+        $tagTerms = $this->tagTerms($profile['weights']);
+
+        if ($diet === null && $tagTerms === []) {
+            return [self::TASTE * 0.5, 'Geen smaakvoorkeuren ingesteld, neutrale score'];
+        }
+
+        $reasons = [];
+        $score = 0.5;
+
+        if ($diet !== null) {
+            $fit = $this->dietFit($item['analysis'] ?? [], $diet);
+
+            if ($fit === false) {
+                return [0, "Past niet bij je dieet ({$diet})"];
+            }
+
+            if ($fit === true) {
+                $score = 0.85;
+                $reasons[] = "past bij je dieet ({$diet})";
+            } else {
+                $reasons[] = 'dieet niet te bepalen uit productdata';
+            }
+        }
+
+        $haystack = Str::lower($item['name'] . ' ' . ($item['category'] ?? '') . ' ' . implode(' ', $item['labels'] ?? []));
+        $hits = array_filter($tagTerms, fn (string $t) => str_contains($haystack, $t));
+
+        if ($hits !== []) {
+            $score = min(1, $score + 0.15);
+            $reasons[] = 'raakt je voorkeur voor ' . implode(', ', array_slice($hits, 0, 2));
+        }
+
+        return [self::TASTE * $score, ucfirst(implode('; ', $reasons))];
+    }
+
+    private function dietFit(array $analysis, string $diet): ?bool
+    {
+        $limit = array_search($diet, self::DIETS, true);
+
+        if ($limit === 3) {
+            return true; // vlees: alles mag
+        }
+
+        $level = match (true) {
+            in_array('en:vegan', $analysis, true) => 0,
+            in_array('en:vegetarian', $analysis, true) => 1,
+            in_array('en:non-vegetarian', $analysis, true) => 2,
+            default => null,
+        };
+
+        if ($level === null) {
+            return null;
+        }
+
+        if ($level <= $limit) {
+            return true;
+        }
+
+        return $diet === 'vis' ? null : false;
+    }
+
+    private function interaction(array $item, array $profile, array $usage): array
+    {
+        $code = (string) $item['code'];
+        $weight = $profile['weights']["ingredient:{$code}"] ?? null;
+
+        if ($weight !== null) {
+            return [
+                self::INTERACTION * min(1, 0.6 + $weight * 0.4),
+                'Dit exacte product gebruik je vaak in je recepten',
+            ];
+        }
+
+        $used = $usage[Str::lower($item['name'])] ?? 0;
+
+        if ($used > 0) {
+            return [self::INTERACTION * 0.75, "Dit product zit in {$used} van je recepten"];
+        }
+
+        if ($profile['weights'] === [] && $usage === []) {
+            return [self::INTERACTION * 0.5, 'Nog geen receptgeschiedenis, neutrale score'];
+        }
+
+        return [self::INTERACTION * 0.4, 'Nog niet gebruikt in jouw recepten'];
+    }
+
+    private function quality(array $item): array
+    {
+        $nutri = ['a' => 1, 'b' => 0.8, 'c' => 0.55, 'd' => 0.3, 'e' => 0.1];
+        $nova = [1 => 1, 2 => 0.8, 3 => 0.4, 4 => 0.1];
+
+        $values = array_filter([
+            $nutri[$item['nutriscore'] ?? ''] ?? null,
+            $nova[(int) ($item['nova'] ?? 0)] ?? null,
+        ], fn ($v) => $v !== null);
+
+        if ($values === []) {
+            return [self::QUALITY * 0.4, 'Geen Nutri-Score of NOVA bekend'];
+        }
+
+        return [
+            self::QUALITY * (array_sum($values) / count($values)),
+            'Op basis van Nutri-Score en NOVA (minder bewerkt scoort hoger)',
+        ];
+    }
+
+    private function completeness(array $item): array
+    {
+        $filled = collect([
+            $item['image'],
+            $item['brand'],
+            $item['category'],
+            $item['kcal'] > 0 ? 1 : null,
+            $item['nutriscore'],
+        ])->filter()->count();
+
+        return [self::COMPLETENESS * $filled / 5, "{$filled}/5 productgegevens aanwezig"];
+    }
+
+    private function tagTerms(array $weights): array
+    {
+        $terms = [];
+
+        foreach (array_keys($weights) as $key) {
+            if (str_starts_with($key, 'tag:')) {
+                $tag = substr($key, 4);
+
+                if ($tag !== '' && ! in_array($tag, self::DIETS, true)) {
+                    $terms[] = $tag;
+                }
+            }
+        }
+
+        return $terms;
+    }
+
+    private function ownIngredientUsage(string $accountId): array
+    {
+        $usage = [];
+
+        Recipe::where('account_id', $accountId)->get(['ingredients'])->each(function (Recipe $recipe) use (&$usage) {
+            $names = [];
+
+            foreach ((array) ($recipe->ingredients ?? []) as $ingredient) {
+                if (is_array($ingredient) && ! empty($ingredient['name'])) {
+                    $names[Str::lower((string) $ingredient['name'])] = true;
+                }
+            }
+
+            foreach (array_keys($names) as $name) {
+                $usage[$name] = ($usage[$name] ?? 0) + 1;
+            }
+        });
+
+        return $usage;
+    }
+
+    private function present(array $parts): array
+    {
+        return array_map(function (string $label, array $part): array {
+            [$points, $reason] = $part;
+            $max = self::MAXIMA[$label];
+
+            return [
+                'label' => $label,
+                'points' => rtrim(rtrim(number_format($points, 1, ',', ''), '0'), ','),
+                'max' => $max,
+                'percent' => (int) round($points / $max * 100),
+                'reason' => $reason,
+            ];
+        }, array_keys($parts), $parts);
+    }
+
+    private function tone(int $score): string
+    {
+        return match (true) {
+            $score >= 75 => 'bg-green-100 text-green-800',
+            $score >= 50 => 'bg-yellow-100 text-yellow-800',
+            default => 'bg-gray-100 text-gray-700',
+        };
+    }
 }
