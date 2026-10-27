@@ -14,6 +14,7 @@ use App\Http\Controllers\Authentication\EditProfileController;
 use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\Authentication\LogoutController;
 use App\Http\Controllers\Authentication\RegisterController;
+use App\Http\Controllers\WeekMenuController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/home');
@@ -50,7 +51,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/scan/history', [ScanHistoryController::class, 'index'])->name('scan.history');
     Route::get('/scan/history/{id}', [ScanHistoryController::class, 'show'])->name('scan.history.show');
 
-    Route::view('/weekly-menu', 'weekly_menu')->name('weekly-menu');
+    Route::get('/weekly-menu', [WeekMenuController::class, 'index'])->name('weekly-menu');
+    Route::post('/weekly-menu/meals', [WeekMenuController::class, 'addMeal'])->name('weekly-menu.meals.add');
+    Route::post('/weekly-menu/meals/portions', [WeekMenuController::class, 'updatePortions'])->name('weekly-menu.meals.portions');
+    Route::post('/weekly-menu/meals/remove', [WeekMenuController::class, 'removeMeal'])->name('weekly-menu.meals.remove');
+    Route::post('/weekly-menu/clear', [WeekMenuController::class, 'clear'])->name('weekly-menu.clear');
 
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::get('/profile/edit', [EditProfileController::class, 'show'])->name('profile.edit');
