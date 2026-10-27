@@ -68,6 +68,7 @@ class WeekMenuController extends Controller
         ]);
     }
 
+
     public function addMeal(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -80,8 +81,18 @@ class WeekMenuController extends Controller
         $menu = $this->menuFor($user);
         $days = $this->normalizedDays($menu->days);
 
+        $dayKey = (int) $validated['day_key'];
+
+        if ($this->dayPortions($days, $dayKey) >= 15) {
+            return back()->with('error', 'Je kunt maximaal 15 porties per dag inplannen.');
+        }
+
+        if ($this->totalPortions($days) >= 150) {
+            return back()->with('error', 'Je hebt het maximum van 150 porties per week bereikt.');
+        }
+
         foreach ($days as &$day) {
-            if ((int) $day['key'] === (int) $validated['day_key']) {
+            if ((int) $day['key'] === $dayKey) {
                 $day['meals'][] = [
                     'recipe_id' => (string) $recipe->getKey(),
                     'title' => $recipe->title,
@@ -98,6 +109,8 @@ class WeekMenuController extends Controller
         return back();
     }
 
+
+
     public function updatePortions(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -109,27 +122,42 @@ class WeekMenuController extends Controller
         $menu = $this->menuFor(auth()->user());
         $days = $this->normalizedDays($menu->days);
 
-        foreach ($days as &$day) {
-            if ((int) $day['key'] !== (int) $validated['day_key']) {
-                continue;
-            }
+        $dayKey = (int) $validated['day_key'];
+        $index = (int) $validated['meal_index'];
+        $delta = (int) $validated['delta'];
 
-            $index = $validated['meal_index'];
-            if (!isset($day['meals'][$index])) {
+        $targetDay = null;
+
+        foreach ($days as $dayIndex => $day) {
+            if ((int) $day['key'] === $dayKey) {
+                $targetDay = $dayIndex;
                 break;
             }
-
-            $portions = (int) $day['meals'][$index]['portions'] + $validated['delta'];
-            $day['meals'][$index]['portions'] = max(1, $portions);
-            break;
         }
-        unset($day);
+
+        if ($targetDay === null || !isset($days[$targetDay]['meals'][$index])) {
+            return back();
+        }
+
+        if ($delta === 1) {
+            if ($this->dayPortions($days, $dayKey) >= 15) {
+                return back()->with('error', 'Je kunt maximaal 15 porties per dag inplannen.');
+            }
+
+            if ($this->totalPortions($days) >= 150) {
+                return back()->with('error', 'Je hebt het maximum van 150 porties per week bereikt.');
+            }
+        }
+
+        $portions = (int) $days[$targetDay]['meals'][$index]['portions'];
+        $days[$targetDay]['meals'][$index]['portions'] = max(1, $portions + $delta);
 
         $menu->days = $days;
         $menu->save();
 
         return back();
     }
+
 
     public function removeMeal(Request $request): RedirectResponse
     {
@@ -198,5 +226,23 @@ class WeekMenuController extends Controller
             })
             ->values()
             ->all();
+    }
+
+    private function dayPortions(array $days, int $dayKey): int
+    {
+        foreach ($days as $day) {
+            if ((int) $day['key'] === $dayKey) {
+                return collect($day['meals'])
+                    ->sum(fn(array $meal) => max(0, (int) ($meal['portions'] ?? 0)));
+            }
+        }
+
+        return 0;
+    }
+
+    private function totalPortions(array $days): int
+    {
+        return collect($days)
+            ->sum(fn(array $day) => $this->dayPortions($days, (int) $day['key']));
     }
 }
