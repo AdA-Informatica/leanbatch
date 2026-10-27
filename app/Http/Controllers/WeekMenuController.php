@@ -83,12 +83,12 @@ class WeekMenuController extends Controller
 
         $dayKey = (int) $validated['day_key'];
 
-        if ($this->dayPortions($days, $dayKey) >= 15) {
-            return back()->with('error', 'Je kunt maximaal 15 porties per dag inplannen.');
+        if ($this->totalPortions($days) >= 105) {
+            return back()->with('error', 'Je hebt het maximum van 105 porties per week bereikt.');
         }
 
-        if ($this->totalPortions($days) >= 150) {
-            return back()->with('error', 'Je hebt het maximum van 150 porties per week bereikt.');
+        if ($this->dayPortions($days, $dayKey) >= 15) {
+            return back()->with('error', 'Je kunt maximaal 15 porties per dag inplannen.');
         }
 
         foreach ($days as &$day) {
@@ -140,12 +140,12 @@ class WeekMenuController extends Controller
         }
 
         if ($delta === 1) {
-            if ($this->dayPortions($days, $dayKey) >= 15) {
-                return back()->with('error', 'Je kunt maximaal 15 porties per dag inplannen.');
+            if ($this->totalPortions($days) >= 105) {
+                return back()->with('error', 'Je hebt het maximum van 105 porties per week bereikt.');
             }
 
-            if ($this->totalPortions($days) >= 150) {
-                return back()->with('error', 'Je hebt het maximum van 150 porties per week bereikt.');
+            if ($this->dayPortions($days, $dayKey) >= 15) {
+                return back()->with('error', 'Je kunt maximaal 15 porties per dag inplannen.');
             }
         }
 
