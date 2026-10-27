@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Contracts\TasteProfileProvider;
 use App\Models\Recipe;
+use App\Services\Recommendation\IngredientTagModelService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -17,7 +18,7 @@ final class PrepScoreService
 
     private const DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
 
-    public function __construct(private readonly TasteProfileProvider $tasteProfiles) {}
+    public function __construct(private readonly TasteProfileProvider $tasteProfiles, private readonly IngredientTagModelService $tagModel) {}
 
     private const MAXIMA = [
         'Relevantie' => self::RELEVANCE,
@@ -36,11 +37,14 @@ final class PrepScoreService
         $profile = $this->tasteProfiles->forAccount($accountId, $tasteProfile);
         $usage = $this->ownIngredientUsage($accountId);
 
+        $tagWeights = $this->tagWeights($profile['weights']);
+        $affinity = $this->tagModel->affinities($ingredients, $tagWeights);
+
         return $ingredients
-            ->map(function (array $item) use ($query, $profile, $usage) {
+            ->map(function (array $item) use ($query, $profile, $usage, $tagWeights, $affinity) {
                 $parts = [
                     'Relevantie' => $this->relevance($item, $query),
-                    'Smaakprofiel' => $this->taste($item, $profile),
+                    'Smaakprofiel' => $this->taste($item, $profile, $tagWeights, $affinity),
                     'Jouw recepten' => $this->interaction($item, $profile, $usage),
                     'Productkwaliteit' => $this->quality($item),
                     'Volledigheid' => $this->completeness($item),
@@ -70,12 +74,11 @@ final class PrepScoreService
         };
     }
 
-    private function taste(array $item, array $profile): array
+    private function taste(array $item, array $profile, array $tagWeights, array $affinity): array
     {
         $diet = $profile['diet'];
-        $tagTerms = $this->tagTerms($profile['weights']);
 
-        if ($diet === null && $tagTerms === []) {
+        if ($diet === null && $tagWeights === []) {
             return [self::TASTE * 0.5, 'Geen smaakvoorkeuren ingesteld, neutrale score'];
         }
 
@@ -97,15 +100,51 @@ final class PrepScoreService
             }
         }
 
-        $haystack = Str::lower($item['name'] . ' ' . ($item['category'] ?? '') . ' ' . implode(' ', $item['labels'] ?? []));
-        $hits = array_filter($tagTerms, fn (string $t) => str_contains($haystack, $t));
+        if ($affinity !== []) {
+            $match = $affinity[(string) $item['code']] ?? null;
 
-        if ($hits !== []) {
-            $score = min(1, $score + 0.15);
-            $reasons[] = 'raakt je voorkeur voor ' . implode(', ', array_slice($hits, 0, 2));
+            if ($match !== null && $match['score'] > 0) {
+                $score = min(1, $score + 0.15 * $match['score']);
+
+                if ($match['score'] >= 0.3) {
+                    $reasons[] = "lijkt op ingrediënten uit recepten met tag '{$match['tag']}'";
+                }
+            }
+        } else {
+            // Terugval zonder model: trefwoorden
+            $haystack = Str::lower($item['name'] . ' ' . ($item['category'] ?? '') . ' ' . implode(' ', $item['labels'] ?? []));
+            $hits = array_filter(array_keys($tagWeights), fn (string $t) => str_contains($haystack, $t));
+
+            if ($hits !== []) {
+                $score = min(1, $score + 0.15);
+                $reasons[] = 'raakt je voorkeur voor ' . implode(', ', array_slice($hits, 0, 2));
+            }
         }
 
-        return [self::TASTE * $score, ucfirst(implode('; ', $reasons))];
+        return [
+            self::TASTE * $score,
+            $reasons === [] ? 'Geen directe match met je voorkeuren' : ucfirst(implode('; ', $reasons)),
+        ];
+    }
+
+    /** @return array<string, float> */
+    private function tagWeights(array $weights): array
+    {
+        $result = [];
+
+        foreach ($weights as $key => $weight) {
+            if (! str_starts_with($key, 'tag:')) {
+                continue;
+            }
+
+            $tag = substr($key, 4);
+
+            if ($tag !== '' && ! in_array($tag, self::DIETS, true)) {
+                $result[$tag] = (float) $weight;
+            }
+        }
+
+        return $result;
     }
 
     private function dietFit(array $analysis, string $diet): ?bool
