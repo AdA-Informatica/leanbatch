@@ -21,6 +21,7 @@ class Account extends Authenticatable
         'username',
         'email',
         'password',
+        'taste_profile',
     ];
 
     protected $hidden = [
@@ -55,6 +56,7 @@ class Account extends Authenticatable
     {
         return [
             'password' => 'hashed',
+            'taste_profile' => 'array',
         ];
     }
 }
