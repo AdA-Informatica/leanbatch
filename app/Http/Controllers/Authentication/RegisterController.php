@@ -30,7 +30,7 @@ class RegisterController extends Controller
             'username'        => 'required|max:50|unique:' . Account::class . ',username',
             'password'        => 'required|min:6',
             'diet'            => ['nullable', Rule::in(RecipeTasteProfileService::DIETS)],
-            'preferences'     => 'nullable|array|max:20',
+            'preferences'     => 'nullable|array|max:100',
             'preferences.*'   => 'string|max:50',
         ], [
             'required'        => 'Dit veld is verplicht.',

@@ -242,24 +242,17 @@
                         </p>
 
                         <div class="w-full">
-                            <p>Dieet</p>
-                            <div class="flex flex-wrap gap-2 mt-2">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="diet" value="" class="peer sr-only" @checked(! old('diet'))>
-                                    <span class="block rounded-full border border-gray-300 px-4 py-2 text-sm peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white">
-                                        Geen voorkeur
-                                    </span>
-                                </label>
-
+                            <label for="form-diet">Dieet</label>
+                            <select
+                                class="w-full appearance-none rounded-2xl border border-gray-300 px-4 py-3 mt-2"
+                                name="diet"
+                                id="form-diet"
+                            >
+                                <option value="">Geen voorkeur</option>
                                 @foreach ($diets as $value => $label)
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="diet" value="{{ $value }}" class="peer sr-only" @checked(old('diet') === $value)>
-                                        <span class="block rounded-full border border-gray-300 px-4 py-2 text-sm peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white">
-                                            {{ $label }}
-                                        </span>
-                                    </label>
+                                    <option value="{{ $value }}" @selected(old('diet') === $value)>{{ $label }}</option>
                                 @endforeach
-                            </div>
+                            </select>
                             @error('diet')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                             @enderror
@@ -268,16 +261,21 @@
                         @if ($tags->isNotEmpty())
                             <div class="w-full">
                                 <p>Voorkeuren</p>
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    @foreach ($tags as $tag)
-                                        <label class="cursor-pointer">
-                                            <input type="checkbox" name="preferences[]" value="{{ $tag }}" class="peer sr-only" @checked(in_array($tag, old('preferences', []), true))>
-                                            <span class="block rounded-full border border-gray-300 px-4 py-2 text-sm peer-checked:border-green-500 peer-checked:bg-green-100 peer-checked:text-green-700">
+                                <details class="group relative mt-2">
+                                    <summary class="flex cursor-pointer list-none items-center justify-between rounded-2xl border border-gray-300 px-4 py-3">
+                                        <span>Kies voorkeuren</span>
+                                        <i class="bi bi-chevron-down text-gray-500 transition group-open:rotate-180"></i>
+                                    </summary>
+
+                                    <div class="absolute z-10 mt-2 max-h-60 w-full overflow-y-auto rounded-2xl border border-gray-300 bg-white p-2 shadow-lg">
+                                        @foreach ($tags as $tag)
+                                            <label class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 hover:bg-green-50">
+                                                <input type="checkbox" name="preferences[]" value="{{ $tag }}" class="h-5 w-5 accent-green-500" @checked(in_array($tag, old('preferences', []), true))>
                                                 {{ ucfirst($tag) }}
-                                            </span>
-                                        </label>
-                                    @endforeach
-                                </div>
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                </details>
                                 @error('preferences')
                                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                                 @enderror
