@@ -37,7 +37,8 @@
                             <a href="{{ $child['href'] }}"
                                class="flex items-center gap-3 rounded-lg p-2 hover:bg-green-800 hover:text-white
                                     {{ $child['active'] ? 'bg-green-800 text-white' : '' }}">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 shrink-0" fill="none" viewBox="0 0 24 24"
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 shrink-0" fill="none"
+                                     viewBox="0 0 24 24"
                                      stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="{{ $child['icon'] }}"/>
                                 </svg>
@@ -50,7 +51,9 @@
                 <a href="{{ $item['href'] }}"
                    aria-label="{{ $item['label'] }}"
                    title="{{ $item['label'] }}"
-                   class="flex rounded-full p-2 hover:text-white {{ $item['active'] ? 'bg-green-800 text-white' : '' }}">
+                   class="flex rounded-full p-2 hover:text-white
+                    {{ $item['label'] === 'Home' ? 'border-2 border-white' : '' }}
+                    {{ $item['active'] ? 'bg-green-800 text-white' : '' }}">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 shrink-0" fill="none" viewBox="0 0 24 24"
                          stroke="currentColor" stroke-width="1.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}"/>
