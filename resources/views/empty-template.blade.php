@@ -11,7 +11,7 @@
 
         <link
             rel="apple-touch-icon"
-            href="{{ asset('icons/icon-192.png') }}"
+            href="{{ asset('pwa-icons/icon-192.png') }}"
         >
 
         <title>@yield('title', 'LeanBatch')</title>

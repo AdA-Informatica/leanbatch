@@ -9,7 +9,7 @@
 
     <link
         rel="apple-touch-icon"
-        href="{{ asset('icons/icon-192.png') }}"
+        href="{{ asset('pwa-icons/icon-192.png') }}"
     >
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script>
