@@ -1,16 +1,25 @@
 @props(['ingredient'])
 
-<article {{ $attributes->class('group relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl') }}>
-    <div class="relative overflow-hidden">
-        @if (!empty($ingredient['image']))
+<section {{ $attributes->class('group relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl') }}>
+    @if (!empty($ingredient['image']))
+        <div class="relative h-48 w-full overflow-hidden" data-image-wrapper>
+            <div class="absolute inset-0 bg-gray-200 motion-safe:animate-pulse" data-image-pulse aria-hidden="true"></div>
+
+            <div class="absolute inset-0 hidden items-center justify-center bg-green-50 text-sm text-green-700" data-image-fallback>
+                Geen afbeelding beschikbaar
+            </div>
+
             <img src="{{ $ingredient['image'] }}" alt="{{ $ingredient['name'] }}"
-                 class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-110">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-        @else
-            {{-- placeholder voor images --}}
-            <div class="h-48 w-full bg-gradient-to-br from-green-50 to-green-100"></div>
-        @endif
-    </div>
+                 loading="lazy"
+                 data-image
+                 class="relative h-48 w-full object-cover opacity-0 transition duration-300 group-hover:scale-110">
+            <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/20 to-transparent"></div>
+        </div>
+    @else
+        <div class="flex h-48 w-full items-center justify-center bg-green-50 text-sm text-green-700">
+            Geen afbeelding beschikbaar
+        </div>
+    @endif
 
     <button type="button"
             onclick="Livewire.dispatch('ingredient-added', { ingredient: @js(\Illuminate\Support\Arr::only($ingredient, ['code', 'name', 'brand', 'image', 'kcal', 'protein', 'carbs', 'fat'])) })"
@@ -58,10 +67,10 @@
             </div>
         </div>
         <div class="mt-5">
-            <a href="{{ route('ingredients.details', ['id' => $ingredient['code']]) }}"
+           <a href="{{ route('ingredients.details', ['id' => $ingredient['code'], 'search' => request('search')]) }}"
                class="block w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 text-center transition-all hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 active:scale-95">
                 Productdetails bekijken
             </a>
         </div>
     </div>
-</article>
+</section>

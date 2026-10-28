@@ -6,7 +6,7 @@ from collections import Counter
 
 # Stel de bestandspaden in.
 SOURCE_FILE = "data/raw/en.openfoodfacts.org.products.csv.gz"
-OUTPUT_FILE = "data/processed/ingredients.csv"
+OUTPUT_FILE = "data/extracted/ingredients.csv"
 
 # Verhoog de maximale veldlengte voor grote CSV-velden.
 csv.field_size_limit(sys.maxsize)
