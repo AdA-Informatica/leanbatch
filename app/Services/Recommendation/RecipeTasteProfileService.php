@@ -7,7 +7,7 @@ use App\Contracts\TasteProfileProvider;
 
 final class RecipeTasteProfileService implements TasteProfileProvider
 {
-    private const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
+    public const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
 
     public function __construct(private readonly RecipeModelStoreService $storage) {}
 
