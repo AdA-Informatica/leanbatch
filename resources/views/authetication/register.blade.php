@@ -227,6 +227,64 @@
                         </div>
                     </div>
 
+                    {{-- Smaakprofiel --}}
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-green-100 rounded-full w-9 h-9 flex items-center justify-center">
+                                <i class="bi bi-heart text-green-500"></i>
+                            </div>
+                            <h2 class="font-bold text-lg">Smaakprofiel</h2>
+                            <div class="flex-1 border-t border-gray-200"></div>
+                        </div>
+
+                        <p class="text-gray-500 text-sm">
+                            Optioneel. Hiermee krijg je meteen aanbevelingen, ook zonder eigen recepten.
+                        </p>
+
+                        <div class="w-full">
+                            <p>Dieet</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="diet" value="" class="peer sr-only" @checked(! old('diet'))>
+                                    <span class="block rounded-full border border-gray-300 px-4 py-2 text-sm peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white">
+                                        Geen voorkeur
+                                    </span>
+                                </label>
+
+                                @foreach ($diets as $value => $label)
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="diet" value="{{ $value }}" class="peer sr-only" @checked(old('diet') === $value)>
+                                        <span class="block rounded-full border border-gray-300 px-4 py-2 text-sm peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white">
+                                            {{ $label }}
+                                        </span>
+                                    </label>
+                                @endforeach
+                            </div>
+                            @error('diet')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        @if ($tags->isNotEmpty())
+                            <div class="w-full">
+                                <p>Voorkeuren</p>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    @foreach ($tags as $tag)
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" name="preferences[]" value="{{ $tag }}" class="peer sr-only" @checked(in_array($tag, old('preferences', []), true))>
+                                            <span class="block rounded-full border border-gray-300 px-4 py-2 text-sm peer-checked:border-green-500 peer-checked:bg-green-100 peer-checked:text-green-700">
+                                                {{ ucfirst($tag) }}
+                                            </span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                                @error('preferences')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        @endif
+                    </div>
+
                     {{-- Inloggegevens --}}
                     <div class="flex flex-col gap-4">
                         <div class="flex items-center gap-3">
