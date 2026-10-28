@@ -34,14 +34,14 @@
         @else
             <ul class="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
                 @foreach ($rows as $row)
-                    <li class="flex flex-wrap items-center gap-3 p-4">
+                    <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 p-4 sm:flex-nowrap sm:justify-start">
 
-                        <form method="POST" action="{{ route('tags.update', $row['tag']->getKey()) }}" class="flex min-w-0 flex-1 items-center gap-2">
+                        <form method="POST" action="{{ route('tags.update', $row['tag']->getKey()) }}" class="contents">
 
                             @csrf
                             @method('PUT')
 
-                            <input type="text" name="name" value="{{ $row['tag']->name }}" maxlength="30" required aria-label="Naam van tag {{ $row['tag']->name }}" class="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-700">
+                            <input type="text" name="name" value="{{ $row['tag']->name }}" maxlength="30" required aria-label="Naam van tag {{ $row['tag']->name }}" class="w-full min-w-0 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-700 sm:w-auto sm:flex-1">
 
                             <button type="submit" class="shrink-0 cursor-pointer text-sm font-medium text-green-700 hover:text-green-800">
                                 Opslaan
@@ -49,11 +49,11 @@
 
                         </form>
 
-                        <span class="w-24 shrink-0 text-right text-xs text-gray-500">
+                        <span class="shrink-0 text-xs text-gray-500 sm:w-24 sm:text-right">
                             {{ $row['recipes'] }} {{ $row['recipes'] === 1 ? 'recept' : 'recepten' }}
                         </span>
 
-                        <form method="POST" action="{{ route('tags.destroy', $row['tag']->getKey()) }}" class="w-24 shrink-0 text-right" onsubmit="return confirm('Weet je zeker dat je deze tag wilt verwijderen?')">
+                        <form method="POST" action="{{ route('tags.destroy', $row['tag']->getKey()) }}" class="shrink-0 sm:w-24 sm:text-right" onsubmit="return confirm('Weet je zeker dat je deze tag wilt verwijderen?')">
 
                             @csrf
                             @method('DELETE')
