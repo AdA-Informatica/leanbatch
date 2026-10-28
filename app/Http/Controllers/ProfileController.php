@@ -2,21 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Contracts\View\View;
+
 class ProfileController extends Controller
 {
-    public function show()
+    public function show(): View
     {
-        $user = (object) [
-            'name' => 'Boris van der Meer',
-            'initials' => 'B',
-            'subtitle' => 'Sportief · meal prep enthousiast',
-            'stats' => [
-                'meals' => 24,
-                'weeks' => 8,
-                'products' => 42,
-            ]
-        ];
+        $tasteProfile = auth()->user()->taste_profile ?? [];
 
-        return view('profile', compact('user'));
+        return view('profile', [
+            'diet' => isset($tasteProfile['diet']) ? ucfirst($tasteProfile['diet']) : null,
+            'preferences' => array_map('ucfirst', $tasteProfile['preferences'] ?? []),
+        ]);
     }
 }

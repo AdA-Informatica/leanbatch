@@ -79,7 +79,28 @@
                 </p>
 
                 <div class="rounded-xl bg-green-50 px-4 py-4 text-sm text-gray-700">
-                    Er zijn nog geen opvallende patronen gevonden.
+                    @if ($diet || $preferences)
+                        <p class="mb-3 font-medium text-gray-900">
+                            Jouw smaakprofiel
+                            <span class="font-normal text-gray-500">· hiermee starten je eerste aanbevelingen</span>
+                        </p>
+
+                        <div class="flex flex-wrap gap-2">
+                            @if ($diet)
+                                <span class="rounded-full bg-green-700 px-3 py-1 text-sm font-medium text-white">
+                                    {{ $diet }}
+                                </span>
+                            @endif
+
+                            @foreach ($preferences as $preference)
+                                <span class="rounded-full bg-white px-3 py-1 text-sm font-medium text-green-800">
+                                    {{ $preference }}
+                                </span>
+                            @endforeach
+                        </div>
+                    @else
+                        Er zijn nog geen opvallende patronen gevonden.
+                    @endif
                 </div>
 
             </div>
