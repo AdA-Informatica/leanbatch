@@ -40,7 +40,7 @@ class WeekMenuController extends Controller
 
         $order = [];
         for ($i = 0; $i < 7; $i++) {
-            $order[] = ($prepDayInt + $i) % 7;
+            $order[] = ($todayDow + $i) % 7;
         }
 
         $days = collect($order)->map(function (int $dow) use ($saved, $prepDayInt, $todayDow) {
