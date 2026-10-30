@@ -9,6 +9,8 @@ use Illuminate\Contracts\View\View;
 
 class ShowRegisterController extends Controller
 {
+    private int $tagsLimit = 15;
+
     public function __invoke(): View
     {
         $diets = collect(RecipeTasteProfileService::DIETS)
@@ -17,7 +19,8 @@ class ShowRegisterController extends Controller
         $tags = Tag::orderBy('name')
             ->pluck('name')
             ->reject(fn (string $name): bool => in_array($name, RecipeTasteProfileService::DIETS, true))
-            ->values();
+            ->values()
+            ->take($this->tagsLimit);
 
         return view('authetication.register', compact('diets', 'tags'));
     }

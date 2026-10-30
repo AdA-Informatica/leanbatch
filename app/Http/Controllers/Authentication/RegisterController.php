@@ -60,6 +60,6 @@ class RegisterController extends Controller
         Auth::login(Account::create($validated));
         $this->request->session()->regenerate();
 
-        return redirect()->intended('/');
+        return redirect()->intended();
     }
 }
