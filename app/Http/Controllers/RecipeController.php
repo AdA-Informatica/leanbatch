@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mapper\RecipeMapper;
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use App\Models\WeekMenu;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 
@@ -50,7 +51,7 @@ class RecipeController extends Controller
         Recommendation::whereIn('recipe_id', [$recipeId, $recipe->getKey()])
             ->delete();
 
-        $menu = \App\Models\WeekMenu::where('account_id', $accountId)->first();
+        $menu = WeekMenu::where('account_id', $accountId)->first();
 
         if ($menu) {
             $menu->days = collect($menu->days ?? [])
