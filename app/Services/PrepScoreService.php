@@ -3,11 +3,17 @@
 namespace App\Services;
 
 use App\Contracts\TasteProfileProvider;
-use App\Models\Recipe;
 use App\Services\Recommendation\IngredientTagModelService;
+use App\Services\Recommendation\OwnRecipeStats;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
+/**
+ * Explainable prep score for Open Food Facts ingredients.
+ *
+ * Every ingredient gets a weighted sum of five components, each with points,
+ * a maximum, a percentage and a human readable reason (shown in the UI).
+ */
 final class PrepScoreService
 {
     private const RELEVANCE = 30;
@@ -15,10 +21,6 @@ final class PrepScoreService
     private const INTERACTION = 20;
     private const QUALITY = 15;
     private const COMPLETENESS = 10;
-
-    private const DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
-
-    public function __construct(private readonly TasteProfileProvider $tasteProfiles, private readonly IngredientTagModelService $tagModel) {}
 
     private const MAXIMA = [
         'Relevantie' => self::RELEVANCE,
@@ -28,6 +30,23 @@ final class PrepScoreService
         'Volledigheid' => self::COMPLETENESS,
     ];
 
+    /** Diets act as a filter on the taste score, never as a taste feature. */
+    private const DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
+
+    /** Meal moments say nothing about taste, and almost every recipe has one. */
+    private const MEAL_TYPES = ['ontbijt', 'lunch', 'avondeten', 'diner', 'snack'];
+
+    public function __construct(
+        private readonly TasteProfileProvider $tasteProfiles,
+        private readonly IngredientTagModelService $tagModel,
+        private readonly OwnRecipeStats $ownStats,
+    ) {}
+
+    /**
+     * Scores and sorts the given ingredients for one account.
+     *
+     * @param  Collection<int, array>  $ingredients  mapped OFF products
+     */
     public function rank(
         Collection $ingredients,
         string $query,
@@ -35,9 +54,21 @@ final class PrepScoreService
         ?array $tasteProfile = null,
     ): Collection {
         $profile = $this->tasteProfiles->forAccount($accountId, $tasteProfile);
-        $usage = $this->ownIngredientUsage($accountId);
+        $own = $this->ownStats->forAccount($accountId);
+        $usage = $own['usage'];
 
-        $tagWeights = $this->tagWeights($profile['weights']);
+        // The share of own recipes carrying a tag (0..1) replaces the profile's flat 1.0 weight,
+        // so users with different recipes end up with different weights.
+        $tagWeights = array_merge(
+            $this->tagWeights($profile['weights']),
+            array_filter(
+                $own['tagShares'],
+                fn (float $share, int|string $tag): bool => $this->isTasteTag((string) $tag),
+                ARRAY_FILTER_USE_BOTH,
+            ),
+        );
+
+        // Empty when no model is trained or no tag overlaps; taste() then falls back to keywords.
         $affinity = $this->tagModel->affinities($ingredients, $tagWeights);
 
         return $ingredients
@@ -74,6 +105,11 @@ final class PrepScoreService
         };
     }
 
+    /**
+     * Taste = diet fit (hard filter) + a small bonus for matching the user's tags.
+     * The tag bonus is capped at 15% of the component (max ~3.75 of 100 points)
+     * because the tag model is trained on noisy, recipe-level labels.
+     */
     private function taste(array $item, array $profile, array $tagWeights, array $affinity): array
     {
         $diet = $profile['diet'];
@@ -111,7 +147,7 @@ final class PrepScoreService
                 }
             }
         } else {
-            // Terugval zonder model: trefwoorden
+            // Fallback without a trained model: plain keyword match on name, category and labels
             $haystack = Str::lower($item['name'] . ' ' . ($item['category'] ?? '') . ' ' . implode(' ', $item['labels'] ?? []));
             $hits = array_filter(array_keys($tagWeights), fn (string $t) => str_contains($haystack, $t));
 
@@ -127,7 +163,11 @@ final class PrepScoreService
         ];
     }
 
-    /** @return array<string, float> */
+    /**
+     * Taste tags from the profile weights ("tag:italiaans" => "italiaans").
+     *
+     * @return array<string, float>
+     */
     private function tagWeights(array $weights): array
     {
         $result = [];
@@ -139,7 +179,7 @@ final class PrepScoreService
 
             $tag = substr($key, 4);
 
-            if ($tag !== '' && ! in_array($tag, self::DIETS, true)) {
+            if ($this->isTasteTag($tag)) {
                 $result[$tag] = (float) $weight;
             }
         }
@@ -147,12 +187,22 @@ final class PrepScoreService
         return $result;
     }
 
+    private function isTasteTag(string $tag): bool
+    {
+        // Diets are a filter (see dietFit), not a taste feature
+        return $tag !== '' && ! in_array($tag, self::DIETS, true);
+    }
+
+    /**
+     * True = fits, false = conflicts, null = cannot be determined from the product data.
+     * Diets are ordered strict to loose: vegan < vegetarisch < vis < vlees.
+     */
     private function dietFit(array $analysis, string $diet): ?bool
     {
         $limit = array_search($diet, self::DIETS, true);
 
         if ($limit === 3) {
-            return true; // vlees: alles mag
+            return true; // vlees: everything is allowed
         }
 
         $level = match (true) {
@@ -170,6 +220,7 @@ final class PrepScoreService
             return true;
         }
 
+        // OFF does not tell fish from other meat, so a pescatarian conflict stays undetermined
         return $diet === 'vis' ? null : false;
     }
 
@@ -231,44 +282,7 @@ final class PrepScoreService
         return [self::COMPLETENESS * $filled / 5, "{$filled}/5 productgegevens aanwezig"];
     }
 
-    private function tagTerms(array $weights): array
-    {
-        $terms = [];
-
-        foreach (array_keys($weights) as $key) {
-            if (str_starts_with($key, 'tag:')) {
-                $tag = substr($key, 4);
-
-                if ($tag !== '' && ! in_array($tag, self::DIETS, true)) {
-                    $terms[] = $tag;
-                }
-            }
-        }
-
-        return $terms;
-    }
-
-    private function ownIngredientUsage(string $accountId): array
-    {
-        $usage = [];
-
-        Recipe::where('account_id', $accountId)->get(['ingredients'])->each(function (Recipe $recipe) use (&$usage) {
-            $names = [];
-
-            foreach ((array) ($recipe->ingredients ?? []) as $ingredient) {
-                if (is_array($ingredient) && ! empty($ingredient['name'])) {
-                    $names[Str::lower((string) $ingredient['name'])] = true;
-                }
-            }
-
-            foreach (array_keys($names) as $name) {
-                $usage[$name] = ($usage[$name] ?? 0) + 1;
-            }
-        });
-
-        return $usage;
-    }
-
+    /** Turns [points, reason] pairs into the structure the prep-score blade component renders. */
     private function present(array $parts): array
     {
         return array_map(function (string $label, array $part): array {
