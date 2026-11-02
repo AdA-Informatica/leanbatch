@@ -14,10 +14,23 @@ use Rubix\ML\PersistentModel;
 use Rubix\ML\Persisters\Filesystem;
 use Throwable;
 
+/**
+ * Voorspelt per OFF-product hoe goed het past bij receptttags.
+ *
+ * Training: elk ingrediënt in een recept wordt één rij (macro's + naamwoorden),
+ * met de tags van dat recept als label. Het RandomForest leert zo welke
+ * producteigenschappen bij welke tag horen. De uitkomst is een kans per tag,
+ * die PrepScoreService gebruikt voor een kleine bonus in de smaakscore.
+ */
 final class IngredientTagModelService
 {
+    // Diet staat apart van tags dus deze worden niet meegenomen bij het trainen
     private const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
+
+    // Een tag moet in minimaal zoveel trainingsrijen voorkomen
     private const int MIN_TAG_ROWS = 5;
+
+    // Onder zoveel rijen trainen is nutteloos en wordt er geen model teruggegeven
     private const int MIN_SAMPLES = 20;
 
     private bool $attempted = false;
@@ -48,15 +61,27 @@ final class IngredientTagModelService
     }
 
     /**
-     * Train op 80% van de recepten, test op de overige 20% (split per recept,
-     * zodat hetzelfde recept nooit in beide sets zit).
-     * Hit@3: zit minstens één echte receptttag in de top 3 voorspelde tags?
+     * Meet of het model beter voorspelt dan een simpele baseline.
+     *
+     * We splitsen per recept (80% train, 20% test), zodat hetzelfde recept nooit
+     * in beide sets zit. De seed maakt de split herhaalbaar; met meerdere seeds
+     * zie je hoeveel de uitkomst door toeval schuift.
+     *
+     * Hit@3: zit minstens één echte tag van het recept in de 3 tags met de hoogste
+     * voorspelde kans? Dit wordt per ingrediëntrij geteld, dus recepten met veel
+     * ingrediënten wegen zwaarder mee.
+     *
+     * Baseline: voorspel voor elk ingrediënt steeds de 3 meest voorkomende tags.
+     * Het model moet hier bovenuit komen om iets te bewijzen.
+     *
+     * @param  array|null  $recipes  eigen recepten voor tests; standaard de echte recepten
      */
-    public function evaluate(): array
+    public function evaluate(?array $recipes = null, int $seed = 42): array
     {
-        $recipes = $this->recipes();
+        $recipes ??= $this->recipes();
 
-        mt_srand(42);
+        // Dezelfde split bij elke run, zodat uitkomsten vergelijkbaar zijn
+        mt_srand($seed);
         shuffle($recipes);
 
         $cut = (int) floor(count($recipes) * 0.8);
@@ -69,6 +94,7 @@ final class IngredientTagModelService
             throw new RuntimeException('Te weinig data om te evalueren.');
         }
 
+        // Baseline bepalen op trainingsset, tel per tag hoevaak deze voorkomt en pak de 3 meest voorkomende
         $known = array_flip($fit['tags']);
         $counts = [];
 
@@ -89,6 +115,8 @@ final class IngredientTagModelService
         $tested = $modelHits = $baselineHits = 0;
 
         foreach ($test as $recipe) {
+
+            // Alleen tags die het model kent tellen mee, anders kan het model ze nooit raden
             $truth = array_values(array_intersect($recipe['tags'], $fit['tags']));
 
             if ($truth === []) {
@@ -121,14 +149,7 @@ final class IngredientTagModelService
         ];
     }
 
-    /**
-     * Per product: de profieltag met de hoogste (gewicht × voorspelde kans).
-     * Lege array = geen model of geen overlap met je tags (caller valt terug op regels).
-     *
-     * @param  iterable<array>  $items
-     * @param  array<string, float>  $tagWeights
-     * @return array<string, array{tag: string, score: float}>
-     */
+    // Baseline bepalen op de trainingsset, tel per tag hoe vaak hij voorkomt
     public function affinities(iterable $items, array $tagWeights): array
     {
         $model = $this->load();
@@ -138,6 +159,7 @@ final class IngredientTagModelService
             return [];
         }
 
+        // Alleen tags die de gebruiker zelf heeft en die het model kent, anders valt de smaakscore terug op keywords (lege array)
         $usable = array_intersect_key($tagWeights, array_flip($model['tags']));
 
         if ($usable === []) {
@@ -177,6 +199,7 @@ final class IngredientTagModelService
             }
         }
 
+        // Tags die te weinig voorkomen worden weggefilterd, het model kan er niet genoeg van leren
         $tags = array_map('strval', array_keys(array_filter($tagRows, fn (int $c): bool => $c >= self::MIN_TAG_ROWS)));
 
         if (count($tags) < 2) {
@@ -191,12 +214,14 @@ final class IngredientTagModelService
             }
         }
 
+        // Woordenlijst alleen uit de trainingsrecepten, anders lekt testdata in de features
         $words = IngredientTagFeatures::vocabulary($names);
         $features = new IngredientTagFeatures($words);
         $known = array_flip($tags);
         $samples = $labels = [];
 
         foreach ($recipes as $recipe) {
+            // Eén rij per ingredient tagpaar: heeft een recept 3 tags, dan komt dezelfde ingredientrij 3 keer voor, elk met een ander label
             foreach ($recipe['ingredients'] as $ingredient) {
                 $row = $features->row($ingredient);
 
@@ -213,13 +238,18 @@ final class IngredientTagModelService
             return null;
         }
 
+        // RandomForest 100 bomen van maximaal 8 niveaus diep. elke boom ziet 30% van de data (0.3), en true zorgt dat zeldzame tags niet wegvallen door veel voorkomende tags
         $estimator = new RandomForest(new ClassificationTree(8), 100, 0.3, true);
         $estimator->train(new Labeled($samples, $labels));
 
         return ['estimator' => $estimator, 'words' => $words, 'tags' => $tags, 'samples' => count($samples)];
     }
 
-    /** Tags van alle gebruikers (gedeeld), zonder dieet-tags. */
+    /**
+     * Alle recepten van alle gebruikers (het model wordt gedeeld), met opgeschoonde
+     * tags en ingrediënten. Dieettags blijven buiten beschouwing; recepten zonder
+     * tags of ingrediënten vallen af omdat ze geen trainingsvoorbeeld opleveren.
+     */
     private function recipes(): array
     {
         return Recipe::get(['ingredients', 'tags'])
@@ -243,6 +273,7 @@ final class IngredientTagModelService
             ->all();
     }
 
+    // Het model wordt per request maximaal één keer van schijf geladen. Mislukt dat doordat er geen model is dan wordt er een null terug gegeven en valt te score terug op keywords
     private function load(): ?array
     {
         if ($this->attempted) {

@@ -5,14 +5,8 @@ namespace App\Services\Recommendation;
 use App\Models\Recipe;
 use Illuminate\Support\Str;
 
-/**
- * Summarises one account's own recipes: how often each ingredient name
- * occurs and which share of the recipes carries each tag.
- * Kept separate from PrepScoreService so the score logic can be unit tested without MongoDB.
- */
 class OwnRecipeStats
 {
-    /** @return array{usage: array<string, int>, tagShares: array<string, float>} */
     public function forAccount(string $accountId): array
     {
         $recipes = Recipe::where('account_id', $accountId)->get(['ingredients', 'tags']);
@@ -48,7 +42,6 @@ class OwnRecipeStats
 
         return [
             'usage' => $usage,
-            // Graded weight (0..1) instead of the all-or-nothing 50% threshold in the recipe recommender
             'tagShares' => $total > 0 ? array_map(fn (int $count): float => $count / $total, $tagCounts) : [],
         ];
     }

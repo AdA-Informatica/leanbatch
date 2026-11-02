@@ -9,10 +9,11 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
- * Explainable prep score for Open Food Facts ingredients.
- *
- * Every ingredient gets a weighted sum of five components, each with points,
- * a maximum, a percentage and a human readable reason (shown in the UI).
+
+ * Elk ingrediënt krijgt een gewogen som van vijf componenten (samen 100 punten).
+ * Per component worden er punten verdeeld, maximum, percentage en een leesbare reden,
+ * die de UI toont. Alleen de smaakcomponent gebruikt machine learning,
+ * de rest is gewone, controleerbare logica.
  */
 final class PrepScoreService
 {
@@ -30,11 +31,8 @@ final class PrepScoreService
         'Volledigheid' => self::COMPLETENESS,
     ];
 
-    /** Diets act as a filter on the taste score, never as a taste feature. */
+    // Dieet werkt als filter op de smaakscore en telt nooit als smaakkenmerk
     private const DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
-
-    /** Meal moments say nothing about taste, and almost every recipe has one. */
-    private const MEAL_TYPES = ['ontbijt', 'lunch', 'avondeten', 'diner', 'snack'];
 
     public function __construct(
         private readonly TasteProfileProvider $tasteProfiles,
@@ -43,9 +41,9 @@ final class PrepScoreService
     ) {}
 
     /**
-     * Scores and sorts the given ingredients for one account.
+     * Berekent de score van de ingrediënten voor één account en sorteert ze aflopend.
      *
-     * @param  Collection<int, array>  $ingredients  mapped OFF products
+     * @param  Collection<int, array>  $ingredients  gemapte OFF-producten
      */
     public function rank(
         Collection $ingredients,
@@ -57,18 +55,17 @@ final class PrepScoreService
         $own = $this->ownStats->forAccount($accountId);
         $usage = $own['usage'];
 
-        // The share of own recipes carrying a tag (0..1) replaces the profile's flat 1.0 weight,
-        // so users with different recipes end up with different weights.
-        $tagWeights = array_merge(
-            $this->tagWeights($profile['weights']),
-            array_filter(
+        // Het aandeel eigen recepten met een tag (0..1) vervangt het vaste profielgewicht 1.0, zodat gebruikers met andere recepten andere gewichten krijgen
+        // De + behoudt de sleutels (ook numerieke tags als "6", die array_merge zou hernummeren)
+        // bij dubbele tags wint het aandeel aan de linkerkant
+        $tagWeights = array_filter(
                 $own['tagShares'],
                 fn (float $share, int|string $tag): bool => $this->isTasteTag((string) $tag),
                 ARRAY_FILTER_USE_BOTH,
-            ),
-        );
+            ) + $this->tagWeights($profile['weights']);
 
-        // Empty when no model is trained or no tag overlaps; taste() then falls back to keywords.
+        // Leeg als er geen model is of als er geen tags overlappen taste() valt dan terug op keywords
+        // Eén aanroep voor alle producten, zodat het model de rijen in één keer voorspelt
         $affinity = $this->tagModel->affinities($ingredients, $tagWeights);
 
         return $ingredients
@@ -91,6 +88,7 @@ final class PrepScoreService
             ->values();
     }
 
+    // Hoe goed past de productnaam bij de zoekterm
     private function relevance(array $item, string $query): array
     {
         $name = Str::lower($item['name']);
@@ -106,9 +104,9 @@ final class PrepScoreService
     }
 
     /**
-     * Taste = diet fit (hard filter) + a small bonus for matching the user's tags.
-     * The tag bonus is capped at 15% of the component (max ~3.75 of 100 points)
-     * because the tag model is trained on noisy, recipe-level labels.
+     * Basis is 0.5 (neutraal) of 0.85 (past bij het dieet).
+     * De tagbonus is maximaal 15% van de component, omdat het model getraind is op ruisige labels op receptniveau.
+     * In de praktijk is de bonus klein: score = tagaandeel × modelkans, en die kansen liggen dicht bij de gokwaarde.
      */
     private function taste(array $item, array $profile, array $tagWeights, array $affinity): array
     {
@@ -124,6 +122,7 @@ final class PrepScoreService
         if ($diet !== null) {
             $fit = $this->dietFit($item['analysis'] ?? [], $diet);
 
+            // Geen enkel smaakpunt, ongeacht de rest
             if ($fit === false) {
                 return [0, "Past niet bij je dieet ({$diet})"];
             }
@@ -136,18 +135,21 @@ final class PrepScoreService
             }
         }
 
+        // Met een model: bonus op basis van de beste tag per product (zie affinities())
+        // Zonder model: terugval op een eenvoudige keywordmatch
         if ($affinity !== []) {
             $match = $affinity[(string) $item['code']] ?? null;
 
             if ($match !== null && $match['score'] > 0) {
                 $score = min(1, $score + 0.15 * $match['score']);
 
+                // De uitlegtekst verschijnt alleen bij een sterke match. onder deze drempel telt de bonus wel mee, maar is hij te zwak om aan de gebruiker uit te leggen.
                 if ($match['score'] >= 0.3) {
                     $reasons[] = "lijkt op ingrediënten uit recepten met tag '{$match['tag']}'";
                 }
             }
         } else {
-            // Fallback without a trained model: plain keyword match on name, category and labels
+            // Terugval zonder getraind model: keywordmatch op naam, categorie en labels
             $haystack = Str::lower($item['name'] . ' ' . ($item['category'] ?? '') . ' ' . implode(' ', $item['labels'] ?? []));
             $hits = array_filter(array_keys($tagWeights), fn (string $t) => str_contains($haystack, $t));
 
@@ -164,7 +166,7 @@ final class PrepScoreService
     }
 
     /**
-     * Taste tags from the profile weights ("tag:italiaans" => "italiaans").
+     * Smaaktags uit de profielgewichten ("tag:italiaans" => "italiaans").
      *
      * @return array<string, float>
      */
@@ -189,22 +191,25 @@ final class PrepScoreService
 
     private function isTasteTag(string $tag): bool
     {
-        // Diets are a filter (see dietFit), not a taste feature
+        // Dieten zijn een filter (zie dietFit) en geen smaakkenmerk
         return $tag !== '' && ! in_array($tag, self::DIETS, true);
     }
 
     /**
-     * True = fits, false = conflicts, null = cannot be determined from the product data.
-     * Diets are ordered strict to loose: vegan < vegetarisch < vis < vlees.
+     * True = past, false = conflict, null = niet te bepalen uit de productdata.
+     * Diëten van streng naar los: vegan < vegetarisch < vis < vlees.
      */
     private function dietFit(array $analysis, string $diet): ?bool
     {
         $limit = array_search($diet, self::DIETS, true);
 
+        // Index 3 is vlees: dan is alles toegestaan
         if ($limit === 3) {
-            return true; // vlees: everything is allowed
+            return true;
         }
 
+        // Productniveau uit OFF-labels: 0 = vegan, 1 = vegetarisch, 2 = niet vegetarisch.
+        // Een product past als het niveau niet losser is dan het gekozen dieet.
         $level = match (true) {
             in_array('en:vegan', $analysis, true) => 0,
             in_array('en:vegetarian', $analysis, true) => 1,
@@ -220,10 +225,15 @@ final class PrepScoreService
             return true;
         }
 
-        // OFF does not tell fish from other meat, so a pescatarian conflict stays undetermined
+        // OFF onderscheidt vis niet van ander vlees, dus bij 'vis' blijft een conflict onbepaald
         return $diet === 'vis' ? null : false;
     }
 
+    /**
+     * Hoe vaak gebruikt de gebruiker dit product al?
+     * Volgorde: exact product (via OFF-code) > zelfde naam in eigen recepten
+     * > geen geschiedenis (neutraal) > wel recepten, maar dit product niet.
+     */
     private function interaction(array $item, array $profile, array $usage): array
     {
         $code = (string) $item['code'];
@@ -251,6 +261,8 @@ final class PrepScoreService
 
     private function quality(array $item): array
     {
+        // Nutri-Score en NOVA worden omgezet naar 0..1 (minder bewerkt = hoger).
+        // Ontbreekt er één van beide, dan telt alleen de andere.
         $nutri = ['a' => 1, 'b' => 0.8, 'c' => 0.55, 'd' => 0.3, 'e' => 0.1];
         $nova = [1 => 1, 2 => 0.8, 3 => 0.4, 4 => 0.1];
 
@@ -269,6 +281,7 @@ final class PrepScoreService
         ];
     }
 
+    // Kijkt welke data er mist om score uit te halen
     private function completeness(array $item): array
     {
         $filled = collect([
@@ -282,7 +295,7 @@ final class PrepScoreService
         return [self::COMPLETENESS * $filled / 5, "{$filled}/5 productgegevens aanwezig"];
     }
 
-    /** Turns [points, reason] pairs into the structure the prep-score blade component renders. */
+    /** Zet [punten, reden]-paren om naar de structuur die de prep-score blade-component toont. */
     private function present(array $parts): array
     {
         return array_map(function (string $label, array $part): array {
@@ -291,6 +304,7 @@ final class PrepScoreService
 
             return [
                 'label' => $label,
+                // Nederlandse notatie zonder overbodige nullen: 12,5 / 14 / 0
                 'points' => rtrim(rtrim(number_format($points, 1, ',', ''), '0'), ','),
                 'max' => $max,
                 'percent' => (int) round($points / $max * 100),

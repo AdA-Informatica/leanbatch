@@ -6,10 +6,8 @@ use Illuminate\Support\Str;
 
 final class IngredientTagFeatures
 {
-    /** @param list<string> $words */
     public function __construct(private readonly array $words = []) {}
 
-    /** @return list<string> */
     public static function tokens(string $name): array
     {
         $parts = preg_split('/[^\p{L}]+/u', Str::lower($name), -1, PREG_SPLIT_NO_EMPTY) ?: [];
@@ -19,7 +17,6 @@ final class IngredientTagFeatures
         ));
     }
 
-    /** @return list<string> */
     public static function vocabulary(array $names, int $minCount = 2, int $limit = 150): array
     {
         $counts = [];
@@ -36,7 +33,6 @@ final class IngredientTagFeatures
         return array_map('strval', array_slice(array_keys($counts), 0, $limit));
     }
 
-    /** @return list<float> */
     public function row(array $ingredient): array
     {
         $present = array_flip(self::tokens((string) ($ingredient['name'] ?? '')));

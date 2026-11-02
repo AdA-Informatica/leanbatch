@@ -101,4 +101,32 @@ class PrepScoreServiceTest extends TestCase
 
         $this->assertStringContainsString('neutrale', $part['reason']);
     }
+
+    public function test_strong_model_affinity_raises_taste_and_explains_it(): void
+    {
+        $service = $this->service(
+            ['a' => ['diet' => null, 'weights' => []]],
+            ['a' => ['usage' => [], 'tagShares' => ['italiaans' => 0.5]]],
+            ['1' => ['tag' => 'italiaans', 'score' => 0.4]],
+        );
+
+        $part = $this->taste($service->rank(collect([$this->item('Penne')]), 'penne', 'a'));
+
+        $this->assertSame('14', $part['points']);
+        $this->assertStringContainsString("tag 'italiaans'", $part['reason']);
+    }
+
+    public function test_weak_model_affinity_adds_points_without_explanation(): void
+    {
+        $service = $this->service(
+            ['a' => ['diet' => null, 'weights' => []]],
+            ['a' => ['usage' => [], 'tagShares' => ['italiaans' => 0.5]]],
+            ['1' => ['tag' => 'italiaans', 'score' => 0.08]],
+        );
+
+        $part = $this->taste($service->rank(collect([$this->item('Penne')]), 'penne', 'a'));
+
+        $this->assertSame('12,8', $part['points']);
+        $this->assertSame('Geen directe match met je voorkeuren', $part['reason']);
+    }
 }
