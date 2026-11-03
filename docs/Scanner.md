@@ -28,10 +28,10 @@ Productdetails (ingredients.show)
 
 ## Routes
 
-| Methode | Pad | Naam | Beschrijving |
-|---------|-----|------|--------------|
-| GET | `/scan` | `scan` | Scannerpagina (`Route::view`) |
-| GET | `/ingredients/details/{id}` | `ingredients.details` | Productdetails; barcode `8–14` cijfers |
+| Methode | Pad                         | Naam                  | Beschrijving                           |
+| ------- | --------------------------- | --------------------- | -------------------------------------- |
+| GET     | `/scan`                     | `scan`                | Scannerpagina (`Route::view`)          |
+| GET     | `/ingredients/details/{id}` | `ingredients.details` | Productdetails; barcode `8–14` cijfers |
 
 Beide onder `auth`.
 
@@ -41,11 +41,11 @@ Beide onder `auth`.
 
 ### Bestanden
 
-| Bestand | Rol |
-|---------|-----|
+| Bestand                             | Rol                            |
+| ----------------------------------- | ------------------------------ |
 | `../resources/views/scan.blade.php` | UI: camera, start/stop, status |
-| `../resources/js/scanner.js` | Detectie + redirect |
-| `../resources/js/app.js` | Import van `scanner.js` |
+| `../resources/js/scanner.js`        | Detectie + redirect            |
+| `../resources/js/app.js`            | Import van `scanner.js`        |
 
 ### Bibliotheek
 
@@ -75,17 +75,17 @@ Beide onder `auth`.
 1. Product ophalen: `OpenFoodFactsProductService::findByProductCode`
 2. Voeding aanvullen: `NutritionPredictionService::complete`
 3. Alternatief: `OpenFoodFactsService::findLowerCalorieAlternative`
-4. Bij `?scan=1`: history opslaan (zie [history.md](history.md))
+4. Bij `?scan=1`: history opslaan (zie [History.md](History.md))
 
 ---
 
 ## Services
 
-| Service | Pad | Rol |
-|---------|-----|-----|
-| `OpenFoodFactsProductService` | `../app/Services/OpenFoodFactsProductService.php` | Product op barcode (API v3) |
-| `OpenFoodFactsService` | `../app/Services/OpenFoodFactsService.php` | Zoeken + lager-calorie-alternatief |
-| `NutritionPredictionService` | `../app/Services/NutritionPredictionService.php` | Ontbrekende voedingswaarden schatten |
+| Service                       | Pad                                               | Rol                                  |
+| ----------------------------- | ------------------------------------------------- | ------------------------------------ |
+| `OpenFoodFactsProductService` | `../app/Services/OpenFoodFactsProductService.php` | Product op barcode (API v3)          |
+| `OpenFoodFactsService`        | `../app/Services/OpenFoodFactsService.php`        | Zoeken + lager-calorie-alternatief   |
+| `NutritionPredictionService`  | `../app/Services/NutritionPredictionService.php`  | Ontbrekende voedingswaarden schatten |
 
 Barcode-validatie: `^\d{8,14}$`.
 
@@ -93,11 +93,11 @@ Barcode-validatie: `^\d{8,14}$`.
 
 ## Architectuurkeuzes
 
-| Keuze | Reden |
-|-------|--------|
-| Geen OFF in `scanner.js` | Eigen backend als enige toegang (casus) |
-| Redirect + `?scan=1` | Eén plek voor details, alternatief en history |
-| npm i.p.v. CDN | Betrouwbaarder in productie / Vite-build |
+| Keuze                    | Reden                                         |
+| ------------------------ | --------------------------------------------- |
+| Geen OFF in `scanner.js` | Eigen backend als enige toegang (casus)       |
+| Redirect + `?scan=1`     | Eén plek voor details, alternatief en history |
+| npm i.p.v. CDN           | Betrouwbaarder in productie / Vite-build      |
 
 ---
 
@@ -131,5 +131,8 @@ Barcode-validatie: `^\d{8,14}$`.
 ../app/Services/NutritionPredictionService.php
 ```
 
-Zie ook: [history.md](history.md) voor opslaan en terugkijken van scans.
+Zie ook: [History.md](History.md) voor opslaan en terugkijken van scans.
+
+```
+
 ```

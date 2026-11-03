@@ -31,10 +31,10 @@ MongoDB collectie scan_histories
 
 ## Routes
 
-| Methode | Pad | Naam | Beschrijving |
-|---------|-----|------|--------------|
-| GET | `/scan/history` | `scan.history` | Overzicht scans |
-| GET | `/scan/history/{id}` | `scan.history.show` | Detail één scan |
+| Methode | Pad                  | Naam                | Beschrijving    |
+| ------- | -------------------- | ------------------- | --------------- |
+| GET     | `/scan/history`      | `scan.history`      | Overzicht scans |
+| GET     | `/scan/history/{id}` | `scan.history.show` | Detail één scan |
 
 Onder `auth`. Opslaan gebeurt niet via een aparte POST, maar als bijwerking van:
 
@@ -80,11 +80,11 @@ Locatie: `../app/Http/Controllers/Ingredient/IngredientDetailsController.php`
 
 Pad: `../app/Mapper/IngredientMapper.php`
 
-| Methode | Doel |
-|---------|------|
-| `mapForHistory` | Naam, merk, image, eiwit, kcal, portie |
-| `mapAlternative` | Naam, merk, barcode, image, kcal, calories_saved |
-| `brand()` | Altijd string (`Arr::wrap` + `implode`) – voorkomt Blade-fouten bij array-merken |
+| Methode          | Doel                                                                             |
+| ---------------- | -------------------------------------------------------------------------------- |
+| `mapForHistory`  | Naam, merk, image, eiwit, kcal, portie                                           |
+| `mapAlternative` | Naam, merk, barcode, image, kcal, calories_saved                                 |
+| `brand()`        | Altijd string (`Arr::wrap` + `implode`) – voorkomt Blade-fouten bij array-merken |
 
 History gebruikt **raw Open Food Facts-waarden**, niet per se de predicted nutrition van de details-pagina.
 
@@ -111,12 +111,12 @@ Controller: `../app/Http/Controllers/ScanHistoryController.php`
 
 ## Architectuurkeuzes
 
-| Keuze | Reden |
-|-------|--------|
-| Mongo per account | Past bij recipes, accounts, weekmenu |
-| Opslaan alleen bij `?scan=1` | Gewone productdetails bezoeken vult history niet |
-| Dedupe-window | Voorkomt dubbele rijen bij per ongeluk twee keer scannen |
-| Brand als string | Stabiele Blade-output |
+| Keuze                        | Reden                                                    |
+| ---------------------------- | -------------------------------------------------------- |
+| Mongo per account            | Past bij recipes, accounts, weekmenu                     |
+| Opslaan alleen bij `?scan=1` | Gewone productdetails bezoeken vult history niet         |
+| Dedupe-window                | Voorkomt dubbele rijen bij per ongeluk twee keer scannen |
+| Brand als string             | Stabiele Blade-output                                    |
 
 ---
 
@@ -140,5 +140,8 @@ Controller: `../app/Http/Controllers/ScanHistoryController.php`
 ../routes/web.php
 ```
 
-Zie ook: [scanner.md](scanner.md) voor de camerakant.
+Zie ook: [Scanner.md](Scanner.md) voor de camerakant.
+
+```
+
 ```
