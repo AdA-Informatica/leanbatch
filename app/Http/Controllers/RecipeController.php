@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mapper\RecipeMapper;
 use App\Models\Recipe;
 use App\Models\Recommendation;
+use App\Models\WeekMenu;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 
@@ -12,8 +13,7 @@ class RecipeController extends Controller
 {
     public function __construct(
         private readonly RecipeMapper $recipeMapper
-    ) {
-    }
+    ) {}
 
     public function index(): View
     {
@@ -25,7 +25,7 @@ class RecipeController extends Controller
         $recipes = Recipe::where('account_id', (string) auth()->id())
             ->latest()
             ->get()
-            ->map(fn (Recipe $recipe) => $this->recipeMapper->map($recipe));
+            ->map(fn(Recipe $recipe) => $this->recipeMapper->map($recipe));
 
         return view('recipes', ['recipes' => $recipes]);
     }
@@ -43,12 +43,30 @@ class RecipeController extends Controller
     {
         $recipe = Recipe::findOrFail($recipe);
 
-        // Alleen de eigenaar mag verwijderen.
         abort_unless($recipe->account_id === (string) auth()->id(), 403);
 
-        // Aanbevelingen die naar dit recept verwijzen ook weghalen.
-        Recommendation::whereIn('recipe_id', [(string) $recipe->getKey(), $recipe->getKey()])
+        $recipeId = (string) $recipe->getKey();
+        $accountId = (string) $recipe->account_id;
+
+        Recommendation::whereIn('recipe_id', [$recipeId, $recipe->getKey()])
             ->delete();
+
+        $menu = WeekMenu::where('account_id', $accountId)->first();
+
+        if ($menu) {
+            $menu->days = collect($menu->days ?? [])
+                ->map(function (array $day) use ($recipeId) {
+                    $day['meals'] = collect($day['meals'] ?? [])
+                        ->reject(fn(array $meal) => (string) ($meal['recipe_id'] ?? '') === $recipeId)
+                        ->values()
+                        ->all();
+
+                    return $day;
+                })
+                ->all();
+
+            $menu->save();
+        }
 
         $recipe->delete();
 
