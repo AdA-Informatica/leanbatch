@@ -43,7 +43,7 @@ Vereisten: PHP 8.5 met de `mongodb` extensie, Composer, Node.js en npm.
 
 1. Clone het project en installeer de dependencies:
 
-        git clone [<repository-url>](https://github.com/AdA-Informatica/leanbatch)
+        git clone https://github.com/AdA-Informatica/leanbatch
         cd leanbatch
         composer install
         npm install
