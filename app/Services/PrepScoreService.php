@@ -13,15 +13,15 @@ use Illuminate\Support\Str;
  * Elk ingrediënt krijgt een gewogen som van vijf componenten (samen 100 punten).
  * Per component worden er punten verdeeld, maximum, percentage en een leesbare reden,
  * die de UI toont. Alleen de smaakcomponent gebruikt machine learning,
- * de rest is gewone, controleerbare logica.
+ * de rest is gewone, controleerbare logica
  */
 final class PrepScoreService
 {
-    private const RELEVANCE = 30;
-    private const TASTE = 25;
-    private const INTERACTION = 20;
-    private const QUALITY = 15;
-    private const COMPLETENESS = 10;
+    private const int RELEVANCE = 30;
+    private const int TASTE = 25;
+    private const int INTERACTION = 20;
+    private const int QUALITY = 15;
+    private const int COMPLETENESS = 10;
 
     private const MAXIMA = [
         'Relevantie' => self::RELEVANCE,

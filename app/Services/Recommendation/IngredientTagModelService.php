@@ -15,7 +15,7 @@ use Rubix\ML\Persisters\Filesystem;
 use Throwable;
 
 /**
- * Voorspelt per OFF-product hoe goed het past bij receptttags.
+ * Voorspelt per OFF-product hoe goed het past bij recepttags.
  *
  * Training: elk ingrediënt in een recept wordt één rij (macro's + naamwoorden),
  * met de tags van dat recept als label. Het RandomForest leert zo welke
@@ -36,7 +36,6 @@ final class IngredientTagModelService
     private bool $attempted = false;
     private ?array $loaded = null;
 
-    /** @return array{samples: int, tags: int, words: int} */
     public function train(): array
     {
         $fit = $this->fit($this->recipes());
@@ -61,18 +60,18 @@ final class IngredientTagModelService
     }
 
     /**
-     * Meet of het model beter voorspelt dan een simpele baseline.
+     * Meet of het model beter voorspelt dan een simpele baseline
      *
      * We splitsen per recept (80% train, 20% test), zodat hetzelfde recept nooit
      * in beide sets zit. De seed maakt de split herhaalbaar; met meerdere seeds
-     * zie je hoeveel de uitkomst door toeval schuift.
+     * zie je hoeveel de uitkomst door toeval schuift
      *
      * Hit@3: zit minstens één echte tag van het recept in de 3 tags met de hoogste
-     * voorspelde kans? Dit wordt per ingrediëntrij geteld, dus recepten met veel
-     * ingrediënten wegen zwaarder mee.
+     * voorspelde kans. Dit wordt per ingrediëntrij geteld, dus recepten met veel
+     * ingrediënten wegen zwaarder mee
      *
      * Baseline: voorspel voor elk ingrediënt steeds de 3 meest voorkomende tags.
-     * Het model moet hier bovenuit komen om iets te bewijzen.
+     * Het model moet hier bovenuit komen om iets te bewijzen
      *
      * @param  array|null  $recipes  eigen recepten voor tests; standaard de echte recepten
      */
@@ -149,7 +148,14 @@ final class IngredientTagModelService
         ];
     }
 
-    // Baseline bepalen op de trainingsset, tel per tag hoe vaak hij voorkomt
+    /**
+     * Geeft per product de tag uit het profiel van de gebruiker die er het best bij past
+     *
+     * Score = tagaandeel van de gebruiker * kans die het model aan die tag geeft.
+     * Resultaat: [productcode => ['tag' => ..., 'score' => ...]]. Leeg als er geen
+     * model is of geen enkele tag van de gebruiker het model bekend is, de smaakscore
+     * valt dan terug op keywords
+     */
     public function affinities(iterable $items, array $tagWeights): array
     {
         $model = $this->load();
@@ -159,7 +165,7 @@ final class IngredientTagModelService
             return [];
         }
 
-        // Alleen tags die de gebruiker zelf heeft en die het model kent, anders valt de smaakscore terug op keywords (lege array)
+        // Alleen tags die de gebruiker heeft en die het model kent
         $usable = array_intersect_key($tagWeights, array_flip($model['tags']));
 
         if ($usable === []) {
@@ -238,7 +244,7 @@ final class IngredientTagModelService
             return null;
         }
 
-        // RandomForest 100 bomen van maximaal 8 niveaus diep. elke boom ziet 30% van de data (0.3), en true zorgt dat zeldzame tags niet wegvallen door veel voorkomende tags
+        // RandomForest 100 bomen van maximaal 8 niveaus diep. Elke boom ziet 30% van de data (0.3), en true zorgt dat zeldzame tags niet wegvallen door veel voorkomende tags
         $estimator = new RandomForest(new ClassificationTree(8), 100, 0.3, true);
         $estimator->train(new Labeled($samples, $labels));
 

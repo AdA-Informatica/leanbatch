@@ -10,7 +10,7 @@ final class TrainIngredientTagModel extends Command
 {
     protected $signature = 'recommender:train-tags {--evaluate : Toon hit@3 van model en baseline op een testset}';
 
-    protected $description = 'Train het model dat uit productkenmerken receptttags voorspelt';
+    protected $description = 'Train het model dat uit productkenmerken recepttags voorspelt';
 
     public function handle(IngredientTagModelService $service): int
     {
