@@ -14,7 +14,7 @@ use Rubix\ML\PersistentModel;
 use Rubix\ML\Persisters\Filesystem;
 use Throwable;
 
-final class IngredientTagModelService
+class IngredientTagModelService
 {
     // Diet staat apart van tags dus deze worden niet meegenomen bij het trainen
     private const array DIETS = ['vegan', 'vegetarisch', 'vis', 'vlees'];
