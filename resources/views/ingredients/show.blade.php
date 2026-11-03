@@ -4,7 +4,7 @@
 
 @section('content')
     <main class="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-        <a href="{{ url()->previous() }}"
+        <a href="{{ route('ingredients', request()->only(['search', 'brand', 'nova_group', 'has_image'])) }}"
            class="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-600 shadow-sm ring-1 ring-gray-200 transition hover:text-gray-900 hover:ring-gray-300">
             <svg class="h-4 w-4 transition group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -47,10 +47,10 @@
 
                     <div class="mt-4 flex flex-wrap items-center gap-2">
                         @if ($product->get('brands'))
-    <span class="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700">
-        {{ is_array($product->get('brands')) ? implode(', ', $product->get('brands')) : $product->get('brands') }}
-    </span>
-@endif
+                            <span class="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700">
+                                {{ is_array($product->get('brands')) ? implode(', ', $product->get('brands')) : $product->get('brands') }}
+                            </span>
+                        @endif
 
                         @if ($product->get('quantity'))
                             <span class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-600">
@@ -140,7 +140,7 @@
                     Het opgevraagde product kon helaas niet worden gevonden.
                 </p>
                 <div class="mt-6">
-                    <a href="{{ url()->previous() }}"
+                    <a href="{{ route('ingredients', request()->only(['search', 'brand', 'nova_group', 'has_image'])) }}"
                        class="inline-flex items-center rounded-full bg-green-700 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-green-800">
                         &larr; Terug naar vorige pagina
                     </a>
@@ -241,7 +241,7 @@
                         </div>
 
                         <a
-                           href="{{ route('ingredients.details', ['id' => $alternative['code'], 'search' => request('search')]) }}"
+                            href="{{ route('ingredients.details', array_merge(['id' => $alternative['code']], request()->only(['search', 'brand', 'nova_group', 'has_image']))) }}"
                             class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 sm:w-auto"
                         >
                             Bekijk alternatief details
