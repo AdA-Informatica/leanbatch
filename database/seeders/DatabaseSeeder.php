@@ -11,7 +11,8 @@ class DatabaseSeeder extends Seeder
         // Maak eerst testaccounts aan en koppel daarna de recepten.
         $this->call([
             AccountSeeder::class,
-            RecipeSeeder::class,
+            TagSeeder::class,
+            RecipeSeeder::class
         ]);
     }
 }

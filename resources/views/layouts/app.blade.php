@@ -9,15 +9,19 @@
 
     <link
         rel="apple-touch-icon"
-        href="{{ asset('pwa-icons/icon-192.png') }}"
+        href="{{ asset('icons/icon-192.png') }}"
     >
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script>
+        // Zet de navbar-staat vóór de eerste paint (voorkomt flits).
+        // Key moet gelijk zijn aan $persist(...).as('nav_collapsed') op <body>.
         (function () {
             let collapsed = false;
             try {
-                collapsed = JSON.parse(localStorage.getItem('_x_nav_collapsed')) === true;
-            } catch (e) {}
+                collapsed = JSON.parse(localStorage.getItem('nav_collapsed')) === true;
+            } catch (e) {
+                // Geen localStorage of ongeldige JSON: standaard expanded
+            }
             document.documentElement.dataset.nav = collapsed ? 'collapsed' : 'expanded';
         })();
     </script>
@@ -25,6 +29,10 @@
     @vite('resources/css/app.css')
     @livewireStyles
 </head>
+
+{{-- Opgeslagen in localStorage onder 'nav_collapsed' (zie head-script) --}}
+{{-- x-effect houdt data-nav synchroon na het laden --}}
+{{-- data-nav-ready zet transities pas aan na de eerste paint --}}
 <body class="bg-white text-black"
       x-data="{ navCollapsed: $persist(false).as('nav_collapsed') }"
       x-effect="document.documentElement.dataset.nav = navCollapsed ? 'collapsed' : 'expanded'"

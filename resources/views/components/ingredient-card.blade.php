@@ -48,6 +48,9 @@
                 </span>
             @endif
         </div>
+        <div class="mt-3">
+            <x-prep-score :ingredient="$ingredient"/>
+        </div>
         <div class="mt-4 space-y-2 border-t border-gray-100 pt-3">
             <p class="text-sm font-semibold text-gray-900">
                 {{ $ingredient['kcal'] }} <span class="text-xs font-normal text-gray-500">kcal per 100g</span>
@@ -67,7 +70,7 @@
             </div>
         </div>
         <div class="mt-5">
-           <a href="{{ route('ingredients.details', ['id' => $ingredient['code'], 'search' => request('search')]) }}"
+           <a href="{{ route('ingredients.details', array_merge(['id' => $ingredient['code']], request()->only(['search', 'brand', 'nova_group', 'has_image']))) }}"
                class="block w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 text-center transition-all hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 active:scale-95">
                 Productdetails bekijken
             </a>

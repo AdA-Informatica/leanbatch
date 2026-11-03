@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Mapper\IngredientMapper;
 use App\Services\OpenFoodFactsService;
+use App\Services\PrepScoreService;
+use App\Services\Recommendation\IngredientTagModelService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
@@ -13,6 +15,7 @@ use Symfony\Component\HttpFoundation\Response as HttpStatus;
 
 class IngredientController extends Controller
 {
+    private const int FETCH_LIMIT = 36;
     private const int RESULT_LIMIT = 12;
     private const int CACHE_HOURS = 12;
     private const string THROTTLE_KEY = 'off-search';
@@ -22,7 +25,9 @@ class IngredientController extends Controller
     public function index(
         Request $request,
         OpenFoodFactsService $openFoodFacts,
-        IngredientMapper $mapper
+        IngredientMapper $mapper,
+        PrepScoreService $prepScore,
+        IngredientTagModelService $tagModel
     ) {
         $query = trim($request->string('search')->toString());
         $novaGroup = $request->integer('nova_group');
@@ -59,8 +64,24 @@ class IngredientController extends Controller
             $products = $this->fetchProducts($openFoodFacts, $query, $filters, $cacheKey);
         }
 
+        $account = auth()->user();
+
+        // Trainen bij elke zoekopdracht
+        $tagModel->ensureTrained();
+
+        $ingredients = $prepScore
+            ->rank(
+                $mapper->mapMany($products),
+                $query,
+                (string) $account->getKey(),
+                $account->taste_profile ?? null,
+            )
+            ->take(self::RESULT_LIMIT);
+
+        //dd($ingredients->first());
+
         return $this->render(
-            $mapper->mapMany($products),
+            $ingredients,
             $query,
             sprintf('Resultaten voor "%s"', $query),
             HttpStatus::HTTP_OK,
@@ -108,7 +129,7 @@ class IngredientController extends Controller
         string $cacheKey
     ): array
     {
-        $products = $openFoodFacts->search($query, self::RESULT_LIMIT, $filters);
+        $products = $openFoodFacts->search($query, self::FETCH_LIMIT, $filters);
 
         if ($products !== []) {
             Cache::put($cacheKey, $products, now()->addHours(self::CACHE_HOURS));

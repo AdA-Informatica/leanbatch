@@ -124,7 +124,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Cache only static Vite assets and app pwa-icons.
+    // Cache only static Vite assets and app icons.
     const isStaticAsset =
         /\/build\/assets\/[^/]+$/.test(pathname) ||
         /\/icons\/[^/]+\.png$/i.test(pathname);

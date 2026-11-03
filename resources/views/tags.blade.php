@@ -43,7 +43,7 @@
 
                             <input type="text" name="name" value="{{ $row['tag']->name }}" maxlength="30" required aria-label="Naam van tag {{ $row['tag']->name }}" class="w-full min-w-0 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-700 sm:w-auto sm:flex-1">
 
-                            <button type="submit" class="shrink-0 cursor-pointer text-sm font-medium text-green-700 hover:text-green-800">
+                            <button type="submit" @disabled($row['recipes'] > 0) @if ($row['recipes'] > 0) title="Nog in gebruik door recepten" @endif class="shrink-0 cursor-pointer text-sm font-medium text-green-700 hover:text-green-800 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:text-gray-300">
                                 Opslaan
                             </button>
 

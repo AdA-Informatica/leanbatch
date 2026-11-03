@@ -36,17 +36,23 @@ class TagController extends Controller
     public function update(Request $request, string $tag): RedirectResponse
     {
         $tag = Tag::findOrFail($tag);
-        $oldName = $tag->name;
+        $inUse = Recipe::where('tags', $tag->name)->count();
+
+        if ($inUse > 0) {
+            return back()->withErrors([
+                'tag' => sprintf(
+                    '"%s" is nog gekoppeld aan %d %s en kan niet worden bewerkt.',
+                    $tag->name,
+                    $inUse,
+                    $inUse === 1 ? 'recept' : 'recepten'
+                ),
+            ]);
+        }
+
         $newName = $this->validatedName($request, $tag);
 
-        if ($newName !== $oldName) {
+        if ($newName !== $tag->name) {
             $tag->update(['name' => $newName]);
-
-            // Recepten bewaren de tagnaam zelf, dus daar ook hernoemen.
-            Recipe::where('tags', $oldName)->update(['tags.$' => $newName]);
-
-            // Een mass update triggert de RecipeObserver niet.
-            TrainRecommender::dispatchAfterResponse();
         }
 
         return back()->with('status', 'Tag bijgewerkt.');
@@ -57,7 +63,6 @@ class TagController extends Controller
         $tag = Tag::findOrFail($tag);
         $inUse = Recipe::where('tags', $tag->name)->count();
 
-        // Elk recept heeft minimaal één tag nodig, dus een tag in gebruik blijft staan.
         if ($inUse > 0) {
             return back()->withErrors([
                 'tag' => sprintf(

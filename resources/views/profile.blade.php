@@ -79,7 +79,28 @@
                 </p>
 
                 <div class="rounded-xl bg-green-50 px-4 py-4 text-sm text-gray-700">
-                    Er zijn nog geen opvallende patronen gevonden.
+                    @if ($diet || $preferences)
+                        <p class="mb-3 font-medium text-gray-900">
+                            Jouw smaakprofiel
+                            <span class="font-normal text-gray-500">· hiermee starten je eerste aanbevelingen</span>
+                        </p>
+
+                        <div class="flex flex-wrap gap-2">
+                            @if ($diet)
+                                <span class="rounded-full bg-green-700 px-3 py-1 text-sm font-medium text-white">
+                                    {{ $diet }}
+                                </span>
+                            @endif
+
+                            @foreach ($preferences as $preference)
+                                <span class="rounded-full bg-white px-3 py-1 text-sm font-medium text-green-800">
+                                    {{ $preference }}
+                                </span>
+                            @endforeach
+                        </div>
+                    @else
+                        Er zijn nog geen opvallende patronen gevonden.
+                    @endif
                 </div>
 
             </div>
@@ -184,6 +205,31 @@
         </svg>
 
     </a>
+
+    {{-- Applicatie --}}
+    <section class="mt-8">
+        <p class="mb-3 px-1 text-xs font-semibold uppercase tracking-wider text-gray-400">Applicatie</p>
+        <a href="{{ route('pwa.install') }}"
+           class="flex items-center justify-between rounded-2xl border border-green-100 bg-green-50/50 p-5 shadow-sm transition hover:border-green-200 hover:bg-green-50">
+            <div class="flex items-center gap-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-green-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-700" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14a2 2 0 0 0 2-2v-1M3 18v1a2 2 0 0 0 2 2"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-medium text-gray-900">LeanBatch installeren</p>
+                    <p class="text-sm text-gray-500">Instructies voor web, iPhone en Android</p>
+                </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+        </a>
+    </section>
 
 
     {{-- Uitloggen --}}

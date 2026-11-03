@@ -14,6 +14,7 @@ use App\Http\Controllers\Authentication\EditProfileController;
 use App\Http\Controllers\Authentication\LoginController;
 use App\Http\Controllers\Authentication\LogoutController;
 use App\Http\Controllers\Authentication\RegisterController;
+use App\Http\Controllers\Authentication\ShowRegisterController;
 use App\Http\Controllers\WeekMenuController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,7 @@ Route::redirect('/', '/home');
 
 Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::view('/installeren', 'installeren')->name('pwa.install');
 
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
     Route::get('/ingredients/details/{id}', IngredientDetailsController::class)
@@ -70,7 +72,7 @@ Route::middleware('auth')->group(function () {
 Route::view('/login', 'authetication.login')->name('login');
 Route::post('/login', LoginController::class);
 
-Route::view('/register', 'authetication.register')->name('register');
+Route::get('/register', ShowRegisterController::class)->name('register');
 Route::post('/register', RegisterController::class);
 
 Route::post('/logout', LogoutController::class)->name('logout');
