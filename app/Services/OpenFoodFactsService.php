@@ -54,7 +54,7 @@ class OpenFoodFactsService
                     'page_size' => !empty($filters['has_image'])
                         ? max($pageSize * 8, 100)
                         : $pageSize,
-                    'fields' => 'code,product_name,brands,categories,nova_group,nutriments,image_front_small_url',
+                    'fields' => 'code,product_name,brands,categories,nova_group,nutriments,image_front_small_url,nutriscore_grade,labels_tags,ingredients_analysis_tags',
                 ]);
 
             $response->throw();

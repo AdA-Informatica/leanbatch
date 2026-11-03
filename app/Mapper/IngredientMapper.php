@@ -30,6 +30,9 @@ final class IngredientMapper
             'carbs' => round($nutriments['carbohydrates_100g'] ?? 0, 1),
             'fat' => round($nutriments['fat_100g'] ?? 0, 1),
             'image' => $product['image_front_small_url'] ?? null,
+            'nutriscore' => strtolower((string) ($product['nutriscore_grade'] ?? '')) ?: null,
+            'labels' => $product['labels_tags'] ?? [],
+            'analysis' => $product['ingredients_analysis_tags'] ?? [],
         ];
     }
 
