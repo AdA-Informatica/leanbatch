@@ -8,13 +8,6 @@ use App\Services\Recommendation\OwnRecipeStats;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
-/**
-
- * Elk ingrediënt krijgt een gewogen som van vijf componenten (samen 100 punten).
- * Per component worden er punten verdeeld, maximum, percentage en een leesbare reden,
- * die de UI toont. Alleen de smaakcomponent gebruikt machine learning,
- * de rest is gewone, controleerbare logica
- */
 final class PrepScoreService
 {
     private const int RELEVANCE = 30;
@@ -40,11 +33,6 @@ final class PrepScoreService
         private readonly OwnRecipeStats $ownStats,
     ) {}
 
-    /**
-     * Berekent de score van de ingrediënten voor één account en sorteert ze aflopend.
-     *
-     * @param  Collection<int, array>  $ingredients  gemapte OFF-producten
-     */
     public function rank(
         Collection $ingredients,
         string $query,
@@ -56,8 +44,7 @@ final class PrepScoreService
         $usage = $own['usage'];
 
         // Het aandeel eigen recepten met een tag (0..1) vervangt het vaste profielgewicht 1.0, zodat gebruikers met andere recepten andere gewichten krijgen
-        // De + behoudt de sleutels (ook numerieke tags als "6", die array_merge zou hernummeren)
-        // bij dubbele tags wint het aandeel aan de linkerkant
+        // De + behoudt de sleutels (ook numerieke tags als "6", die array_merge zou hernummeren) bij dubbele tags wint het aandeel aan de linkerkant
         $tagWeights = array_filter(
                 $own['tagShares'],
                 fn (float $share, int|string $tag): bool => $this->isTasteTag((string) $tag),
@@ -103,11 +90,6 @@ final class PrepScoreService
         };
     }
 
-    /**
-     * Basis is 0.5 (neutraal) of 0.85 (past bij het dieet).
-     * De tagbonus is maximaal 15% van de component, omdat het model getraind is op ruisige labels op receptniveau.
-     * In de praktijk is de bonus klein: score = tagaandeel × modelkans, en die kansen liggen dicht bij de gokwaarde.
-     */
     private function taste(array $item, array $profile, array $tagWeights, array $affinity): array
     {
         $diet = $profile['diet'];
@@ -143,7 +125,7 @@ final class PrepScoreService
             if ($match !== null && $match['score'] > 0) {
                 $score = min(1, $score + 0.15 * $match['score']);
 
-                // De uitlegtekst verschijnt alleen bij een sterke match. onder deze drempel telt de bonus wel mee, maar is hij te zwak om aan de gebruiker uit te leggen.
+                // De uitlegtekst verschijnt alleen bij een sterke match. onder deze drempel telt de bonus wel mee, maar is hij te zwak om aan de gebruiker uit te leggen
                 if ($match['score'] >= 0.3) {
                     $reasons[] = "lijkt op ingrediënten uit recepten met tag '{$match['tag']}'";
                 }
@@ -165,11 +147,6 @@ final class PrepScoreService
         ];
     }
 
-    /**
-     * Smaaktags uit de profielgewichten ("tag:italiaans" => "italiaans").
-     *
-     * @return array<string, float>
-     */
     private function tagWeights(array $weights): array
     {
         $result = [];
@@ -195,10 +172,6 @@ final class PrepScoreService
         return $tag !== '' && ! in_array($tag, self::DIETS, true);
     }
 
-    /**
-     * True = past, false = conflict, null = niet te bepalen uit de productdata.
-     * Diëten van streng naar los: vegan < vegetarisch < vis < vlees.
-     */
     private function dietFit(array $analysis, string $diet): ?bool
     {
         $limit = array_search($diet, self::DIETS, true);
@@ -208,8 +181,8 @@ final class PrepScoreService
             return true;
         }
 
-        // Productniveau uit OFF-labels: 0 = vegan, 1 = vegetarisch, 2 = niet vegetarisch.
-        // Een product past als het niveau niet losser is dan het gekozen dieet.
+        // Productniveau uit OFF-labels: 0 = vegan, 1 = vegetarisch, 2 = niet vegetarisch
+        // Een product past als het niveau niet losser is dan het gekozen dieet
         $level = match (true) {
             in_array('en:vegan', $analysis, true) => 0,
             in_array('en:vegetarian', $analysis, true) => 1,
@@ -229,11 +202,6 @@ final class PrepScoreService
         return $diet === 'vis' ? null : false;
     }
 
-    /**
-     * Hoe vaak gebruikt de gebruiker dit product al?
-     * Volgorde: exact product (via OFF-code) > zelfde naam in eigen recepten
-     * > geen geschiedenis (neutraal) > wel recepten, maar dit product niet.
-     */
     private function interaction(array $item, array $profile, array $usage): array
     {
         $code = (string) $item['code'];
@@ -261,8 +229,8 @@ final class PrepScoreService
 
     private function quality(array $item): array
     {
-        // Nutri-Score en NOVA worden omgezet naar 0..1 (minder bewerkt = hoger).
-        // Ontbreekt er één van beide, dan telt alleen de andere.
+        // Nutri-Score en NOVA worden omgezet naar 0..1 (minder bewerkt = hoger)
+        // Ontbreekt er één van beide, dan telt alleen de andere
         $nutri = ['a' => 1, 'b' => 0.8, 'c' => 0.55, 'd' => 0.3, 'e' => 0.1];
         $nova = [1 => 1, 2 => 0.8, 3 => 0.4, 4 => 0.1];
 

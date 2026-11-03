@@ -14,14 +14,6 @@ use Rubix\ML\PersistentModel;
 use Rubix\ML\Persisters\Filesystem;
 use Throwable;
 
-/**
- * Voorspelt per OFF-product hoe goed het past bij recepttags.
- *
- * Training: elk ingrediënt in een recept wordt één rij (macro's + naamwoorden),
- * met de tags van dat recept als label. Het RandomForest leert zo welke
- * producteigenschappen bij welke tag horen. De uitkomst is een kans per tag,
- * die PrepScoreService gebruikt voor een kleine bonus in de smaakscore.
- */
 final class IngredientTagModelService
 {
     // Diet staat apart van tags dus deze worden niet meegenomen bij het trainen
@@ -59,22 +51,6 @@ final class IngredientTagModelService
         return ['samples' => $fit['samples'], 'tags' => count($fit['tags']), 'words' => count($fit['words'])];
     }
 
-    /**
-     * Meet of het model beter voorspelt dan een simpele baseline
-     *
-     * We splitsen per recept (80% train, 20% test), zodat hetzelfde recept nooit
-     * in beide sets zit. De seed maakt de split herhaalbaar; met meerdere seeds
-     * zie je hoeveel de uitkomst door toeval schuift
-     *
-     * Hit@3: zit minstens één echte tag van het recept in de 3 tags met de hoogste
-     * voorspelde kans. Dit wordt per ingrediëntrij geteld, dus recepten met veel
-     * ingrediënten wegen zwaarder mee
-     *
-     * Baseline: voorspel voor elk ingrediënt steeds de 3 meest voorkomende tags.
-     * Het model moet hier bovenuit komen om iets te bewijzen
-     *
-     * @param  array|null  $recipes  eigen recepten voor tests; standaard de echte recepten
-     */
     public function evaluate(?array $recipes = null, int $seed = 42): array
     {
         $recipes ??= $this->recipes();
@@ -148,14 +124,6 @@ final class IngredientTagModelService
         ];
     }
 
-    /**
-     * Geeft per product de tag uit het profiel van de gebruiker die er het best bij past
-     *
-     * Score = tagaandeel van de gebruiker * kans die het model aan die tag geeft.
-     * Resultaat: [productcode => ['tag' => ..., 'score' => ...]]. Leeg als er geen
-     * model is of geen enkele tag van de gebruiker het model bekend is, de smaakscore
-     * valt dan terug op keywords
-     */
     public function affinities(iterable $items, array $tagWeights): array
     {
         $model = $this->load();
@@ -251,11 +219,6 @@ final class IngredientTagModelService
         return ['estimator' => $estimator, 'words' => $words, 'tags' => $tags, 'samples' => count($samples)];
     }
 
-    /**
-     * Alle recepten van alle gebruikers (het model wordt gedeeld), met opgeschoonde
-     * tags en ingrediënten. Dieettags blijven buiten beschouwing; recepten zonder
-     * tags of ingrediënten vallen af omdat ze geen trainingsvoorbeeld opleveren.
-     */
     private function recipes(): array
     {
         return Recipe::get(['ingredients', 'tags'])
