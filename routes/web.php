@@ -22,6 +22,7 @@ Route::redirect('/', '/home');
 
 Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::view('/installeren', 'installeren')->name('pwa.install');
 
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients');
     Route::get('/ingredients/details/{id}', IngredientDetailsController::class)
