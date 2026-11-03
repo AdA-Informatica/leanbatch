@@ -23,17 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const detectionSpinner = document.getElementById('detectionSpinner');
     const emptyState = document.getElementById('emptyState');
 
-    if (
-        !reader ||
-        !videoMount ||
-        !scanOverlay ||
-        !detectionBox ||
-        !detectionSpinner ||
-        !emptyState
-    ) {
-        return;
-    }
-
     function showScanGuide() {
         detectionBox.style.left = '50%';
         detectionBox.style.top = '50%';
