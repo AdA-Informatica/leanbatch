@@ -40,14 +40,14 @@
             <div class="rounded-2xl border border-green-100 bg-green-50 p-5">
                 <p class="text-sm font-medium text-gray-600">Eiwit per 100 gram</p>
                 <p class="mt-2 text-2xl font-extrabold text-green-800">
-                    {{ $scan->protein_per_100g !== null ? $scan->protein_per_100g . ' g' : 'Niet beschikbaar' }}
+                    {{ $scan->protein_per_100g !== null ? round($scan->protein_per_100g) . ' g' : 'Niet beschikbaar' }}
                 </p>
             </div>
 
             <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
                 <p class="text-sm font-medium text-gray-600">Eiwit per portie</p>
                 <p class="mt-2 text-2xl font-extrabold text-gray-900">
-                    {{ $scan->protein_per_serving !== null ? $scan->protein_per_serving . ' g' : 'Niet beschikbaar' }}
+                    {{ $scan->protein_per_serving !== null ? round($scan->protein_per_serving) . ' g' : 'Niet beschikbaar' }}
                 </p>
                 @if ($scan->serving_size)
                     <p class="mt-2 text-xs text-gray-500">Portiegrootte: {{ $scan->serving_size }}</p>
@@ -57,7 +57,7 @@
             <div class="rounded-2xl border border-orange-100 bg-orange-50 p-5 sm:col-span-2">
                 <p class="text-sm font-medium text-gray-600">Calorieën per 100 g/ml</p>
                 <p class="mt-2 text-2xl font-extrabold text-orange-800">
-                    {{ $scan->calories_per_100g !== null ? $scan->calories_per_100g . ' kcal' : 'Niet beschikbaar' }}
+                    {{ $scan->calories_per_100g !== null ? round($scan->calories_per_100g) . ' kcal' : 'Niet beschikbaar' }}
                 </p>
             </div>
         </div>
@@ -80,12 +80,12 @@
                 @if (isset($scan->alternative['calories_per_100g']))
                     <p class="mt-2 text-sm text-gray-600">
                         Calorieën per 100 g/ml:
-                        <strong>{{ $scan->alternative['calories_per_100g'] }} kcal</strong>
+                        <strong>{{ round($scan->alternative['calories_per_100g']) }} kcal</strong>
                     </p>
                 @endif
                 @if (isset($scan->alternative['calories_saved']))
                     <p class="mt-1 text-sm font-semibold text-green-700">
-                        {{ $scan->alternative['calories_saved'] }} kcal minder per 100 g/ml
+                        {{ round($scan->alternative['calories_saved']) }} kcal minder per 100 g/ml
                     </p>
                 @endif
             </div>
