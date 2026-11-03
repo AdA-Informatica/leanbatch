@@ -21,6 +21,7 @@ class Account extends Authenticatable
         'username',
         'email',
         'password',
+        'taste_profile',
     ];
 
     protected $hidden = [
