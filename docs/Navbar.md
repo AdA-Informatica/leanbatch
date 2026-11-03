@@ -8,13 +8,13 @@ De navbar is een herbruikbare Blade-component die de belangrijkste pagina's van 
 
 De navbar bestaat uit drie onderdelen:
 
-1. `Navbar.php` stelt de navigatie-items samen.
+1. `../app/View/Components/Navbar.php` stelt de navigatie-items samen.
 2. `components/navbar.blade.php` toont de links en bijbehorende iconen.
 3. `layouts/app.blade.php` bevat de algemene pagina-indeling en beheert de toestand van de navbar.
 
 ## Belangrijkste onderdelen
 
-### `Navbar.php`
+### `../app/View/Components/Navbar.php`
 
 De constructor maakt een array met de route, het label, het SVG-icoon en aanvullende instellingen van ieder navigatie-item.
 

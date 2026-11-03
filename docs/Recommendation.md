@@ -4,7 +4,7 @@
 
 De receptdata is met behulp van een LLM samengesteld op basis van echte product- en ingrediëntgegevens uit Open Food Facts.
 
-Het enige resterende Python-script (python/extract_ingredients.py) verwerkt de gedownloade, gecomprimeerde Open Food Facts-data-export. Het filtert onder andere op Nederlandse producten, toegestane categorieën, unieke barcodes, geldige voedingswaarden en NOVA-groepen 1 tot en met 4. Het resultaat is `data/extracted/ingredients.csv`, een kleinere dataset die als gegevensbron wordt gebruikt.
+Het enige resterende Python-script (python/extract_ingredients.py) verwerkt de gedownloade, gecomprimeerde Open Food Facts-data-export. Het filtert onder andere op Nederlandse producten, toegestane categorieën, unieke barcodes, geldige voedingswaarden en NOVA-groepen 1 tot en met 4. Het resultaat is `../data/extracted/ingredients.csv`, een kleinere dataset die als gegevensbron wordt gebruikt.
 
 Dit script is bedoeld voor gegevensvoorbereiding en draait niet tijdens het gebruik van het aanbevelingssysteem.
 
