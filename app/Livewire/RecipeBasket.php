@@ -39,6 +39,8 @@ class RecipeBasket extends Component
         ];
 
         $this->persist();
+
+        $this->dispatch('basket-toast', name: $ingredient['name']);
     }
 
     // Code om dubbele ingredienten te voorkomen.

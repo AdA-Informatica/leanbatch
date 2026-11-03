@@ -149,6 +149,23 @@
                 @endif
             </div>
 
+            <div x-data="{ show: false, name: '', timer: null }"
+                 @basket-toast.window="name = $event.detail.name; show = true; clearTimeout(timer); timer = setTimeout(() => show = false, 2500);">
+                <p class="sr-only" role="status" aria-live="polite" x-text="show ? name + ' toegevoegd aan het receptmandje' : ''"></p>
+
+                <div x-show="show" x-cloak
+                     x-transition:enter="transition duration-200"
+                     x-transition:enter-start="translate-y-2 opacity-0"
+                     x-transition:leave="transition duration-200"
+                     x-transition:leave-end="translate-y-2 opacity-0"
+                     class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
+                     aria-hidden="true">
+                    <p class="rounded-lg bg-green-700 px-4 py-3 text-sm font-medium text-white shadow-lg">
+                        <span x-text="name"></span> is toegevoegd aan het receptmandje
+                    </p>
+                </div>
+            </div>
+
             {{-- skeleton tijdens het laden --}}
             <div id="results-skeleton" class="hidden" aria-hidden="true">
                 <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

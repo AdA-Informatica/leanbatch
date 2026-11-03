@@ -70,7 +70,7 @@
             </div>
         </div>
         <div class="mt-5">
-           <a href="{{ route('ingredients.details', ['id' => $ingredient['code'], 'search' => request('search')]) }}"
+           <a href="{{ route('ingredients.details', array_merge(['id' => $ingredient['code']], request()->only(['search', 'brand', 'nova_group', 'has_image']))) }}"
                class="block w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 text-center transition-all hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 active:scale-95">
                 Productdetails bekijken
             </a>
