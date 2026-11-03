@@ -43,8 +43,6 @@ final class PrepScoreService
         $own = $this->ownStats->forAccount($accountId);
         $usage = $own['usage'];
 
-        // Het aandeel eigen recepten met een tag (0..1) vervangt het vaste profielgewicht 1.0, zodat gebruikers met andere recepten andere gewichten krijgen
-        // De + behoudt de sleutels (ook numerieke tags als "6", die array_merge zou hernummeren) bij dubbele tags wint het aandeel aan de linkerkant
         $tagWeights = array_filter(
                 $own['tagShares'],
                 fn (float $share, int|string $tag): bool => $this->isTasteTag((string) $tag),
@@ -117,8 +115,6 @@ final class PrepScoreService
             }
         }
 
-        // Met een model: bonus op basis van de beste tag per product (zie affinities())
-        // Zonder model: terugval op een eenvoudige keywordmatch
         if ($affinity !== []) {
             $match = $affinity[(string) $item['code']] ?? null;
 
@@ -168,7 +164,6 @@ final class PrepScoreService
 
     private function isTasteTag(string $tag): bool
     {
-        // Dieten zijn een filter (zie dietFit) en geen smaakkenmerk
         return $tag !== '' && ! in_array($tag, self::DIETS, true);
     }
 
@@ -176,7 +171,6 @@ final class PrepScoreService
     {
         $limit = array_search($diet, self::DIETS, true);
 
-        // Index 3 is vlees: dan is alles toegestaan
         if ($limit === 3) {
             return true;
         }
@@ -198,7 +192,6 @@ final class PrepScoreService
             return true;
         }
 
-        // OFF onderscheidt vis niet van ander vlees, dus bij 'vis' blijft een conflict onbepaald
         return $diet === 'vis' ? null : false;
     }
 
@@ -229,8 +222,6 @@ final class PrepScoreService
 
     private function quality(array $item): array
     {
-        // Nutri-Score en NOVA worden omgezet naar 0..1 (minder bewerkt = hoger)
-        // Ontbreekt er één van beide, dan telt alleen de andere
         $nutri = ['a' => 1, 'b' => 0.8, 'c' => 0.55, 'd' => 0.3, 'e' => 0.1];
         $nova = [1 => 1, 2 => 0.8, 3 => 0.4, 4 => 0.1];
 
@@ -263,7 +254,6 @@ final class PrepScoreService
         return [self::COMPLETENESS * $filled / 5, "{$filled}/5 productgegevens aanwezig"];
     }
 
-    /** Zet [punten, reden]-paren om naar de structuur die de prep-score blade-component toont. */
     private function present(array $parts): array
     {
         return array_map(function (string $label, array $part): array {

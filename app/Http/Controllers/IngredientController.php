@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mapper\IngredientMapper;
 use App\Services\OpenFoodFactsService;
 use App\Services\PrepScoreService;
+use App\Services\Recommendation\IngredientTagModelService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
@@ -25,7 +26,8 @@ class IngredientController extends Controller
         Request $request,
         OpenFoodFactsService $openFoodFacts,
         IngredientMapper $mapper,
-        PrepScoreService $prepScore
+        PrepScoreService $prepScore,
+        IngredientTagModelService $tagModel
     ) {
         $query = trim($request->string('search')->toString());
         $novaGroup = $request->integer('nova_group');
@@ -63,6 +65,9 @@ class IngredientController extends Controller
         }
 
         $account = auth()->user();
+
+        // Trainen bij elke zoekopdracht
+        $tagModel->ensureTrained();
 
         $ingredients = $prepScore
             ->rank(

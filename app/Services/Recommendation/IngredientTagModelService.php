@@ -5,6 +5,7 @@ namespace App\Services\Recommendation;
 use App\Models\Recipe;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 use RuntimeException;
 use Rubix\ML\Classifiers\ClassificationTree;
 use Rubix\ML\Classifiers\RandomForest;
@@ -49,6 +50,17 @@ class IngredientTagModelService
         $this->loaded = null;
 
         return ['samples' => $fit['samples'], 'tags' => count($fit['tags']), 'words' => count($fit['words'])];
+    }
+
+    public function ensureTrained(): void
+    {
+        Cache::lock('ingredient-tag-model:training', 300)->get(function (): void {
+            try {
+                $this->train();
+            } catch (RuntimeException) {
+                // Te weinig recepten of tags: de score valt terug op keywords
+            }
+        });
     }
 
     public function evaluate(?array $recipes = null, int $seed = 42): array

@@ -6,7 +6,7 @@ De prep-score geeft elk OFF-ingrediënt een score van 0 tot 100, opgebouwd uit v
 
 Dit tag-model staat los van `RecipeModelService`. Dat model vergelijkt hele recepten met Jaccard-afstand. Het tag-model voorspelt per product bij welke recepttags het past.
 
-**Model trainen** (`php artisan recommender:train-tags`, wekelijks via de scheduler)
+**Model trainen** elke ingrediëntzoekopdracht traint het model opnieuw. Dat kost een paar seconden per zoekopdracht. Ontbreekt het model of mislukt het laden, dan valt de score terug op keywords.
 
 1. `IngredientTagModelService::recipes()` haalt de recepten van alle accounts op en schoont tags en ingrediënten op. Dieettags vallen af, en recepten zonder tags of ingrediënten ook.
 2. `fit()` telt per tag hoeveel trainingsrijen hij heeft en houdt alleen tags met minstens 5 rijen. Er moeten minstens 2 tags en 20 rijen overblijven.
