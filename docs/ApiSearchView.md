@@ -15,7 +15,7 @@ Het formulier gebruikt een normale paginanavigatie; de resultaten worden niet vi
 
 ## Belangrijkste onderdelen
 
-### `ingredients.blade.php`
+### `../resources/views/ingredients.blade.php`
 
 De view bevat het zoekformulier, de laadindicator, eventuele foutmeldingen en het resultatenoverzicht. Met Blade-voorwaarden wordt bepaald wat zichtbaar is bij een lege zoekterm, te veel zoekaanvragen of geen resultaten.
 

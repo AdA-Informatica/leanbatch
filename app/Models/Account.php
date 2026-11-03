@@ -56,7 +56,7 @@ class Account extends Authenticatable
     {
         return [
             'password' => 'hashed',
-            'taste_profile' => 'array',
+            'taste_profile' => 'array'
         ];
     }
 }
