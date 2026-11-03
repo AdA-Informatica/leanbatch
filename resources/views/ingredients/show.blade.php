@@ -4,7 +4,7 @@
 
 @section('content')
     <main class="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-        <a href="{{ route('ingredients', request('search') ? ['search' => request('search')] : []) }}"
+        <a href="{{ url()->previous() }}"
            class="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-600 shadow-sm ring-1 ring-gray-200 transition hover:text-gray-900 hover:ring-gray-300">
             <svg class="h-4 w-4 transition group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
