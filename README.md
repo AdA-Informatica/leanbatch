@@ -32,6 +32,7 @@ Meer uitleg per onderdeel staat in de map `docs/`:
 - [Aanbevelingen](docs/Recommendation.md)
 - [Open Food Facts](docs/OpenFoodFacts.md)
 - [Zoekresultaten (API search)](docs/ApiSearchView.md)
+- [Prepscore](docs/PrepScore.md)
 - [Scanner](docs/Scanner.md)
 - [Geschiedenis](docs/History.md)
 - [Weekmenu](docs/Weekmenu.md)
