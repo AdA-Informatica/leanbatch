@@ -35,7 +35,7 @@ class OpenFoodFactsService
         sleep(self::SEARCH_DELAY_SECONDS);
 
         try {
-            $searchQuery = $query . ' AND countries_tags:"en:netherlands"';
+            $searchQuery = $query . ' AND countries:"en:netherlands"';
 
             if (!empty($filters['brand'])) {
                 $searchQuery .= ' AND brands:"' . $this->escapeSearchValue($filters['brand']) . '"';
